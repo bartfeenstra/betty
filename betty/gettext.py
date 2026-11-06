@@ -265,8 +265,8 @@ class MoTranslations(Translations):
 
     def __init__(self, locale: Locale, mo: bytes, /):
         gnu = GNUTranslations(BytesIO(mo))
-        self._catalog = gnu._catalog  # ty:ignore[unresolved-attribute]
-        self._plural = gnu.plural  # ty:ignore[unresolved-attribute]
+        self._catalog = gnu._catalog  # ty:ignore[missing-attribute]
+        self._plural = gnu.plural  # ty:ignore[missing-attribute]
         self._context = gnu.CONTEXT
         self._locale = locale
 

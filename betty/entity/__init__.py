@@ -121,5 +121,5 @@ def resolve[EntityT: Entity = Entity](entity: ResolvableEntity[EntityT], /) -> E
     Resolve an entity or entity resolver to its entity.
     """
     if isinstance(entity, Entity):
-        return entity  # ty:ignore[invalid-return-type]
+        return entity  # ty:ignore[invalid-explicit-return]
     return entity()

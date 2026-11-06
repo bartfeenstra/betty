@@ -34,7 +34,7 @@ class OrderedDefinition(IdentifiableDefinition):
 
     def __resolve_order(self, order: Order) -> Callable[[MachineName], bool]:
         if callable(order):
-            return order  # ty:ignore[invalid-return-type]
+            return order  # ty:ignore[invalid-explicit-return]
         order = {resolve_id(other) for other in order}
         return lambda other: other in order
 

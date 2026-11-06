@@ -10,4 +10,4 @@ class TestStoreClassVar:
 
         owner = _Owner()
         _Owner.my_first_store._store.set(owner, "Hello, world!")
-        assert owner._betty_class_var_store__my_first_store == "Hello, world!"  # ty: ignore[unresolved-attribute]
+        assert owner._betty_class_var_store__my_first_store == "Hello, world!"  # ty:ignore[missing-attribute]

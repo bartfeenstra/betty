@@ -55,7 +55,7 @@ async def _discover[DefinitionT: Definition](
     discovery: Discovery[DefinitionT], services: ServiceLevel, /
 ) -> Iterable[DefinitionT]:
     if isinstance(discovery, Definition):
-        return (discovery,)  # ty: ignore[invalid-return-type]
+        return (discovery,)  # ty: ignore[invalid-explicit-return]
     if isinstance(discovery, type) and issubclass(discovery, HasDefinition):
         return (discovery.definition,)
     if is_runtime_checkable_sequence(discovery):

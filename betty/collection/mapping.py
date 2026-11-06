@@ -33,7 +33,7 @@ class ResolvableMapping[KeyT, ResolvableKeyT, ValueT](Mapping[KeyT, ValueT]):
 
     @override
     @abstractmethod
-    def get(self, key, *args):  # ty: ignore[invalid-method-override]
+    def get(self, key, *args):  # ty: ignore[incompatible-method-override]
         pass
 
 
@@ -74,7 +74,7 @@ class MutableResolvableMapping[KeyT, ResolvableKeyT, ValueT, ResolvableValueT](
 
     @override
     @abstractmethod
-    def update(self, other=None, **kwargs) -> None:  # ty:ignore[invalid-method-override]
+    def update(self, other=None, **kwargs) -> None:  # ty:ignore[incompatible-method-override]
         """
         Update the mapping with the provided values.
 
