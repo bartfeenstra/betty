@@ -37,8 +37,9 @@ class PluginDefinitionsService[DefinitionT: PluginDefinition](
     """
 
     # @todo Move this elsewhere, and make it reusable?
-    def service(self, new_service:Callable,/)->PluginDefinitionsService:
+    def service(self, new_service: Callable, /) -> PluginDefinitionsService:
         raise NotImplementedError
+
     # @todo Do we want this too?
-    def service_item(self, new_service:Callable,/)->PluginDefinitionsService:
+    def service_item(self, new_service: Callable, /) -> PluginDefinitionsService:
         raise NotImplementedError

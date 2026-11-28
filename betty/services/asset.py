@@ -8,8 +8,7 @@ from typing import final
 
 from betty.asset import AssetDirectoryDefinition, AssetRepository, StaticAssetRepository
 from betty.service_level import ServiceLevel
-from betty.services.plugin import HasPluginServices
-from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin import HasPluginServices, PluginCollectionService
 from betty.services.simple import service
 
 
@@ -18,7 +17,7 @@ class HasAssets(ServiceLevel, HasPluginServices):
     Expose assets from a variety of directories.
     """
 
-    asset_directories = PluginDefinitionsService(AssetDirectoryDefinition)
+    asset_directories = PluginCollectionService(AssetDirectoryDefinition)
     """
     The available asset directories.
     """

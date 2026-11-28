@@ -119,9 +119,11 @@ from betty.service_provider import (
     ServiceProviderManufacturer,
 )
 from betty.services.asset import HasAssets
-from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
-from betty.services.plugin.instance.collection.catalog import PluginInstancesService
-from betty.services.plugin.instance.single import PluginInstanceService
+from betty.services.plugin import (
+    PluginCollectionService,
+    PluginService,
+    new_instance,
+)
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore
@@ -134,8 +136,9 @@ if TYPE_CHECKING:
     from betty.localizer import AnyLocalizable
     from betty.media_type import ResolvableMediaType
     from betty.pathlib import StrPath
-    from betty.plugin import PluginDefinition as PluginDefinition
-    from betty.services.plugin import SupportPlugins
+    from betty.services.plugin import (
+        SupportPlugins,
+    )
     from betty.store import TransientStore
     from betty.url_generator import UrlGenerator
 
@@ -643,19 +646,25 @@ class Project(
          - :py:class:`betty.project.ProjectConfig`
     """
 
-    copyright_notice = PluginInstanceService(CopyrightNoticeDefinition)
-    css_resources = PluginDefinitionsService(CssResourceDefinition)
-    document_providers = PluginInstancesService(DocumentProviderDefinition)
-    enrichers = PluginInstancesService(EnricherDefinition)
-    jinja_filters = PluginInstancesService(JinjaFilterDefinition)
-    jinja_tests = PluginInstancesService(JinjaTestDefinition)
-    js_resources = PluginDefinitionsService(JsResourceDefinition)
-    license = PluginInstanceService(LicenseDefinition)
-    links = PluginDefinitionsService(LinkDefinition)
-    loaders = PluginInstancesService(LoaderDefinition)
-    renderers = PluginInstancesService(RendererDefinition)
-    servers = PluginInstancesService(ServerDefinition)
-    service_providers = PluginInstancesService(ServiceProviderDefinition)
+    copyright_notice = PluginService(CopyrightNoticeDefinition, new=new_instance)
+    css_resources = PluginCollectionService(CssResourceDefinition)
+    document_providers = PluginCollectionService(
+        DocumentProviderDefinition, new_item=new_instance
+    )
+    enrichers = PluginCollectionService(EnricherDefinition, new_item=new_instance)
+    jinja_filters = PluginCollectionService(
+        JinjaFilterDefinition, new_item=new_instance
+    )
+    jinja_tests = PluginCollectionService(JinjaTestDefinition, new_item=new_instance)
+    js_resources = PluginCollectionService(JsResourceDefinition)
+    license = PluginService(LicenseDefinition, new=new_instance)
+    links = PluginCollectionService(LinkDefinition)
+    loaders = PluginCollectionService(LoaderDefinition, new_item=new_instance)
+    renderers = PluginCollectionService(RendererDefinition, new_item=new_instance)
+    servers = PluginCollectionService(ServerDefinition, new_item=new_instance)
+    service_providers = PluginCollectionService(
+        ServiceProviderDefinition, new_item=new_instance
+    )
 
     def __init__(
         self,

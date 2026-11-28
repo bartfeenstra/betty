@@ -38,8 +38,10 @@ from betty.serialize import SerializerDefinition
 from betty.serializers.json import Json
 from betty.service import Service
 from betty.services.asset import HasAssets
-from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
-from betty.services.plugin.instance.collection.catalog import PluginInstancesService
+from betty.services.plugin import (
+    PluginCollectionService,
+    new_instance,
+)
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore
@@ -58,7 +60,9 @@ if TYPE_CHECKING:
 
     from betty.pathlib import StrPath
     from betty.service_level import PluginDiscoveries
-    from betty.services.plugin import SupportPlugins
+    from betty.services.plugin import (
+        SupportPlugins,
+    )
     from betty.services.simple.synchronous import TypedSynchronousServiceOrFactory
     from betty.store import TransientStore
 
@@ -76,9 +80,9 @@ class App(RequirableServiceLevel, HasAssets):
          - :py:class:`betty.app.AppConfig`
     """
 
-    media_types = PluginDefinitionsService(MediaTypeDefinition)
-    rate_limits = PluginDefinitionsService(RateLimitDefinition)
-    serializers = PluginInstancesService(SerializerDefinition)
+    media_types = PluginCollectionService(MediaTypeDefinition)
+    rate_limits = PluginCollectionService(RateLimitDefinition)
+    serializers = PluginCollectionService(SerializerDefinition, new_item=new_instance)
 
     def __init__(
         self,
