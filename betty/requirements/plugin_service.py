@@ -22,12 +22,7 @@ if TYPE_CHECKING:
     )
 
 
-@final
-class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
-    """
-    A requirement on a plugin service.
-    """
-
+class _PluginServiceManagerDependency[DefinitionT: PluginDefinition, GetServiceT]:
     @final
     def __init__(
         self,
@@ -87,3 +82,39 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
                 "Cannot locate the {service} service on any available service level."
             ).format(service=self.service.ownership.fully_qualified_name),
         )
+
+
+@final
+class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
+    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
+):
+    """
+    A requirement from a plugin service.
+    """
+
+
+@final
+class PluginServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
+    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
+):
+    """
+    A request from a plugin service.
+    """
+
+
+@final
+class PluginCollectionServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
+    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
+):
+    """
+    A requirement from a plugin collection service.
+    """
+
+
+@final
+class PluginCollectionServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
+    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
+):
+    """
+    A request from a plugin collection service.
+    """

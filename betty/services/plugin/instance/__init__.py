@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, final, override
 
 from betty.asyncio import LazyReAwaitable, ReAwaitable
 from betty.definition.cls import ClsDefinition
-from betty.definition.id import resolve_id
 from betty.life_cycle import Bootstrappable, Shutdownable
 from betty.localizables.gettext import _
 from betty.plugin import PluginDefinition
@@ -24,8 +23,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from ty_extensions import Intersection
-
-    from betty.machine_name import MachineName
 
 
 class PluginInstanceServiceManager[
@@ -100,16 +97,3 @@ class PluginInstanceServiceManager[
             else:
                 deduplicated_plugins[plugin_id] = plugin
         return await super().prepare_plugins(owner, *deduplicated_plugins.values())
-
-    @final
-    @override
-    def resolve_init_plugin_id(
-        self,
-        plugin: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
-        /,
-    ) -> MachineName:
-        if isinstance(plugin, PluginManufacturer):
-            return plugin.plugin_id
-        return resolve_id(
-            plugin,  # ty: ignore[invalid-argument-type]
-        )

@@ -1,8 +1,4 @@
-from typing import override
-
-from betty.definition import ResolvableDefinition, resolve_definition
-from betty.definition.id import resolve_id
-from betty.machine_name import MachineName
+from betty.definition import ResolvableDefinition
 from betty.service_level import HasServiceLevel
 from betty.services.plugin import (
     HasPluginServices,
@@ -28,21 +24,6 @@ class _CatalogPluginServiceManagerTestSut(
 ):
     def __init__(self):
         super().__init__(DummyPluginDefinition)
-
-    @override
-    def new_service_item(
-        self,
-        owner: HasPluginServices,
-        plugin: ResolvableDefinition[DummyPluginDefinition],
-        /,
-    ) -> DummyPluginDefinition:
-        return resolve_definition(plugin)
-
-    @override
-    def resolve_init_plugin_id(
-        self, plugin: ResolvableDefinition[DummyPluginDefinition], /
-    ) -> MachineName:
-        return resolve_id(plugin)
 
 
 class TestCatalogPluginServiceManager(PluginServiceManagerTestBase):

@@ -4,7 +4,6 @@ Multiple-item plugin services.
 
 from __future__ import annotations
 
-from abc import abstractmethod
 from asyncio import gather
 from graphlib import TopologicalSorter
 from typing import TYPE_CHECKING, final, override
@@ -74,14 +73,3 @@ class CollectionPluginServiceManager[
                     sorter.add(before, plugin.id)
             return sorter.static_order()
         return (plugin.id for plugin in plugins)
-
-    @abstractmethod
-    def new_service_item(
-        self,
-        owner: OwnerT,
-        plugin: InitT | ResolvableDefinition[DefinitionT],
-        /,
-    ) -> GetServiceItemT:
-        """
-        Create the new service item value for the given service provider.
-        """

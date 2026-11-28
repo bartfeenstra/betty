@@ -18,7 +18,6 @@ from betty.functools import LazyReCallable
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.plugin import PluginDefinition
 from betty.prop import HasProps
-from betty.requirements.plugin_service import PluginServiceRequirement
 from betty.service import Service, ServiceManager, ServiceOrFactory
 from betty.service_level import ResolvableServiceLevel, resolve_service_level
 from betty.typing import Unreachable
@@ -137,19 +136,6 @@ class PluginServiceManager[
         return self.__get_init_plugins(owner)
 
     @final
-    def add_init_plugins(
-        self,
-        owner: OwnerT,
-        /,
-        *plugins: InitT | ResolvableDefinition[DefinitionT],
-    ) -> None:
-        """
-        Add one or more plugins to initialize.
-        """
-        owner.assert_not_bootstrapped()
-        self.__get_init_plugins(owner).extend(plugins)
-
-    @final
     async def init_plugins(
         self,
         owner: OwnerT,
@@ -251,35 +237,27 @@ class PluginCollectionService[
         /,
         *,
         auto: bool = True,
-        new_collection: ServiceOrFactory[
-            OwnerT, ServiceT, FactoryServiceT
-        ] = new_catalog,
+        new: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT] = new_catalog,
         new_item=new_definition,
     ):
         # @todo `new_service` should perhaps not be a regular factory, but a callable that accepts the service and the
         # @todo initialized items as two args?
         super().__init__(self._new_service, plugin_type)
         self._auto = auto
-        self._new_collection = new_collection
+        self._new = new
         self._new_item = new_item
 
     def _new_service(self) -> GetServiceT:
         raise NotImplementedError
 
-    def new_collection(self, new_collection, /) -> PluginCollectionService:
+    def new(self, new, /) -> PluginCollectionService:
         return type(self)(
-            self.plugin_type,
-            auto=self._auto,
-            new_collection=new_collection,
-            new_item=self._new_item,
+            self.plugin_type, auto=self._auto, new=new, new_item=self._new_item
         )
 
     def new_item(self, new_item, /) -> PluginCollectionService:
         return type(self)(
-            self.plugin_type,
-            auto=self._auto,
-            new_collection=self._new_collection,
-            new_item=new_item,
+            self.plugin_type, auto=self._auto, new=self._new, new_item=new_item
         )
 
 

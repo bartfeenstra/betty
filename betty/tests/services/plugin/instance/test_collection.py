@@ -1,5 +1,4 @@
 from collections.abc import Sequence
-from typing import override
 
 import pytest
 
@@ -21,7 +20,6 @@ from betty.test_utils.plugin import (
 from betty.tests.services.test_plugin import (
     PluginServiceManagerTestBase,
 )
-from betty.typing import Unreachable
 
 
 class _CollectionPluginInstanceServiceManagerTestSut(
@@ -33,9 +31,7 @@ class _CollectionPluginInstanceServiceManagerTestSut(
         DummyPlugin,
     ]
 ):
-    @override
-    def new_service(self, owner: HasPluginServices, /) -> Sequence[DummyPlugin]:
-        raise Unreachable
+    pass
 
 
 class TestCollectionPluginInstanceServiceManager(PluginServiceManagerTestBase):

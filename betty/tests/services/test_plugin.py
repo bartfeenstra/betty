@@ -1,9 +1,8 @@
 from collections.abc import Iterable, Sequence
-from typing import Final, override
+from typing import Final
 
 from betty.app import App
 from betty.definition import ResolvableDefinition
-from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.service import Service
 from betty.service_level import HasServiceLevel, ServiceLevel
@@ -21,7 +20,6 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
-from betty.typing import Unreachable
 
 
 class _HasPluginServices(HasPluginServices, HasServiceLevel):
@@ -214,22 +212,6 @@ class _PluginServiceManagerTestSut(
 ):
     def __init__(self, *, auto: bool = True):
         super().__init__(DummyPluginDefinition, auto=auto)
-
-    @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> Sequence[MachineName]:
-        raise Unreachable
-
-    @override
-    def resolve_init_plugin_id(
-        self,
-        plugin: ResolvableDefinition[DummyPluginDefinition] | DummyPluginManufacturer,
-        /,
-    ) -> MachineName:
-        if isinstance(plugin, DummyPluginManufacturer):
-            return plugin.plugin_id
-        return resolve_id(plugin)
 
 
 class _PluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
