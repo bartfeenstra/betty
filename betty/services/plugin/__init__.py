@@ -73,6 +73,10 @@ class PluginServiceManager[
         GetServiceT,
     ]
 ):
+    request: Final[_PluginServiceManagerRequestGetter] = (
+        _PluginServiceManagerRequestGetter()
+    )
+
     def __init__(
         self,
         new_service: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT],
@@ -202,7 +206,6 @@ class PluginService[
     GetServiceT,
     InitT,
 ](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
-    request: Final[_PluginServiceRequestGetter] = _PluginServiceRequestGetter()
     require: Final[_PluginServiceRequirementGetter] = _PluginServiceRequirementGetter()
 
     def __init__(
@@ -227,9 +230,6 @@ class PluginCollectionService[
     GetServiceT,
     InitT,
 ](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
-    request: Final[_PluginCollectionServiceRequestGetter] = (
-        _PluginCollectionServiceRequestGetter()
-    )
     require: Final[_PluginCollectionServiceRequirementGetter] = (
         _PluginCollectionServiceRequirementGetter()
     )
