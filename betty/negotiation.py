@@ -7,18 +7,18 @@ from __future__ import annotations
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Final, final, override
 
+from typing_extensions import sentinel
+
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
 
-    from ty_extensions import Not
+NoKey = sentinel("NoKey")
+_NoMatch = sentinel("_NoMatch")
 
 
-class Negotiator[
-    KeyT,
-    ResolvableKeyT,
-    MatchT: Not[None],
-    UnsupportedT: Exception,
-](metaclass=ABCMeta):
+class Negotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception](
+    metaclass=ABCMeta
+):
     """
     Negotiate the best match against available targets.
     """
@@ -32,28 +32,24 @@ class Negotiator[
         """
 
     @abstractmethod
-    def request(self, other: ResolvableKeyT | KeyT, /) -> MatchT | None:
+    def request(self, key: ResolvableKeyT | KeyT, /) -> MatchT | None:
         """
         Request a match by a key.
         """
 
     @final
-    def require(self, other: ResolvableKeyT | KeyT, /) -> MatchT:
+    def require(self, key: ResolvableKeyT | KeyT, /) -> MatchT:
         """
         Require a match by a key.
         """
-        if match := self.request(other):
+        if match := self.request(key):
             return match
-        raise self._new_unsupported(other)
+        raise self._new_unsupported(key)
 
 
-class MappingNegotiator[
-    KeyT,
-    ResolvableKeyT,
-    MatchT: Not[None],
-    UnsupportedT: Exception,
-    ValueT,
-](Negotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT]):
+class MappingNegotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception, ValueT](
+    Negotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT]
+):
     """
     A negotiator backed by a mapping.
     """
@@ -64,21 +60,23 @@ class MappingNegotiator[
         self,
         keyer: Callable[[ValueT], Iterable[KeyT]],
         matcher: Callable[[ValueT], MatchT],
-        resolver: Callable[[ResolvableKeyT | KeyT], KeyT],
+        resolver: Callable[[ResolvableKeyT | KeyT], KeyT | NoKey],
         /,
         *values: ValueT,
     ):
         self.__match = matcher
-        self._resolve: Final[Callable[[ResolvableKeyT | KeyT], KeyT]] = resolver
+        self._resolve: Final[Callable[[ResolvableKeyT | KeyT], KeyT | NoKey]] = resolver
         self._values: Final[Mapping[KeyT, ValueT]] = {
             key: target for target in reversed(values) for key in keyer(target)
         }
 
     @final
     @override
-    def request(self, other: ResolvableKeyT | KeyT, /) -> MatchT | None:
-        other = self._resolve(other)
-        target = self._values.get(other, None)
-        if target is None:
+    def request(self, key: ResolvableKeyT | KeyT, /) -> MatchT | None:
+        resolved_key = self._resolve(key)
+        if resolved_key is NoKey:
             return None
-        return self.__match(target)
+        value = self._values.get(resolved_key, _NoMatch)
+        if value is _NoMatch:
+            return None
+        return self.__match(value)

@@ -11,7 +11,7 @@ from betty.media_type import MediaType
 
 class TestUnsupportedContentType:
     def test_new(self) -> None:
-        sut = UnsupportedContentType(plain_text.media_type)
+        sut = UnsupportedContentType(plain_text.id)
         assert str(plain_text.media_type) in str(sut)
 
 

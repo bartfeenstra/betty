@@ -8,8 +8,6 @@ from abc import abstractmethod
 from collections.abc import Collection
 from typing import TYPE_CHECKING, Self, final, override
 
-from ty_extensions import Not
-
 from betty.definition.human_facing import HumanFacingDefinition
 from betty.definition.id import ResolvableId, resolve_id
 from betty.definition.ordered import Order, OrderedDefinition
@@ -18,8 +16,9 @@ from betty.localizables.gettext import _, ngettext
 from betty.localizables.markup import Paragraphs, Quote, do_you_mean
 from betty.machine_name import MachineName
 from betty.media_type import MediaType, ResolvableMediaType
-from betty.negotiation import MappingNegotiator, Negotiator
+from betty.negotiation import MappingNegotiator, Negotiator, NoKey
 from betty.pathlib import Extension, ResolvableExtension
+from betty.pipeline import pipe
 from betty.plugin import PluginDefinition, PluginTypeDefinition
 from betty.typing import RuntimeCheckableSequence, is_runtime_checkable_sequence
 
@@ -202,17 +201,18 @@ class ContentTypeNegotiator(
         """
 
 
-class _CollectionMappingNegotiator[
-    KeyT,
-    ResolvableKeyT,
-    MatchT: Not[None],
-    UnsupportedT: Exception,
-    ValueT,
-](
-    MappingNegotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT, ValueT],
-    Collection[ValueT],
+@final
+class _MediaTypeMappingNegotiator(
+    MappingNegotiator[
+        MediaType,
+        ResolvableMediaType,
+        tuple["ContentTypeDefinition", MediaType],
+        UnsupportedMediaType | MissingMediaType,
+        "ContentTypeDefinition",
+    ],
+    MediaTypeNegotiator,
 ):
-    def __contains__(self, key: ResolvableKeyT | KeyT):
+    def __contains__(self, key: ResolvableMediaType):
         return self._resolve(key) in self._values
 
     def __iter__(self):
@@ -223,31 +223,24 @@ class _CollectionMappingNegotiator[
 
 
 @final
-class _MediaTypeMappingNegotiator(
-    _CollectionMappingNegotiator[
-        MediaType,
-        ResolvableMediaType,
-        tuple["ContentTypeDefinition", MediaType],
-        UnsupportedMediaType | MissingMediaType,
-        MediaType,
-    ],
-    MediaTypeNegotiator,
-):
-    pass
-
-
-@final
 class _ExtensionMappingNegotiator(
-    _CollectionMappingNegotiator[
+    MappingNegotiator[
         Extension,
         ResolvableExtension,
         tuple["ContentTypeDefinition", Extension],
         UnsupportedExtension | MissingMediaType,
-        Extension,
+        "ContentTypeDefinition",
     ],
     ExtensionNegotiator,
 ):
-    pass
+    def __contains__(self, key: ResolvableExtension):
+        return self._resolve(key) in self._values
+
+    def __iter__(self):
+        return self._values.__iter__()
+
+    def __len__(self):
+        return self._values.__len__()
 
 
 @final
@@ -293,16 +286,21 @@ class ContentTypeDefinition(
                 else (media_type,),
             )
         )
-        extensions = (
-            tuple(extension)
-            if is_runtime_checkable_sequence(extension)
-            else (extension,)
+        extensions = tuple(
+            map(
+                Extension,
+                extension if is_runtime_checkable_sequence(extension) else (extension,),
+            )
         )
         assert media_types or extensions, (
             "A content type must have at least one media type or extension."
         )
-        self._media_types = _MediaTypeMappingNegotiator(self)
-        self._extensions = _ExtensionMappingNegotiator(self)
+        self._media_types = _MediaTypeMappingNegotiator(
+            lambda content_type: media_types, pipe, MediaType, self
+        )
+        self._extensions = _ExtensionMappingNegotiator(
+            lambda content_type: extensions, pipe, Extension, self
+        )
 
     @property
     def media_type(self) -> MediaType:
@@ -335,11 +333,11 @@ class ContentTypeDefinition(
 
     @override
     def request(
-        self, other: ResolvableId[ContentTypeDefinition] | None, /
+        self, key: ResolvableId[ContentTypeDefinition] | None, /
     ) -> ContentTypeDefinition | None:
-        if other is None:
+        if key is None:
             return None
-        if resolve_id(other) == self.id:
+        if resolve_id(key) == self.id:
             return self
         return None
 
@@ -356,12 +354,12 @@ class ContentTypeDefinition(
 
 @final
 class ContentTypeRepository(
-    _CollectionMappingNegotiator[
+    MappingNegotiator[
         MachineName,
         ResolvableId[ContentTypeDefinition] | None,
         ContentTypeDefinition,
         UnsupportedContentType | MissingMediaType,
-        Extension,
+        ContentTypeDefinition,
     ],
     ContentTypeNegotiator,
 ):
@@ -370,14 +368,42 @@ class ContentTypeRepository(
     """
 
     def __init__(self, *content_types: ContentTypeDefinition):
-        self._content_types = {
-            content_type.id: content_type for content_type in content_types
-        }
-        self._media_types = _MediaTypeMappingNegotiator(self)
-        self._extensions = _ExtensionMappingNegotiator(self)
+        super().__init__(
+            lambda content_type: [content_type.id],
+            pipe,
+            lambda key: NoKey if key is None else resolve_id(key),
+            *content_types,
+        )
+        self._media_types = _MediaTypeMappingNegotiator(
+            lambda content_type: content_type.media_types,
+            pipe,
+            MediaType,
+            *content_types,
+        )
+        self._extensions = _ExtensionMappingNegotiator(
+            lambda content_type: content_type.extensions,
+            pipe,
+            Extension,
+            *content_types,
+        )
+
+    def __contains__(self, key: ResolvableId[ContentTypeDefinition] | None):
+        if key is None:
+            return False
+        return self._resolve(key) in self._values
+
+    def __getitem__(
+        self, key: ResolvableId[ContentTypeDefinition]
+    ) -> ContentTypeDefinition:
+        resolved_key = self._resolve(key)
+        assert resolved_key is not NoKey
+        return self._values[resolved_key]
 
     def __iter__(self):
-        yield from self._content_types.values()
+        yield from self._values.values()
+
+    def __len__(self):
+        return self._values.__len__()
 
     @override
     def _new_unsupported(
