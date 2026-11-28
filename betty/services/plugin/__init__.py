@@ -73,6 +73,12 @@ class PluginServiceManager[
         GetServiceT,
     ]
 ):
+    # @todo Can we use the descriptors so that if they're called with the owner as the first arg (before any plugin definitions)
+    # @todo we set these plugins as 'init' plugins, rather than returning a requirement?
+    # @todo - Project.license.require(ProjectAuthor) -> return a requirement
+    # @todo - Project.license.require(project, ProjectAuthor) -> set an init plugin
+    # @todo
+    # @todo
     request: Final[_PluginServiceManagerRequestGetter] = (
         _PluginServiceManagerRequestGetter()
     )
@@ -88,6 +94,11 @@ class PluginServiceManager[
         """
         The type of service plugin.
         """
+
+    @final
+    def __init_subclass__(cls) -> None:
+        # @todo Will this work at this stage? :)
+        assert issubclass(cls, PluginService | PluginCollectionService)
 
     @override
     def pre_init_owner(self, owner: OwnerT, /) -> None:
