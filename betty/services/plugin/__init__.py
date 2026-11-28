@@ -77,7 +77,7 @@ class PluginServiceManager[
     # @todo we set these plugins as 'init' plugins, rather than returning a requirement?
     # @todo - Project.license.require(ProjectAuthor) -> return a requirement
     # @todo - Project.license.require(project, ProjectAuthor) -> set an init plugin
-    # @todo
+    # @todo Whatever we do, build it solely around the concept of requirements/requests.
     # @todo
     request: Final[_PluginServiceManagerRequestGetter] = (
         _PluginServiceManagerRequestGetter()
