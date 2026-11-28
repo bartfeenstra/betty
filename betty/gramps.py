@@ -818,31 +818,24 @@ class GrampsLoader:
             path=file_path,
         )
         mime = file_element.get("mime")
-        # @todo Validate first, then request!
-        # @todo Extract this into a separate method?
-        # @todo
-        # @todo Ideeally we'd use error locations, but that is for the next PR that is in progress...
-        # @todo
-        # @todo Remember that this is some of Betty's oldest code. We'd probably do good to reduce the number of
-        # @todo variations in translatable strings, because we want to expand our loading and validation in the near
-        # @todo future as well... (e.g. raise an error specific to a value, then add the Gramps entity and the relevant
-        # @todo field/attribute as a location.
-        # @todo
-        # @todo
-        content_type = self._project.app.known_content_types.request(mime)
-        if mime and not content_type:
-            await self._ui.message(
-                _(
-                    "The Gramps {gramps_entity_reference} entity has a MIME type of {attribute_value}, which is not a known content type. This MIME type was ignored.",
-                ).format(
-                    gramps_entity_reference=str(
-                        GrampsEntityReference(GrampsEntityType.OBJECT, file_id)
-                    ),
-                    attribute_value=Quote(mime),
-                ),
-                Severity.WARN,
+        if mime is not None:
+            content_type_match = (
+                self._project.app.known_content_types.media_types.request(mime)
             )
-        file.content_type = content_type
+            if content_type_match:
+                file.content_type = content_type_match[0]
+            else:
+                await self._ui.message(
+                    _(
+                        "The Gramps {gramps_entity_reference} entity has a MIME type of {attribute_value}, which is not a known content type. This MIME type was ignored.",
+                    ).format(
+                        gramps_entity_reference=str(
+                            GrampsEntityReference(GrampsEntityType.OBJECT, file_id)
+                        ),
+                        attribute_value=Quote(mime),
+                    ),
+                    Severity.WARN,
+                )
         description = file_element.get("description")
         if description:
             file.description = description
@@ -1465,10 +1458,12 @@ class GrampsLoader:
                     )
                 )
             if "content_type" in link_attributes:
-                content_type = self._project.app.known_content_types.request(
-                    link_attributes["content_type"]
+                content_type_match = (
+                    self._project.app.known_content_types.media_types.request(
+                        link_attributes["content_type"]
+                    )
                 )
-                if not content_type:
+                if not content_type_match:
                     await self._ui.message(
                         _(
                             "The Gramps {gramps_entity_reference} entity has a {attribute_name} attribute with value {attribute_value}, which is not a known content type. This content type was ignored.",
@@ -1482,7 +1477,7 @@ class GrampsLoader:
                         Severity.WARN,
                     )
                 else:
-                    link.content_type = content_type
+                    link.content_type = content_type_match[0]
             if "relationship" in link_attributes:
                 link.relationship = link_attributes["relationship"]
 
