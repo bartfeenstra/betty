@@ -44,7 +44,7 @@ class Imager:
         Image.init()
         for content_type in content_types:
             for format_id, format_mime in Image.MIME.items():
-                if content_type.request(format_mime):
+                if content_type.media_types.request(format_mime):
                     if format_id in Image.OPEN:
                         self._openable[content_type] = format_id
                     if format_id in Image.SAVE:
