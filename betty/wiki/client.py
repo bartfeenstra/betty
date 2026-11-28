@@ -206,7 +206,7 @@ class Client:
         image_info_api_data = await self._get_query_api_data(url)
         image_info = self._lookup_json(dict, image_info_api_data, "imageinfo", 0)
         image_info_mime = self._lookup_json(str, image_info, "mime")
-        image_content_type = self._content_type.request(image_info_mime)
+        image_content_type = self._content_type.media_types.request(image_info_mime)
         if not image_content_type:
             return None
         image_url = self._lookup_json(str, image_info, "url")

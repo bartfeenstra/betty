@@ -7,7 +7,7 @@ from __future__ import annotations
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Final, final
 
-from betty.content_type import ContentTypeRepository
+from betty.content_type import MappingExtensionNegotiator
 from betty.definition import HasDefinition
 from betty.definition.cls import ClsDefinition
 from betty.definition.human_facing import HumanFacingDefinition
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from betty.content_type import ContentTypeDefinition
     from betty.localizer import AnyLocalizable
     from betty.machine_name import ResolvableMachineName
-    from betty.pathlib import StrPath
+    from betty.pathlib import Extension, StrPath
     from betty.portable import PortableData
     from betty.requirement import Requires
 
@@ -81,12 +81,13 @@ class SerializerDefinition(
         self.content_type: Final[ContentTypeDefinition] = content_type
 
 
-# @todo Refactor this around ContentTypeNegotiator?
-def serializer_for(file: StrPath, *serializers: Serializer) -> Serializer:
+# @todo Refactor this into a service on App?
+def serializer_for(
+    file: StrPath, *serializers: Serializer
+) -> tuple[Serializer, Extension]:
     """
     Get the serializer for the given file extension.
     """
-    mapping = {
-        serializer.definition.content_type: serializer for serializer in serializers
-    }
-    return mapping[ContentTypeRepository(*mapping).extensions.require(file)[0]]
+    return MappingExtensionNegotiator(
+        lambda serializer: serializer.definition.content_type.extensions, *serializers
+    ).require(file)

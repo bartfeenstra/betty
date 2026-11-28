@@ -31,7 +31,7 @@ class SerializerOne(_Serializer):
 
 def test_serializer_for__with_supported_type() -> None:
     serializer = SerializerOne()
-    assert serializer_for(".one", serializer) is serializer
+    assert serializer_for(".one", serializer) == (serializer, ".one")
 
 
 def test_serializer_for_with_unsupported_type() -> None:

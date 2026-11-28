@@ -59,7 +59,7 @@ class MappingNegotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception, V
     def __init__(
         self,
         keyer: Callable[[ValueT], Iterable[KeyT]],
-        matcher: Callable[[ValueT], MatchT],
+        matcher: Callable[[KeyT, ValueT], MatchT],
         resolver: Callable[[ResolvableKeyT | KeyT], KeyT | NoKey],
         /,
         *values: ValueT,
@@ -79,4 +79,4 @@ class MappingNegotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception, V
         value = self._values.get(resolved_key, _NoMatch)
         if value is _NoMatch:
             return None
-        return self.__match(value)
+        return self.__match(resolved_key, value)

@@ -5,7 +5,7 @@ Content types.
 from __future__ import annotations
 
 from abc import abstractmethod
-from collections.abc import Collection
+from collections.abc import Callable, Collection, Iterable
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.definition.human_facing import HumanFacingDefinition
@@ -124,11 +124,11 @@ class MissingExtension(RuntimeError):
         )
 
 
-class MediaTypeNegotiator(
+class MediaTypeNegotiator[ValueT](
     Negotiator[
         MediaType,
         ResolvableMediaType,
-        tuple["ContentTypeDefinition", MediaType],
+        tuple[ValueT, MediaType],
         UnsupportedMediaType | MissingMediaType,
     ],
     Collection[MediaType],
@@ -147,11 +147,11 @@ class MediaTypeNegotiator(
         return UnsupportedMediaType(other, *self)
 
 
-class ExtensionNegotiator(
+class ExtensionNegotiator[ValueT](
     Negotiator[
         Extension,
         ResolvableExtension,
-        tuple["ContentTypeDefinition", Extension],
+        tuple[ValueT, Extension],
         UnsupportedExtension | MissingMediaType,
     ],
     Collection[Extension],
@@ -201,17 +201,27 @@ class ContentTypeNegotiator(
         """
 
 
+# @todo Merge this into MediaTypeNegotiator?
 @final
-class _MediaTypeMappingNegotiator(
+class MappingMediaTypeNegotiator[ValueT](
     MappingNegotiator[
         MediaType,
         ResolvableMediaType,
-        tuple["ContentTypeDefinition", MediaType],
+        tuple[ValueT, MediaType],
         UnsupportedMediaType | MissingMediaType,
-        "ContentTypeDefinition",
+        ValueT,
     ],
-    MediaTypeNegotiator,
+    MediaTypeNegotiator[ValueT],
 ):
+    """
+    A media type negotiator backed by a mapping.
+    """
+
+    def __init__(
+        self, keyer: Callable[[ValueT], Iterable[MediaType]], /, *values: ValueT
+    ):
+        super().__init__(keyer, lambda key, value: (value, key), MediaType, *values)
+
     def __contains__(self, key: ResolvableMediaType):
         return self._resolve(key) in self._values
 
@@ -222,17 +232,27 @@ class _MediaTypeMappingNegotiator(
         return self._values.__len__()
 
 
+# @todo Merge this into ExtensionNegotiator?
 @final
-class _ExtensionMappingNegotiator(
+class MappingExtensionNegotiator[ValueT](
     MappingNegotiator[
         Extension,
         ResolvableExtension,
-        tuple["ContentTypeDefinition", Extension],
+        tuple[ValueT, Extension],
         UnsupportedExtension | MissingMediaType,
-        "ContentTypeDefinition",
+        ValueT,
     ],
-    ExtensionNegotiator,
+    ExtensionNegotiator[ValueT],
 ):
+    """
+    An extension negotiator backed by a mapping.
+    """
+
+    def __init__(
+        self, keyer: Callable[[ValueT], Iterable[Extension]], /, *values: ValueT
+    ):
+        super().__init__(keyer, lambda key, value: (value, key), Extension, *values)
+
     def __contains__(self, key: ResolvableExtension):
         return self._resolve(key) in self._values
 
@@ -295,10 +315,10 @@ class ContentTypeDefinition(
         assert media_types or extensions, (
             "A content type must have at least one media type or extension."
         )
-        self._media_types = _MediaTypeMappingNegotiator(
+        self._media_types = MappingMediaTypeNegotiator(
             lambda content_type: media_types, pipe, MediaType, self
         )
-        self._extensions = _ExtensionMappingNegotiator(
+        self._extensions = MappingExtensionNegotiator(
             lambda content_type: extensions, pipe, Extension, self
         )
 
@@ -370,21 +390,15 @@ class ContentTypeRepository(
     def __init__(self, *content_types: ContentTypeDefinition):
         super().__init__(
             lambda content_type: [content_type.id],
-            pipe,
+            lambda _, value: value,
             lambda key: NoKey if key is None else resolve_id(key),
             *content_types,
         )
-        self._media_types = _MediaTypeMappingNegotiator(
-            lambda content_type: content_type.media_types,
-            pipe,
-            MediaType,
-            *content_types,
+        self._media_types = MappingMediaTypeNegotiator(
+            lambda content_type: content_type.media_types, *content_types
         )
-        self._extensions = _ExtensionMappingNegotiator(
-            lambda content_type: content_type.extensions,
-            pipe,
-            Extension,
-            *content_types,
+        self._extensions = MappingExtensionNegotiator(
+            lambda content_type: content_type.extensions, *content_types
         )
 
     def __contains__(self, key: ResolvableId[ContentTypeDefinition] | None):
