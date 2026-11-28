@@ -206,8 +206,8 @@ class Client:
         image_info_api_data = await self._get_query_api_data(url)
         image_info = self._lookup_json(dict, image_info_api_data, "imageinfo", 0)
         image_info_mime = self._lookup_json(str, image_info, "mime")
-        image_content_type = self._content_type.media_types.request(image_info_mime)
-        if not image_content_type:
+        content_type_match = self._content_type.media_types.request(image_info_mime)
+        if not content_type_match:
             return None
         image_url = self._lookup_json(str, image_info, "url")
         image_title = self._lookup_json(str, image_info, "canonicaltitle")
@@ -225,7 +225,7 @@ class Client:
         await write(image_path, image_data, mode="wb")
         return Image(
             image_path,
-            image_content_type,
+            content_type_match[0],
             # Strip "File:" or any translated equivalent from the beginning of the image's title.
             image_title[image_title.index(":") + 1 :],
             image_wikimedia_commons_url,

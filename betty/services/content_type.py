@@ -24,6 +24,8 @@ class HasContentTypes(ServiceLevel, HasPluginServices):
     """
 
     # @todo Can we come up with a better name?
+    # @todo Can we be a bit hacky and just override the service above with a new service value that is
+    # @todo ContentTypeRepository? ContentTypeRepository should ideally subclass Catalog as well.
     @final
     @service
     def known_content_types(self) -> ContentTypeRepository:

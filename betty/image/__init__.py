@@ -34,10 +34,11 @@ class Imager:
     The imager.
     """
 
+    publishable: Final[ContentTypeRepository] = ContentTypeRepository(
+        avif, bmp, gif, jpeg, jpeg_xl, png, svg, webp
+    )
+
     def __init__(self, content_types: ContentTypeRepository, /):
-        self.publishable: Final[ContentTypeRepository] = ContentTypeRepository(
-            avif, bmp, gif, jpeg, jpeg_xl, png, svg, webp
-        )
         self._openable: MutableMapping[ContentTypeDefinition, str] = {}
         self._savable: MutableMapping[ContentTypeDefinition, str] = {}
         Image.init()

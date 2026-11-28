@@ -47,6 +47,10 @@ class Negotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception](
         raise self._new_unsupported(key)
 
 
+# @todo Consider refactoring this onto Catalog, so its more consistent and we can easily use it
+# @todo to override plugin services.
+# @todo
+# @todo
 class MappingNegotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT: Exception, ValueT](
     Negotiator[KeyT, ResolvableKeyT, MatchT, UnsupportedT]
 ):
