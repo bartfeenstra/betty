@@ -79,8 +79,8 @@ class PluginServiceManager[
 
     require: Final[_PluginServiceRequirementGetter] = _PluginServiceRequirementGetter()
 
-    def __init__(self, plugin_type: type[DefinitionT], /, *, auto: bool = True):
-        super().__init__(self.new_service)
+    def __init__(self, factory: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT], plugin_type: type[DefinitionT], /, *, auto: bool = True):
+        super().__init__(factory)
         self.plugin_type: Final[type[DefinitionT]] = plugin_type
         """
         The type of service plugin.

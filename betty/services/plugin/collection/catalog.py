@@ -24,6 +24,9 @@ class _PluginNotFound(PluginNotFound, KeyError):
     pass
 
 
+# @todo This does not have to be a base class. It can be a function, and we use that as a new_service default.
+# @todo
+# @todo
 class CatalogPluginServiceManager[
     OwnerT: ResolvableServiceLevelHasPluginServices,
     DefinitionT: PluginDefinition,

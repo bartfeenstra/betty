@@ -13,6 +13,9 @@ from betty.services.plugin.collection import CollectionPluginServiceManager
 from betty.services.plugin.definition import PluginDefinitionServiceManager
 
 
+# @todo Same here. DOes this need to be a base class? Let's flatten things!
+# @todo
+# @todo
 class CollectionPluginDefinitionServiceManager[
     OwnerT: ResolvableServiceLevelHasPluginServices,
     DefinitionT: PluginDefinition,
