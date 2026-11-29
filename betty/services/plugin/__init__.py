@@ -4,6 +4,7 @@ Plugin services.
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from asyncio import gather
 from collections.abc import Callable, Mapping, MutableSequence
 from itertools import chain
@@ -108,7 +109,7 @@ def new_catalog[OwnerT, DefinitionT: PluginDefinition, PluginT](
 
 @final
 class _PluginServiceDepender[
-    OwnerT: HasPluginServices,
+    OwnerT: ResolvableServiceLevelHasPluginServices,
     DefinitionT: PluginDefinition,
     GetServiceT,
 ]:
@@ -147,16 +148,15 @@ class _PluginServiceDependenderGetter:
     def __init__(self, dependency: type[PluginServiceDependency], /):
         self._dependency = dependency
 
-    def __get__[DefinitionT: PluginDefinition, GetServiceT](
+    def __get__[
+        OwnerT: ResolvableServiceLevelHasPluginServices,
+        DefinitionT: PluginDefinition,
+        GetServiceT,
+    ](
         self,
-        instance: PluginService[
-            ResolvableServiceLevelHasPluginServices,
-            DefinitionT,
-            GetServiceT,
-            Any,
-        ],
+        instance: PluginService[OwnerT, DefinitionT, GetServiceT, Any],
         owner: Any,
-    ) -> _PluginServiceDepender[DefinitionT, GetServiceT]:
+    ) -> _PluginServiceDepender[OwnerT, DefinitionT, GetServiceT]:
         return _PluginServiceDepender(instance, self._dependency)
 
 
@@ -269,13 +269,36 @@ class PluginServiceManager[
         raise NotImplementedError
 
 
+class _PluginService[
+    OwnerT: ResolvableServiceLevelHasPluginServices,
+    DefinitionT: PluginDefinition,
+    GetServiceT,
+    InitT,
+](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+    def __init__(
+        self,
+        plugin_type: type[DefinitionT],
+        /,
+        *,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        resolve: Callable[[InitT], MachineName] = resolve_id,
+    ):
+        super().__init__(self._new_service, plugin_type)
+        self._new = new
+        self._resolve = resolve
+
+    @abstractmethod
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        pass
+
+
 @final
 class PluginService[
     OwnerT: ResolvableServiceLevelHasPluginServices,
     DefinitionT: PluginDefinition,
     GetServiceT,
     InitT,
-](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+](_PluginService[OwnerT, DefinitionT, GetServiceT, InitT]):
     """
     A service that uses a single plugin.
     """
@@ -286,11 +309,12 @@ class PluginService[
         /,
         *,
         new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        resolve: Callable[[InitT], MachineName] = resolve_id,
     ):
-        super().__init__(self._new_service, plugin_type)
-        self._new = new
+        super().__init__(plugin_type, new=new, resolve=resolve)
         self._optional = False
 
+    @override
     def _new_service(self, owner: OwnerT, /) -> GetServiceT:
         # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
         # @todo like PluginManufacturer
@@ -303,14 +327,16 @@ class PluginService[
         """
         Create a new service like this one, but with the given plugin factory.
         """
-        return type(self)(self.plugin_type, new=new)
+        return type(self)(self.plugin_type, new=new, resolve=self._resolve)
 
     @property
     def optional(self) -> PluginService[OwnerT, DefinitionT, GetServiceT | None, InitT]:
         """
         Return a new service like this one, but that allows ``None``.
         """
-        new = type(self)(self.plugin_type, new=self._factory_uh_oooooh_to_do)
+        new = type(self)(
+            self.plugin_type, new=self._factory_uh_oooooh_to_do, resolve=self._resolve
+        )
         new._optional = True
         return new
 
@@ -322,7 +348,7 @@ class PluginCollectionService[
     GetServiceT,
     GetServiceItemT,
     InitT,
-](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+](_PluginService[OwnerT, DefinitionT, GetServiceT, InitT]):
     """
     A service that uses a collection of plugins.
     """
@@ -335,13 +361,14 @@ class PluginCollectionService[
         auto: bool = True,
         new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
         new_collection: NewCollection[OwnerT, DefinitionT, GetServiceT] = new_catalog,
+        resolve: Callable[[InitT], MachineName] = resolve_id,
     ):
-        super().__init__(self._new_service, plugin_type)
+        super().__init__(plugin_type, new=new, resolve=resolve)
         # @todo Add requests for all available auto plugins somewhere
         self._auto = auto
-        self._new = new
         self._new_collection = new_collection
 
+    @override
     def _new_service(self, owner: OwnerT, /) -> GetServiceT:
         # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
         # @todo like PluginManufacturer
@@ -361,6 +388,7 @@ class PluginCollectionService[
             auto=self._auto,
             new=new,
             new_collection=self._new_collection,
+            resolve=self._resolve,
         )
 
     def new_collection(
@@ -374,6 +402,7 @@ class PluginCollectionService[
             auto=self._auto,
             new=self._new,
             new_collection=new_collection,
+            resolve=self._resolve,
         )
 
 
