@@ -234,35 +234,26 @@ class PluginServiceManager[
         return service()
 
     @final
-    def __get_init_plugins(
-        self, owner: OwnerT, /
-    ) -> MutableSequence[InitT | ResolvableDefinition[DefinitionT]]:
-        return self._requirements.get(owner)
-
-    @final
     def get_init_plugins(
         self, owner: OwnerT, /
     ) -> Iterable[InitT | ResolvableDefinition[DefinitionT]]:
         """
         Get the initial plugins for the given service provider.
         """
-        return self.__get_init_plugins(owner)
+        # @todo
+        raise NotImplementedError
 
     @final
-    async def init_plugins(
-        self,
-        owner: OwnerT,
-        /,
-        *plugins: InitT | ResolvableDefinition[DefinitionT],
-    ) -> None:
+    async def init_plugins(self, owner: OwnerT, /, *plugins: DefinitionT) -> None:
         """
         Initialize the plugins.
         """
-        setattr(
-            owner,
-            f"_plugin_service_plugins_{self.ownership.name}",
-            tuple(await self.prepare_plugins(owner, *plugins)),
-        )
+        owner.assert_not_bootstrapped()
+        # @todo Maybe this is just where we store the final collection of plugins represented by the service.
+        # @todo That collection is immutable, internal to the plugin service manager (but stored on the owner),
+        # @todo and can be used by third parties to query if a plugin is enabled for a service (once the owner has
+        # @todo bootstrapped), regardless of whether the service itself has bootstrapped yet (or will ever).
+        raise NotImplementedError
 
     @final
     def get_plugins(
@@ -272,7 +263,8 @@ class PluginServiceManager[
         Get the initialized plugins.
         """
         owner.assert_bootstrapped()
-        return getattr(owner, f"_plugin_service_plugins_{self.ownership.name}")
+        # @todo
+        raise NotImplementedError
 
 
 @final
