@@ -214,6 +214,8 @@ class PluginServiceManager[
 
     def __set_name__(self, owner: type[OwnerT], name: str):
         super().__set_name__(owner, name)
+        # @todo Should this allow any old requirement?
+        # @todo Or just some specific values, such as InitT?
         self._requires = Attr[OwnerT, MutableSequence[Requirement]](
             f"_plugin_service_requires_{self.ownership.name}"
         )
