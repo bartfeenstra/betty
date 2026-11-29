@@ -119,7 +119,8 @@ from betty.service_provider import (
     ServiceProviderManufacturer,
 )
 from betty.services.asset import HasAssets
-from betty.services.plugin import PluginCollectionService, PluginService, new_instance
+from betty.services.plugin import PluginCollectionService, PluginService
+from betty.services.plugin.cls import new_instance
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore

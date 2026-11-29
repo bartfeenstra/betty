@@ -40,8 +40,8 @@ from betty.service import Service
 from betty.services.asset import HasAssets
 from betty.services.plugin import (
     PluginCollectionService,
-    new_instance,
 )
+from betty.services.plugin.cls import new_instance
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore

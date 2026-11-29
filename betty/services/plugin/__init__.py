@@ -10,16 +10,11 @@ from collections.abc import Callable, Mapping, MutableSequence
 from itertools import chain
 from typing import TYPE_CHECKING, Any, Final, Self, final, overload, override
 
-from betty.asyncio import LazyReAwaitable, ReAwaitable
 from betty.classtools.class_var import ClassVars
-from betty.collection.catalog import Catalog
-from betty.collections.catalog.dict import FrozenDictCatalog
 from betty.definition import ResolvableDefinition, resolve_definition
-from betty.definition.cls import ClsDefinition
-from betty.definition.id import ResolvableId, resolve_id
+from betty.definition.id import resolve_id
 from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.functools import LazyReCallable
-from betty.life_cycle import Bootstrappable, Shutdownable
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.machine_name import MachineName
 from betty.operator import Attr
@@ -33,13 +28,12 @@ from betty.requirements.plugin_service import (
 )
 from betty.service import Service, ServiceManager
 from betty.service_level import ResolvableServiceLevel, resolve_service_level
+from betty.services.plugin.catalog import new_catalog
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from ty_extensions import Intersection
-
-    from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
 type NewPlugin[OwnerT, DefinitionT: PluginDefinition, PluginT] = Callable[
@@ -50,7 +44,6 @@ type NewCollection[OwnerT, PluginT, NewT] = Callable[
 ]
 
 
-# @todo Move this elsewhere?
 def new_definition[OwnerT, DefinitionT: PluginDefinition](
     _owner: OwnerT, plugin: DefinitionT, /
 ) -> DefinitionT:
@@ -58,53 +51,6 @@ def new_definition[OwnerT, DefinitionT: PluginDefinition](
     Resolve a plugin to its definition.
     """
     return plugin
-
-
-# @todo Move this elsewhere?
-def new_instance[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
-    DefinitionT: Intersection[PluginDefinition, ClsDefinition],
-    PluginT,
-](
-    owner: OwnerT,
-    # @todo
-    # item: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
-    item: ManufacturablePlugin[DefinitionT, PluginManufacturer, PluginT],
-    /,
-) -> ReAwaitable[PluginT]:
-    """
-    Create a new plugin instance service item from its init value.
-    """
-    services = resolve_service_level(owner)
-
-    async def _get_plugin() -> PluginT:
-        plugin = await services.factory.new(
-            item.cls if isinstance(item, ClsDefinition) else item
-        )
-        if isinstance(plugin, Bootstrappable | Shutdownable):
-            await owner.life_cycle.bind(plugin)
-        return plugin
-
-    return LazyReAwaitable(_get_plugin)
-
-
-# @todo Move this elsewhere?
-type PluginServiceCatalog[DefinitionT: PluginDefinition, ItemT] = Catalog[
-    MachineName, ResolvableId[DefinitionT], ItemT
-]
-
-
-# @todo Move this elsewhere?
-def new_catalog[OwnerT, DefinitionT: PluginDefinition, PluginT](
-    _owner: OwnerT, new: Mapping[MachineName, PluginT], /
-) -> PluginServiceCatalog[DefinitionT, PluginT]:
-    """
-    Create a new catalog for a plugin collection service.
-    """
-    # @todo Sort items here, or elsewhere?
-    return FrozenDictCatalog[MachineName, ResolvableId[DefinitionT], PluginT](
-        new, key=resolve_id
-    )
 
 
 @final
