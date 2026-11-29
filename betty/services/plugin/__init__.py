@@ -6,9 +6,8 @@ from __future__ import annotations
 
 from asyncio import gather
 from collections.abc import Callable, Mapping, MutableSequence
-from functools import partial
 from itertools import chain
-from typing import TYPE_CHECKING, Any, Final, Protocol, Self, final, overload, override
+from typing import TYPE_CHECKING, Any, Final, Self, final, overload, override
 
 from betty.asyncio import LazyReAwaitable, ReAwaitable
 from betty.classtools.class_var import ClassVars
@@ -26,9 +25,13 @@ from betty.operator import Attr
 from betty.plugin import PluginDefinition
 from betty.prop import HasProps
 from betty.requirement import Requirement
+from betty.requirements.plugin_service import (
+    PluginServiceDependency,
+    PluginServiceRequest,
+    PluginServiceRequirement,
+)
 from betty.service import Service, ServiceManager, ServiceOrFactory
 from betty.service_level import ResolvableServiceLevel, resolve_service_level
-from betty.typing import Unreachable
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -99,48 +102,47 @@ def new_catalog[OwnerT, DefinitionT: PluginDefinition, PluginT](
     )
 
 
-class _PluginServiceManagerRequester[
+@final
+class _PluginServiceDepender[
+    OwnerT: HasPluginServices,
     DefinitionT: PluginDefinition,
     GetServiceT,
-](Protocol):
+]:
+    def __init__(
+        self,
+        service: PluginServiceManager[OwnerT, DefinitionT],
+        dependency: type[PluginServiceDependency],
+        /,
+    ):
+        self._service = service
+        self._dependency = dependency
+
     @overload
     def __call__(
-        self, owner: HasPluginServices, *plugins: ResolvableDefinition[DefinitionT]
+        self, owner: OwnerT, *plugins: ResolvableDefinition[DefinitionT]
     ) -> None:
         pass
 
     @overload
     def __call__(
         self, *plugins: ResolvableDefinition[DefinitionT]
-    ) -> PluginServiceRequest[DefinitionT, GetServiceT]:
+    ) -> PluginServiceDependency[DefinitionT, GetServiceT]:
         pass
 
     def __call__(self, *args):
-        raise Unreachable
-
-
-class _PluginServiceManagerRequirer[
-    DefinitionT: PluginDefinition,
-    GetServiceT,
-](Protocol):
-    @overload
-    def __call__(
-        self, owner: HasPluginServices, *plugins: ResolvableDefinition[DefinitionT]
-    ) -> None:
-        pass
-
-    @overload
-    def __call__(
-        self, *plugins: ResolvableDefinition[DefinitionT]
-    ) -> PluginServiceRequirement[DefinitionT, GetServiceT]:
-        pass
-
-    def __call__(self, *args):
-        raise Unreachable
+        if args and isinstance(args[0], HasPluginServices):
+            # @todo Handle require/request
+            self._service._require.get(args[0]).extend(args[1:])
+        else:
+            return self._dependency(self._service, *args)
+        return None
 
 
 @final
-class _PluginServiceRequesterGetter:
+class _PluginServiceDependenderGetter:
+    def __init__(self, dependency: type[PluginServiceDependency], /):
+        self._dependency = dependency
+
     def __get__[DefinitionT: PluginDefinition, GetServiceT](
         self,
         instance: PluginService[
@@ -150,23 +152,8 @@ class _PluginServiceRequesterGetter:
             Any,
         ],
         owner: Any,
-    ) -> _PluginServiceManagerRequester[DefinitionT, GetServiceT]:
-        return partial(PluginServiceRequest, instance)
-
-
-@final
-class _PluginServiceRequirerGetter:
-    def __get__[DefinitionT: PluginDefinition, GetServiceT](
-        self,
-        instance: PluginService[
-            ResolvableServiceLevelHasPluginServices,
-            DefinitionT,
-            GetServiceT,
-            Any,
-        ],
-        owner: Any,
-    ) -> _PluginServiceManagerRequirer[DefinitionT, GetServiceT]:
-        return partial(PluginServiceRequirement, instance)
+    ) -> _PluginServiceDepender[DefinitionT, GetServiceT]:
+        return _PluginServiceDepender(instance, self._dependency)
 
 
 class PluginServiceManager[
@@ -187,13 +174,12 @@ class PluginServiceManager[
     A manager for a services that uses plugins.
     """
 
-    # @todo Can we use the descriptors so that if they're called with the owner as the first arg (before any plugin definitions)
-    # @todo we set these plugins as 'init' plugins, rather than returning a requirement?
-    # @todo - Project.license.require(ProjectAuthor) -> return a requirement
-    # @todo - Project.license.require(project, ProjectAuthor) -> set an init plugin
-    # @todo Whatever we do, build it solely around the concept of requirements/requests.
-    # @todo
-    request: Final[_PluginServiceRequesterGetter] = _PluginServiceRequesterGetter()
+    request: Final[_PluginServiceDependenderGetter] = _PluginServiceDependenderGetter(
+        PluginServiceRequest
+    )
+    require: Final[_PluginServiceDependenderGetter] = _PluginServiceDependenderGetter(
+        PluginServiceRequirement
+    )
 
     def __init__(
         self,
@@ -216,14 +202,17 @@ class PluginServiceManager[
         super().__set_name__(owner, name)
         # @todo Should this allow any old requirement?
         # @todo Or just some specific values, such as InitT?
-        self._requires = Attr[OwnerT, MutableSequence[Requirement]](
-            f"_plugin_service_requires_{self.ownership.name}"
+        self._requests = Attr[OwnerT, MutableSequence[Requirement]](
+            f"_plugin_service_requests_{self.ownership.name}"
+        )
+        self._requirements = Attr[OwnerT, MutableSequence[Requirement]](
+            f"_plugin_service_requirements_{self.ownership.name}"
         )
 
     @override
     def pre_init_owner(self, owner: OwnerT, /) -> None:
         super().pre_init_owner(owner)
-        self._requires.set(owner, [])
+        self._requirements.set(owner, [])
 
     # @todo Move to factories
     @final
@@ -246,7 +235,7 @@ class PluginServiceManager[
     def __get_init_plugins(
         self, owner: OwnerT, /
     ) -> MutableSequence[InitT | ResolvableDefinition[DefinitionT]]:
-        return self._requires.get(owner)
+        return self._requirements.get(owner)
 
     @final
     def get_init_plugins(
@@ -295,8 +284,6 @@ class PluginService[
     A service that uses a single plugin.
     """
 
-    require: Final[_PluginServiceRequirerGetter] = _PluginServiceRequirerGetter()
-
     def __init__(
         self,
         plugin_type: type[DefinitionT],
@@ -342,9 +329,6 @@ class PluginCollectionService[
     """
     A service that uses a collection of plugins.
     """
-
-    # @todo Can we add a max number of plugins?
-    require: Final[_PluginServiceRequirerGetter] = _PluginServiceRequirerGetter()
 
     def __init__(
         self,

@@ -22,8 +22,11 @@ if TYPE_CHECKING:
     )
 
 
-class _PluginServiceManagerDependency[DefinitionT: PluginDefinition, GetServiceT]:
-    @final
+class PluginServiceDependency[DefinitionT: PluginDefinition, GetServiceT]:
+    """
+    A dependency on a plugin service.
+    """
+
     def __init__(
         self,
         service: PluginServiceManager[
@@ -49,6 +52,24 @@ class _PluginServiceManagerDependency[DefinitionT: PluginDefinition, GetServiceT
         """
         The definitions of the required service plugins.
         """
+
+
+@final
+class PluginServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
+    PluginServiceDependency[DefinitionT, GetServiceT]
+):
+    """
+    A request from a plugin service.
+    """
+
+
+@final
+class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
+    PluginServiceDependency[DefinitionT, GetServiceT]
+):
+    """
+    A requirement from a plugin service.
+    """
 
     async def __call__(self, services: ServiceLevel, /) -> GetServiceT:
         """
@@ -82,39 +103,3 @@ class _PluginServiceManagerDependency[DefinitionT: PluginDefinition, GetServiceT
                 "Cannot locate the {service} service on any available service level."
             ).format(service=self.service.ownership.fully_qualified_name),
         )
-
-
-@final
-class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
-    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
-):
-    """
-    A requirement from a plugin service.
-    """
-
-
-@final
-class PluginServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
-    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
-):
-    """
-    A request from a plugin service.
-    """
-
-
-@final
-class PluginCollectionServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
-    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
-):
-    """
-    A requirement from a plugin collection service.
-    """
-
-
-@final
-class PluginCollectionServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
-    _PluginServiceManagerDependency[DefinitionT, GetServiceT]
-):
-    """
-    A request from a plugin collection service.
-    """
