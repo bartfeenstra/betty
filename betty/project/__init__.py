@@ -119,11 +119,7 @@ from betty.service_provider import (
     ServiceProviderManufacturer,
 )
 from betty.services.asset import HasAssets
-from betty.services.plugin import (
-    PluginCollectionService,
-    PluginService,
-    new_instance,
-)
+from betty.services.plugin import PluginCollectionService, PluginService, new_instance
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore
@@ -136,9 +132,7 @@ if TYPE_CHECKING:
     from betty.localizer import AnyLocalizable
     from betty.media_type import ResolvableMediaType
     from betty.pathlib import StrPath
-    from betty.services.plugin import (
-        SupportPlugins,
-    )
+    from betty.services.plugin import SupportPlugins
     from betty.store import TransientStore
     from betty.url_generator import UrlGenerator
 

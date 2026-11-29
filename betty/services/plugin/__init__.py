@@ -4,18 +4,24 @@ Service plugin management.
 
 from __future__ import annotations
 
-from abc import abstractmethod
 from asyncio import gather
 from collections.abc import Callable, MutableSequence
 from functools import partial
 from itertools import chain
 from typing import TYPE_CHECKING, Any, Final, Protocol, Self, final, override
 
+from betty.asyncio import LazyReAwaitable, ReAwaitable
 from betty.classtools.class_var import ClassVars
+from betty.collection.catalog import Catalog
+from betty.collections.catalog.dict import FrozenDictCatalog
 from betty.definition import ResolvableDefinition, resolve_definition
+from betty.definition.cls import ClsDefinition
+from betty.definition.id import ResolvableId, resolve_id
 from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.functools import LazyReCallable
+from betty.life_cycle import Bootstrappable, Shutdownable
 from betty.life_cycle.manage import ManagedLifeCycle
+from betty.machine_name import MachineName
 from betty.plugin import PluginDefinition
 from betty.prop import HasProps
 from betty.service import Service, ServiceManager, ServiceOrFactory
@@ -27,10 +33,69 @@ if TYPE_CHECKING:
 
     from ty_extensions import Intersection
 
-    from betty.machine_name import MachineName
+    from betty.plugin.factory import ManufacturablePlugin
     from betty.requirement import Requirement
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
+type NewPlugin[OwnerT, DefinitionT: PluginDefinition, PluginT] = Callable[
+    [OwnerT, DefinitionT], PluginT
+]
+type NewCollection[OwnerT, PluginT, NewT] = Callable[[OwnerT, Iterable[PluginT]], NewT]
+
+
+# @todo Move this elsewhere?
+def new_definition[OwnerT, DefinitionT: PluginDefinition](
+    _owner: OwnerT, plugin: DefinitionT, /
+) -> DefinitionT:
+    """
+    Resolve a plugin to its definition.
+    """
+    return plugin
+
+
+# @todo Move this elsewhere?
+def new_instance[OwnerT, DefinitionT: PluginDefinition](
+    owner: OwnerT,
+    item: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
+    /,
+) -> ReAwaitable[PluginT]:
+    """
+    Create a new plugin instance service item from its init value.
+    """
+    services = resolve_service_level(
+        owner,  # ty:ignore[invalid-argument-type]
+    )
+
+    async def _get_plugin() -> PluginT:
+        plugin = await services.factory.new(
+            item.cls if isinstance(item, ClsDefinition) else item  # ty: ignore[invalid-argument-type]
+        )
+        if isinstance(plugin, Bootstrappable | Shutdownable):
+            await owner.life_cycle.bind(plugin)
+        return plugin
+
+    return LazyReAwaitable(_get_plugin)
+
+
+# @todo Move this elsewhere?
+type PluginServiceCatalog[DefinitionT: PluginDefinition, ItemT] = Catalog[
+    MachineName, ResolvableId[DefinitionT], ItemT
+]
+
+
+def new_catalog[OwnerT, DefinitionT: PluginDefinition](
+    owner: OwnerT, /
+) -> PluginServiceCatalog[DefinitionT, GetServiceItemT]:
+    """
+    Create a new catalog for a plugin collection service.
+    """
+    return FrozenDictCatalog[MachineName, ResolvableId[DefinitionT], GetServiceItemT](
+        {
+            self.resolve_init_plugin_id(plugin): self.new_service_item(owner, plugin)
+            for plugin in self.get_plugins(owner)
+        },
+        key=resolve_id,
+    )
 
 
 class _PluginServiceRequirementPlugins[
@@ -72,6 +137,10 @@ class PluginServiceManager[
         GetServiceT,
     ]
 ):
+    """
+    A manager for a services that uses plugins.
+    """
+
     # @todo Can we use the descriptors so that if they're called with the owner as the first arg (before any plugin definitions)
     # @todo we set these plugins as 'init' plugins, rather than returning a requirement?
     # @todo - Project.license.require(ProjectAuthor) -> return a requirement
@@ -177,24 +246,6 @@ class PluginServiceManager[
         owner.assert_bootstrapped()
         return getattr(owner, f"_plugin_service_plugins_{self.ownership.name}")
 
-    @abstractmethod
-    def resolve_init_plugin_id(
-        self, plugin: InitT | ResolvableDefinition[DefinitionT], /
-    ) -> MachineName:
-        """
-        Resolve a service plugin definition to its plugin ID.
-        """
-
-
-# @todo Move this
-def new_definition():
-    return resolve_definition(self.get_plugins(owner)[0])
-
-
-# @todo Move this
-def new_instance():
-    raise NotImplementedError
-
 
 @final
 class PluginService[
@@ -203,6 +254,10 @@ class PluginService[
     GetServiceT,
     InitT,
 ](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+    """
+    A service that uses a single plugin.
+    """
+
     require: Final[_PluginServiceRequirementGetter] = _PluginServiceRequirementGetter()
 
     def __init__(
@@ -210,14 +265,33 @@ class PluginService[
         plugin_type: type[DefinitionT],
         /,
         *,
-        new: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT] = new_definition,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
     ):
-        super().__init__(new, plugin_type)
+        super().__init__(self._new_service, plugin_type)
+        self._new = new
+        self._optional = False
+
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
+        # @todo like PluginManufacturer
+        return self._new(owner, get_plugin(owner))
 
     def new[NewGetServiceT](
-        self, new: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT], /
+        self, new: NewPlugin[OwnerT, DefinitionT, NewGetServiceT], /
     ) -> PluginService[OwnerT, DefinitionT, NewGetServiceT, InitT]:
-        return type(self)(self.plugin_type, new)
+        """
+        Create a new service like this one, but with the given plugin factory.
+        """
+        return type(self)(self.plugin_type, new=new)
+
+    @property
+    def optional(self) -> PluginService[OwnerT, DefinitionT, GetServiceT | None, InitT]:
+        """
+        Return a new service like this one, but that allows ``None``.
+        """
+        new = type(self)(self.plugin_type, new=self._factory_uh_oooooh_to_do)
+        new._optional = True
+        return new
 
 
 @final
@@ -225,8 +299,13 @@ class PluginCollectionService[
     OwnerT: ResolvableServiceLevelHasPluginServices,
     DefinitionT: PluginDefinition,
     GetServiceT,
+    GetServiceItemT,
     InitT,
 ](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+    """
+    A service that uses a collection of plugins.
+    """
+
     require: Final[_PluginCollectionServiceRequirementGetter] = (
         _PluginCollectionServiceRequirementGetter()
     )
@@ -237,27 +316,45 @@ class PluginCollectionService[
         /,
         *,
         auto: bool = True,
-        new: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT] = new_catalog,
-        new_item=new_definition,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        new_collection: NewCollection[OwnerT, DefinitionT, GetServiceT] = new_catalog,
     ):
-        # @todo `new_service` should perhaps not be a regular factory, but a callable that accepts the service and the
-        # @todo initialized items as two args?
         super().__init__(self._new_service, plugin_type)
         self._auto = auto
         self._new = new
-        self._new_item = new_item
+        self._new_collection = new_collection
 
-    def _new_service(self) -> GetServiceT:
-        raise NotImplementedError
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
+        # @todo like PluginManufacturer
+        return self._new_collection(owner, get_plugins(owner))
 
-    def new(self, new, /) -> PluginCollectionService:
+    def new[NewGetServiceT](
+        self, new: NewPlugin[OwnerT, DefinitionT, GetServiceT], /
+    ) -> PluginCollectionService[
+        OwnerT, DefinitionT, NewGetServiceT, GetServiceItemT, InitT
+    ]:
+        """
+        Create a new service like this one, but with the given plugin factory.
+        """
         return type(self)(
-            self.plugin_type, auto=self._auto, new=new, new_item=self._new_item
+            self.plugin_type,
+            auto=self._auto,
+            new=new,
+            new_collection=self._new_collection,
         )
 
-    def new_item(self, new_item, /) -> PluginCollectionService:
+    def new_collection(
+        self, new_collection: NewCollection[OwnerT, DefinitionT, GetServiceT], /
+    ) -> PluginCollectionService:
+        """
+        Create a new service like this one, but with the given collection factory.
+        """
         return type(self)(
-            self.plugin_type, auto=self._auto, new=self._new, new_item=new_item
+            self.plugin_type,
+            auto=self._auto,
+            new=self._new,
+            new_collection=new_collection,
         )
 
 
