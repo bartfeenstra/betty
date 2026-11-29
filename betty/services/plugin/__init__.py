@@ -1,5 +1,5 @@
 """
-Service plugin management.
+Plugin services.
 """
 
 from __future__ import annotations
@@ -60,7 +60,11 @@ def new_definition[OwnerT, DefinitionT: PluginDefinition](
 
 
 # @todo Move this elsewhere?
-def new_instance[OwnerT, DefinitionT: PluginDefinition, PluginT](
+def new_instance[
+    OwnerT: ResolvableServiceLevelHasPluginServices,
+    DefinitionT: Intersection[PluginDefinition, ClsDefinition],
+    PluginT,
+](
     owner: OwnerT,
     item: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
     /,
@@ -68,13 +72,11 @@ def new_instance[OwnerT, DefinitionT: PluginDefinition, PluginT](
     """
     Create a new plugin instance service item from its init value.
     """
-    services = resolve_service_level(
-        owner,  # ty:ignore[invalid-argument-type]
-    )
+    services = resolve_service_level(owner)
 
     async def _get_plugin() -> PluginT:
         plugin = await services.factory.new(
-            item.cls if isinstance(item, ClsDefinition) else item  # ty: ignore[invalid-argument-type]
+            item.cls if isinstance(item, ClsDefinition) else item
         )
         if isinstance(plugin, Bootstrappable | Shutdownable):
             await owner.life_cycle.bind(plugin)
