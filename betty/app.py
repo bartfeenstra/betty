@@ -82,7 +82,7 @@ class App(RequirableServiceLevel, HasAssets):
 
     media_types = PluginCollectionService(MediaTypeDefinition)
     rate_limits = PluginCollectionService(RateLimitDefinition)
-    serializers = PluginCollectionService(SerializerDefinition, new_item=new_instance)
+    serializers = PluginCollectionService(SerializerDefinition, new=new_instance)
 
     def __init__(
         self,

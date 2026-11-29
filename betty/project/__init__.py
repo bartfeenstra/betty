@@ -643,21 +643,19 @@ class Project(
     copyright_notice = PluginService(CopyrightNoticeDefinition, new=new_instance)
     css_resources = PluginCollectionService(CssResourceDefinition)
     document_providers = PluginCollectionService(
-        DocumentProviderDefinition, new_item=new_instance
+        DocumentProviderDefinition, new=new_instance
     )
-    enrichers = PluginCollectionService(EnricherDefinition, new_item=new_instance)
-    jinja_filters = PluginCollectionService(
-        JinjaFilterDefinition, new_item=new_instance
-    )
-    jinja_tests = PluginCollectionService(JinjaTestDefinition, new_item=new_instance)
+    enrichers = PluginCollectionService(EnricherDefinition, new=new_instance)
+    jinja_filters = PluginCollectionService(JinjaFilterDefinition, new=new_instance)
+    jinja_tests = PluginCollectionService(JinjaTestDefinition, new=new_instance)
     js_resources = PluginCollectionService(JsResourceDefinition)
     license = PluginService(LicenseDefinition, new=new_instance)
     links = PluginCollectionService(LinkDefinition)
-    loaders = PluginCollectionService(LoaderDefinition, new_item=new_instance)
-    renderers = PluginCollectionService(RendererDefinition, new_item=new_instance)
-    servers = PluginCollectionService(ServerDefinition, new_item=new_instance)
+    loaders = PluginCollectionService(LoaderDefinition, new=new_instance)
+    renderers = PluginCollectionService(RendererDefinition, new=new_instance)
+    servers = PluginCollectionService(ServerDefinition, new=new_instance)
     service_providers = PluginCollectionService(
-        ServiceProviderDefinition, new_item=new_instance
+        ServiceProviderDefinition, new=new_instance
     )
 
     def __init__(
