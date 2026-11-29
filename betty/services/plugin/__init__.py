@@ -30,7 +30,7 @@ from betty.requirements.plugin_service import (
     PluginServiceRequest,
     PluginServiceRequirement,
 )
-from betty.service import Service, ServiceManager, ServiceOrFactory
+from betty.service import Service, ServiceManager
 from betty.service_level import ResolvableServiceLevel, resolve_service_level
 
 if TYPE_CHECKING:
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 
     from ty_extensions import Intersection
 
-    from betty.plugin.factory import ManufacturablePlugin
+    from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
 type NewPlugin[OwnerT, DefinitionT: PluginDefinition, PluginT] = Callable[
@@ -66,7 +66,9 @@ def new_instance[
     PluginT,
 ](
     owner: OwnerT,
-    item: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
+    # @todo
+    # item: ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
+    item: ManufacturablePlugin[DefinitionT, PluginManufacturer, PluginT],
     /,
 ) -> ReAwaitable[PluginT]:
     """
@@ -185,7 +187,7 @@ class PluginServiceManager[
 
     def __init__(
         self,
-        new_service: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT],
+        new_service: Callable[[OwnerT], GetServiceT],
         plugin_type: type[DefinitionT],
         /,
     ):
@@ -292,7 +294,8 @@ class PluginService[
     def _new_service(self, owner: OwnerT, /) -> GetServiceT:
         # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
         # @todo like PluginManufacturer
-        return self._new(owner, get_plugin(owner))
+        # return self._new(owner, get_plugin(owner))
+        raise NotImplementedError
 
     def new[NewGetServiceT](
         self, new: NewPlugin[OwnerT, DefinitionT, NewGetServiceT], /
@@ -342,7 +345,8 @@ class PluginCollectionService[
     def _new_service(self, owner: OwnerT, /) -> GetServiceT:
         # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
         # @todo like PluginManufacturer
-        return self._new_collection(owner, get_plugins(owner))
+        # return self._new_collection(owner, get_plugins(owner))
+        raise NotImplementedError
 
     def new[NewGetServiceT](
         self, new: NewPlugin[OwnerT, DefinitionT, GetServiceT], /
