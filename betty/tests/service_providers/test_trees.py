@@ -10,7 +10,7 @@ class TestTrees:
     async def test_generate(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as project:
             project.debug = True
-            Project.service_providers.add_init_plugins(project, Trees)
+            Project.service_providers.require(project, Trees)
             async with project:
                 await generate(project)
                 with open(

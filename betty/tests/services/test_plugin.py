@@ -54,7 +54,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
-                type(self).plugins.add_init_plugins(self, plugin)
+                type(self).plugins.require(self, plugin)
 
         async with _Owner() as owner:
             assert plugin in owner.plugins
@@ -134,7 +134,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
-                type(self).plugins.add_init_plugins(self, plugin)
+                type(self).plugins.require(self, plugin)
 
         async with _Owner() as owner:
             assert plugin in owner.plugins
@@ -156,7 +156,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: tuple(plugins)}
                     )
                 )
-                type(self).dependents.add_init_plugins(self, init_plugin)
+                type(self).dependents.require(self, init_plugin)
 
         dependency = DummyPluginDefinition("dependency")
         dependent = DummyPluginDefinition(
@@ -221,7 +221,7 @@ class _PluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
         super().__init__(
             services=ServiceLevel(plugin_discoveries={DummyPluginDefinition: plugins})
         )
-        type(self).my_first_service.add_init_plugins(self, *plugins)
+        type(self).my_first_service.require(self, *plugins)
 
 
 class TestPluginServiceManager:

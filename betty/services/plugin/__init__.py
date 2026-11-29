@@ -168,11 +168,13 @@ class PluginServiceManager[
         # @todo Will this work at this stage? :)
         assert issubclass(cls, PluginService | PluginCollectionService)
 
+    # @todo Move to subclasses
     @override
     def pre_init_owner(self, owner: OwnerT, /) -> None:
         super().pre_init_owner(owner)
         setattr(owner, f"_plugin_service_init_plugins_{self.ownership.name}", [])
 
+    # @todo Move to factories
     @final
     @override
     def _new_service_getter(self, owner: OwnerT, /) -> Callable[[], GetServiceT]:

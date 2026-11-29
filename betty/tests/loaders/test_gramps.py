@@ -51,7 +51,7 @@ class TestGramps:
             f.write(family_tree_xml.encode("utf-8"))
 
         async with new_isolated_project() as project:
-            Project.loaders.add_init_plugins(
+            Project.loaders.require(
                 project,
                 LoaderManufacturer(
                     Gramps.definition,
@@ -95,7 +95,7 @@ class TestGramps:
             f.write(family_tree_xml.encode("utf-8"))
 
         async with new_isolated_project() as project:
-            Project.loaders.add_init_plugins(
+            Project.loaders.require(
                 project,
                 LoaderManufacturer(
                     Gramps.definition,
@@ -147,7 +147,7 @@ class TestGramps:
             f.write(family_tree_xml.encode("utf-8"))
 
         async with new_isolated_project() as project:
-            Project.loaders.add_init_plugins(
+            Project.loaders.require(
                 project,
                 LoaderManufacturer(
                     Gramps.definition,
@@ -278,7 +278,7 @@ class TestGramps:
                 f.write(family_tree_two_xml.encode("utf-8"))
 
             async with new_isolated_project() as project:
-                Project.loaders.add_init_plugins(
+                Project.loaders.require(
                     project,
                     LoaderManufacturer(
                         Gramps.definition,

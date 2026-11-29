@@ -34,7 +34,7 @@ class TestIndex:
                     alias="nl",
                 ),
             ]
-            Project.service_providers.add_init_plugins(project, RaspberryMint)
+            Project.service_providers.require(project, RaspberryMint)
             async with project:
                 yield project
 

@@ -32,7 +32,7 @@ class TestPopulateLinks:
         )
 
         async with new_isolated_project() as project:
-            Project.enrichers.add_init_plugins(project, PopulateLinks)
+            Project.enrichers.require(project, PopulateLinks)
             async with project:
                 link = Link("https://example.com")
                 project.ancestry.add(link)

@@ -21,7 +21,7 @@ class TestPluginDefinitionsService(PluginServiceManagerTestBase):
 
         def __init__(self, *init_plugins: ResolvableDefinition[DummyPluginDefinition]):
             super().__init__(services=TestPluginDefinitionsService._services)
-            type(self).my_first_service.add_init_plugins(self, *init_plugins)
+            type(self).my_first_service.require(self, *init_plugins)
 
     async def test_new_service__without_plugin_definitions(self) -> None:
         owner = self._Owner()

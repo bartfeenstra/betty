@@ -43,7 +43,7 @@ class TestPrivatizeAncestry:
         FileReference(citation, citation_file)
 
         async with new_isolated_project() as project:
-            Project.enrichers.add_init_plugins(project, Privatizer)
+            Project.enrichers.require(project, Privatizer)
             async with project:
                 project.ancestry.add(person, source, citation)
                 await load(project)

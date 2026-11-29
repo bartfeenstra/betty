@@ -24,7 +24,7 @@ class TestSearchUi:
         PersonName(individual=cls.individual_name, person=person)
         async with Project.new_isolated() as project:
             project.ancestry[Person].add(person)
-            Project.service_providers.add_init_plugins(project, RaspberryMint)
+            Project.service_providers.require(project, RaspberryMint)
             async with project:
                 await generate(project)
                 async with await project_builtin.ProjectBuiltinServer.new(

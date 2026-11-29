@@ -66,10 +66,10 @@ async def create_project(
         url=url or "https://example.com",
     )
     project.author = _("Bart Feenstra and contributors")
-    Project.enrichers.add_init_plugins(project, Deriver, Wiki)
+    Project.enrichers.require(project, Deriver, Wiki)
     project.generate_entity_list_html = [Person, Event, Place, Source]
-    Project.links.add_init_plugins(project, betty_documentation, betty_github)
-    Project.loaders.add_init_plugins(project, Demo)
+    Project.links.require(project, betty_documentation, betty_github)
+    Project.loaders.require(project, Demo)
     project.locales = [
         # The first configured locale is the project default.
         default_locale,
@@ -82,7 +82,7 @@ async def create_project(
     ]
     project.name = "demo"
     project.per_page = 10
-    Project.service_providers.add_init_plugins(
+    Project.service_providers.require(
         project,
         Maps,
         RaspberryMint,

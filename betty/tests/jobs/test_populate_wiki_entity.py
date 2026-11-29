@@ -18,7 +18,7 @@ class TestPopulateWikiEntity:
         m_populate = mocker.patch("betty.wiki.populator.Populator.populate")
         entity = DummyEntityOne()
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Wiki)
+            Project.service_providers.require(project, Wiki)
             async with project:
                 await do(PopulateWikiEntity(entity, project=project))
         m_populate.assert_awaited_once_with(entity)
@@ -29,7 +29,7 @@ class TestPopulateWikiEntity:
         m_populate = mocker.patch("betty.wiki.populator.Populator.populate")
         link = Link("https://en.wikipedia.org/wiki/Amsterdam")
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Wiki)
+            Project.service_providers.require(project, Wiki)
             async with project:
                 await do(
                     PopulateLink(

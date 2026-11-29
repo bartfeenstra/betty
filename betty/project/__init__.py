@@ -691,8 +691,8 @@ class Project(
             plugin_discoveries=plugins, support_plugins=support, upstream=app
         )
         cls = type(self)
-        cls.copyright_notice.add_init_plugins(self, copyright_notice or ProjectAuthor)
-        cls.license.add_init_plugins(self, license or AllRightsReserved)
+        cls.copyright_notice.require(self, copyright_notice or ProjectAuthor)
+        cls.license.require(self, license or AllRightsReserved)
         self.ancestry: Final[EntityPool] = EntityPool()
         """
         The project's ancestry.
@@ -747,14 +747,14 @@ class Project(
         project.author = data.author
         project.clean_urls = data.clean_urls
         project.debug = data.debug
-        cls.enrichers.add_init_plugins(project, *data.enrichers)
+        cls.enrichers.require(project, *data.enrichers)
         project.generate_entity_list_html = data.generate_entity_list_html
         project.lifetime_threshold = data.lifetime_threshold
-        cls.loaders.add_init_plugins(project, *data.loaders)
+        cls.loaders.require(project, *data.loaders)
         project.locales = data.locales
         project.logo = data.logo
         project.name = data.name
-        cls.service_providers.add_init_plugins(project, *data.service_providers)
+        cls.service_providers.require(project, *data.service_providers)
         return project
 
     @classmethod

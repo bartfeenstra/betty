@@ -64,7 +64,7 @@ class MapsTestBase:
                     names=[PlaceName(_place_name)],
                 ),
             )
-            Project.service_providers.add_init_plugins(
+            Project.service_providers.require(
                 project,
                 Maps,
                 *map(ServiceProviderManufacturer.resolve, cls.get_other_extensions()),

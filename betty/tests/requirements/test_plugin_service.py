@@ -49,7 +49,7 @@ class _PluginServiceRequirementTestServices(ServiceLevel, HasPluginServices):
                 )
             }
         )
-        type(self).my_first_plugins.add_init_plugins(self, *my_first_plugins)
+        type(self).my_first_plugins.require(self, *my_first_plugins)
 
     my_first_plugins = _PluginServiceRequirementTestPluginServiceManager()
 

@@ -30,7 +30,7 @@ class TestDeriver:
 
         async with new_isolated_project() as project:
             project.ancestry.add(person)
-            Project.enrichers.add_init_plugins(project, Deriver)
+            Project.enrichers.require(project, Deriver)
             async with project:
                 with record_added(project.ancestry) as added:
                     await load(project)
