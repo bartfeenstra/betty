@@ -1,13 +1,11 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.requirement", "betty.requirements.service_level", "pytest"}
+__lazy_modules__ = {"betty.requirement", "betty.requirements.service", "pytest"}
 
 import pytest
 
 from betty.requirement import UnmetRequirement
-from betty.requirements.service_level import (
-    ServiceLevelTransformer,
-)
+from betty.requirements.service import ServiceLevelTransformer
 from betty.service import ServiceLevel
 
 

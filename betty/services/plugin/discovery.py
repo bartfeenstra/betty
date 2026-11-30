@@ -35,9 +35,10 @@ class HasPluginDiscovery(ServiceLevel):
         self,
         *args: Any,
         plugin_discoveries: PluginDiscoveries = empty_frozen_dict,
+        upstream: ServiceLevel | None = None,
         **kwargs: Any,
     ):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, upstream=upstream, **kwargs)
         self._plugin_discoveries = plugin_discoveries
 
     @service
