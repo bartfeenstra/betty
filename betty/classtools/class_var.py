@@ -28,9 +28,6 @@ class ClassVarOwnership[OwnerT, ClassVarT: ClassVar]:
         The fully qualified class var name.
         """
 
-    def __repr__(self) -> str:
-        return f"<{self.__class__.__name__} {fully_qualified_name(self.var)} @ {self.fully_qualified_name}>"
-
 
 class ClassVar[OwnerT]:
     """
@@ -43,7 +40,7 @@ class ClassVar[OwnerT]:
         self.__ownership = ClassVarOwnership(owner, name, self)
 
     def __repr__(self) -> str:
-        return self.__ownership.__repr__()
+        return f"<{fully_qualified_name(type(self))} @ {self.ownership.fully_qualified_name}>"
 
     @final
     @property

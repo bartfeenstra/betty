@@ -55,13 +55,6 @@ class TestClassVarOwnership:
             == "betty.tests.classtools.test_class_var:_ClassVarOwner.my_first_class_var"
         )
 
-    def test___repr__(self) -> None:
-        sut = ClassVarOwnership(_ClassVarOwner, "my_first_class_var", _OwnedClassVar())
-        assert (
-            repr(sut)
-            == "<ClassVarOwnership betty.tests.classtools.test_class_var:_OwnedClassVar @ betty.tests.classtools.test_class_var:_ClassVarOwner.my_first_class_var>"
-        )
-
 
 class TestClassVar:
     def test_ownership(self) -> None:
