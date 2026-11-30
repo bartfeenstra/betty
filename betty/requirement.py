@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING, Any, Concatenate, Self, final, overload, overr
 
 from betty.asyncio import ResolvableAwaitable, resolve_await
 from betty.exception import HumanFacingException
-from betty.functools import CallableDecorator, DecoratedCallable, DecoratedCallableType
+from betty.functools.decor import CallableDecorator
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Iterable
 
+    from betty.functools.decor import DecoratedCallable, DecoratedCallableType
     from betty.service_level import ServiceLevel
 
 
