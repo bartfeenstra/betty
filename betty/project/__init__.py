@@ -119,9 +119,8 @@ from betty.service_provider import (
     ServiceProviderManufacturer,
 )
 from betty.services.asset import HasAssets
-from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
-from betty.services.plugin.instance.collection.catalog import PluginInstancesService
-from betty.services.plugin.instance.single import PluginInstanceService
+from betty.services.plugin import PluginCollectionService, PluginService
+from betty.services.plugin.cls import new_instance
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
 from betty.stores.no_op import NoOpStore
@@ -134,7 +133,6 @@ if TYPE_CHECKING:
     from betty.localizer import AnyLocalizable
     from betty.media_type import ResolvableMediaType
     from betty.pathlib import StrPath
-    from betty.plugin import PluginDefinition as PluginDefinition
     from betty.services.plugin import SupportPlugins
     from betty.store import TransientStore
     from betty.url_generator import UrlGenerator
@@ -643,19 +641,23 @@ class Project(
          - :py:class:`betty.project.ProjectConfig`
     """
 
-    copyright_notice = PluginInstanceService(CopyrightNoticeDefinition)
-    css_resources = PluginDefinitionsService(CssResourceDefinition)
-    document_providers = PluginInstancesService(DocumentProviderDefinition)
-    enrichers = PluginInstancesService(EnricherDefinition)
-    jinja_filters = PluginInstancesService(JinjaFilterDefinition)
-    jinja_tests = PluginInstancesService(JinjaTestDefinition)
-    js_resources = PluginDefinitionsService(JsResourceDefinition)
-    license = PluginInstanceService(LicenseDefinition)
-    links = PluginDefinitionsService(LinkDefinition)
-    loaders = PluginInstancesService(LoaderDefinition)
-    renderers = PluginInstancesService(RendererDefinition)
-    servers = PluginInstancesService(ServerDefinition)
-    service_providers = PluginInstancesService(ServiceProviderDefinition)
+    copyright_notice = PluginService(CopyrightNoticeDefinition, new=new_instance)
+    css_resources = PluginCollectionService(CssResourceDefinition)
+    document_providers = PluginCollectionService(
+        DocumentProviderDefinition, new=new_instance
+    )
+    enrichers = PluginCollectionService(EnricherDefinition, new=new_instance)
+    jinja_filters = PluginCollectionService(JinjaFilterDefinition, new=new_instance)
+    jinja_tests = PluginCollectionService(JinjaTestDefinition, new=new_instance)
+    js_resources = PluginCollectionService(JsResourceDefinition)
+    license = PluginService(LicenseDefinition, new=new_instance)
+    links = PluginCollectionService(LinkDefinition)
+    loaders = PluginCollectionService(LoaderDefinition, new=new_instance)
+    renderers = PluginCollectionService(RendererDefinition, new=new_instance)
+    servers = PluginCollectionService(ServerDefinition, new=new_instance)
+    service_providers = PluginCollectionService(
+        ServiceProviderDefinition, new=new_instance
+    )
 
     def __init__(
         self,
@@ -688,8 +690,8 @@ class Project(
             plugin_discoveries=plugins, support_plugins=support, upstream=app
         )
         cls = type(self)
-        cls.copyright_notice.add_init_plugins(self, copyright_notice or ProjectAuthor)
-        cls.license.add_init_plugins(self, license or AllRightsReserved)
+        cls.copyright_notice.require(self, copyright_notice or ProjectAuthor)
+        cls.license.require(self, license or AllRightsReserved)
         self.ancestry: Final[EntityPool] = EntityPool()
         """
         The project's ancestry.
@@ -744,14 +746,14 @@ class Project(
         project.author = data.author
         project.clean_urls = data.clean_urls
         project.debug = data.debug
-        cls.enrichers.add_init_plugins(project, *data.enrichers)
+        cls.enrichers.require(project, *data.enrichers)
         project.generate_entity_list_html = data.generate_entity_list_html
         project.lifetime_threshold = data.lifetime_threshold
-        cls.loaders.add_init_plugins(project, *data.loaders)
+        cls.loaders.require(project, *data.loaders)
         project.locales = data.locales
         project.logo = data.logo
         project.name = data.name
-        cls.service_providers.add_init_plugins(project, *data.service_providers)
+        cls.service_providers.require(project, *data.service_providers)
         return project
 
     @classmethod

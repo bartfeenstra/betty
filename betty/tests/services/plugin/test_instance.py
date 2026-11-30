@@ -1,5 +1,3 @@
-from typing import override
-
 import pytest
 
 from betty.plugin.factory import ManufacturablePlugin
@@ -22,7 +20,6 @@ from betty.test_utils.plugin import (
 from betty.tests.services.test_plugin import (
     PluginServiceManagerTestBase,
 )
-from betty.typing import Unreachable
 
 
 class _PluginInstanceServiceManagerTestSut(
@@ -36,10 +33,6 @@ class _PluginInstanceServiceManagerTestSut(
 ):
     def __init__(self):
         super().__init__(DummyPluginDefinition)
-
-    @override
-    def new_service(self, owner: HasPluginServices, /) -> DummyPlugin:
-        raise Unreachable
 
 
 class _PluginInstanceServiceManagerTestOwner(HasPluginServices, HasServiceLevel):

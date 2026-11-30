@@ -1,62 +1,106 @@
 """
-Service plugin management.
+Plugin services.
 """
 
 from __future__ import annotations
 
 from abc import abstractmethod
 from asyncio import gather
-from collections.abc import Callable, MutableSequence
-from functools import partial
+from collections.abc import Callable, Mapping, MutableMapping, MutableSet
 from itertools import chain
-from typing import TYPE_CHECKING, Any, Final, Protocol, Self, final, override
+from typing import TYPE_CHECKING, Any, Final, Self, final, overload, override
 
 from betty.classtools.class_var import ClassVars
 from betty.definition import ResolvableDefinition, resolve_definition
+from betty.definition.id import resolve_id
 from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.functools import LazyReCallable
 from betty.life_cycle.manage import ManagedLifeCycle
+from betty.machine_name import MachineName
+from betty.operator import Attr
 from betty.plugin import PluginDefinition
 from betty.prop import HasProps
-from betty.requirements.plugin_service import PluginServiceRequirement
+from betty.requirements.plugin_service import (
+    PluginServiceDependency,
+    PluginServiceRequest,
+    PluginServiceRequirement,
+)
 from betty.service import Service, ServiceManager
 from betty.service_level import ResolvableServiceLevel, resolve_service_level
-from betty.typing import Unreachable
+from betty.services.plugin.catalog import new_catalog
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from ty_extensions import Intersection
 
-    from betty.machine_name import MachineName
     from betty.requirement import Requirement
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
+type NewPlugin[OwnerT, DefinitionT: PluginDefinition, PluginT] = Callable[
+    [OwnerT, DefinitionT], PluginT
+]
+type NewCollection[OwnerT, PluginT, NewT] = Callable[
+    [OwnerT, Mapping[MachineName, PluginT]], NewT
+]
 
 
-class _PluginServiceRequirementPlugins[
-    DefinitionT: PluginDefinition,
-    GetServiceT,
-](Protocol):
-    def __call__(
-        self, *plugins: ResolvableDefinition[DefinitionT]
-    ) -> PluginServiceRequirement[DefinitionT, GetServiceT]:
-        raise Unreachable
+def new_definition[OwnerT, DefinitionT: PluginDefinition](
+    _owner: OwnerT, plugin: DefinitionT, /
+) -> DefinitionT:
+    """
+    Resolve a plugin to its definition.
+    """
+    return plugin
 
 
 @final
-class _PluginServiceRequirementGetter:
-    def __get__[DefinitionT: PluginDefinition, GetServiceT](
+class _PluginServiceDepender[
+    OwnerT: ResolvableServiceLevelHasPluginServices,
+    DefinitionT: PluginDefinition,
+    GetServiceT,
+    InitT,
+]:
+    def __init__(
         self,
-        instance: PluginServiceManager[
-            ResolvableServiceLevelHasPluginServices,
-            DefinitionT,
-            GetServiceT,
-            Any,
-        ],
+        add_dependency: Callable[[OwnerT, Iterable[InitT]], None],
+        new_dependency: Callable[[Iterable[InitT]], PluginServiceDependency],
+    ):
+        self._add_dependency = add_dependency
+        self._new_dependency = new_dependency
+
+    @overload
+    def __call__(self, owner: OwnerT, *plugins: InitT) -> None:
+        pass
+
+    @overload
+    def __call__(
+        self, *plugins: InitT
+    ) -> PluginServiceDependency[DefinitionT, GetServiceT]:
+        pass
+
+    def __call__(self, *args):
+        if args and isinstance(args[0], HasPluginServices):
+            owner = args[0]
+            plugins = args[1:]
+            self._add_dependency(owner, plugins)
+        else:
+            return self._new_dependency(args)
+        return None
+
+
+@final
+class _PluginServiceRequirerGetter:
+    def __get__[
+        OwnerT: ResolvableServiceLevelHasPluginServices,
+        DefinitionT: PluginDefinition,
+        GetServiceT,
+    ](
+        self,
+        instance: PluginService[OwnerT, DefinitionT, GetServiceT, Any],
         owner: Any,
-    ) -> _PluginServiceRequirementPlugins[DefinitionT, GetServiceT]:
-        return partial(PluginServiceRequirement, instance)
+    ) -> _PluginServiceDepender[OwnerT, DefinitionT, GetServiceT]:
+        return _PluginServiceDepender(instance, PluginServiceRequest)
 
 
 class PluginServiceManager[
@@ -74,35 +118,65 @@ class PluginServiceManager[
     ]
 ):
     """
-    A plugin service manager.
+    A manager for a services that uses plugins.
     """
 
-    require: Final[_PluginServiceRequirementGetter] = _PluginServiceRequirementGetter()
+    request: Final[_PluginServiceDependenderGetter] = _PluginServiceDependenderGetter(
+        PluginServiceRequest
+    )
+    require: Final[_PluginServiceDependenderGetter] = _PluginServiceDependenderGetter(
+        PluginServiceRequirement
+    )
 
-    def __init__(self, plugin_type: type[DefinitionT], /, *, auto: bool = True):
-        super().__init__(self.new_service)
+    def __init__(
+        self,
+        plugin_type: type[DefinitionT],
+        /,
+        *,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        # @todo Add a type alias for resolvers once we've confirmed they work.
+        resolve: Callable[[InitT], MachineName] = resolve_id,
+    ):
+        super().__init__(self._new_service, plugin_type)
+        self._new = new
+        self._resolve = resolve
         self.plugin_type: Final[type[DefinitionT]] = plugin_type
         """
         The type of service plugin.
         """
-        self.auto: Final[bool] = auto
-        """
-        Whether to automatically initialize plugins that declare themselves able to be enabled automatically.
-        """
+
+    @abstractmethod
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        pass
+
+    def __set_name__(self, owner: type[OwnerT], name: str):
+        super().__set_name__(owner, name)
+        self._inits = Attr[OwnerT, MutableMapping[MachineName, InitT]](
+            f"_plugin_service_inits_{self.ownership.name}"
+        )
+        self._requests = Attr[OwnerT, MutableSet[MachineName]](
+            f"_plugin_service_requests_{self.ownership.name}"
+        )
+        self._requirements = Attr[OwnerT, MutableSet[MachineName]](
+            f"_plugin_service_requirements_{self.ownership.name}"
+        )
 
     @override
     def pre_init_owner(self, owner: OwnerT, /) -> None:
         super().pre_init_owner(owner)
-        setattr(owner, f"_plugin_service_init_plugins_{self.ownership.name}", [])
+        self._inits.set(owner, {})
+        self._requests.set(owner, set())
+        self._requirements.set(owner, set())
 
+    # @todo Move to factories
     @final
     @override
     def _new_service_getter(self, owner: OwnerT, /) -> Callable[[], GetServiceT]:
         def plugin_service_manager_getter() -> GetServiceT:
-            factory = self._get_service_or_factory(owner)
-            if isinstance(factory, Service):
-                return factory.service
-            return factory(owner)
+            new_service = self._get_service_or_factory(owner)
+            if isinstance(new_service, Service):
+                return new_service.service
+            return new_service(owner)
 
         return LazyReCallable(plugin_service_manager_getter)
 
@@ -111,89 +185,119 @@ class PluginServiceManager[
     def _get_service(self, service: Callable[[], GetServiceT], /) -> GetServiceT:
         return service()
 
-    @final
-    def __get_init_plugins(
-        self, owner: OwnerT, /
-    ) -> MutableSequence[InitT | ResolvableDefinition[DefinitionT]]:
-        return getattr(owner, f"_plugin_service_init_plugins_{self.ownership.name}")
 
-    @final
-    def get_init_plugins(
-        self, owner: OwnerT, /
-    ) -> Iterable[InitT | ResolvableDefinition[DefinitionT]]:
-        """
-        Get the initial plugins for the given service provider.
-        """
-        return self.__get_init_plugins(owner)
+@final
+class PluginService[
+    OwnerT: ResolvableServiceLevelHasPluginServices,
+    DefinitionT: PluginDefinition,
+    GetServiceT,
+    InitT,
+](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+    """
+    A service that uses a single plugin.
+    """
 
-    @final
-    def add_init_plugins(
+    def __init__(
         self,
-        owner: OwnerT,
+        plugin_type: type[DefinitionT],
         /,
-        *plugins: InitT | ResolvableDefinition[DefinitionT],
-    ) -> None:
-        """
-        Add one or more plugins to initialize.
-        """
-        owner.assert_not_bootstrapped()
-        self.__get_init_plugins(owner).extend(plugins)
+        *,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        resolve: Callable[[InitT], MachineName] = resolve_id,
+    ):
+        super().__init__(plugin_type, new=new, resolve=resolve)
+        self._optional = False
 
-    @final
-    async def init_plugins(
+    @override
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
+        # @todo like PluginManufacturer
+        # return self._new(owner, get_plugin(owner))
+        raise NotImplementedError
+
+    def new[NewGetServiceT](
+        self, new: NewPlugin[OwnerT, DefinitionT, NewGetServiceT], /
+    ) -> PluginService[OwnerT, DefinitionT, NewGetServiceT, InitT]:
+        """
+        Create a new service like this one, but with the given plugin factory.
+        """
+        return type(self)(self.plugin_type, new=new, resolve=self._resolve)
+
+    @property
+    def optional(self) -> PluginService[OwnerT, DefinitionT, GetServiceT | None, InitT]:
+        """
+        Return a new service like this one, but that allows ``None``.
+        """
+        new = type(self)(
+            self.plugin_type, new=self._factory_uh_oooooh_to_do, resolve=self._resolve
+        )
+        new._optional = True
+        return new
+
+
+@final
+class PluginCollectionService[
+    OwnerT: ResolvableServiceLevelHasPluginServices,
+    DefinitionT: PluginDefinition,
+    GetServiceT,
+    GetServiceItemT,
+    InitT,
+](PluginServiceManager[OwnerT, DefinitionT, GetServiceT, InitT]):
+    """
+    A service that uses a collection of plugins.
+    """
+
+    def __init__(
         self,
-        owner: OwnerT,
+        plugin_type: type[DefinitionT],
         /,
-        *plugins: InitT | ResolvableDefinition[DefinitionT],
-    ) -> None:
+        *,
+        auto: bool = False,
+        new: NewPlugin[OwnerT, DefinitionT, GetServiceT] = new_definition,
+        new_collection: NewCollection[OwnerT, DefinitionT, GetServiceT] = new_catalog,
+        resolve: Callable[[InitT], MachineName] = resolve_id,
+    ):
+        super().__init__(plugin_type, new=new, resolve=resolve)
+        # @todo Add requests for all available auto plugins somewhere
+        self._auto = auto
+        self._new_collection = new_collection
+
+    @override
+    def _new_service(self, owner: OwnerT, /) -> GetServiceT:
+        # @todo How DO we get the plugin? And remember that 'init' plugins must also be able to be random shit,
+        # @todo like PluginManufacturer
+        # return self._new_collection(owner, get_plugins(owner))
+        raise NotImplementedError
+
+    def new[NewGetServiceT](
+        self, new: NewPlugin[OwnerT, DefinitionT, GetServiceT], /
+    ) -> PluginCollectionService[
+        OwnerT, DefinitionT, NewGetServiceT, GetServiceItemT, InitT
+    ]:
         """
-        Initialize the plugins.
+        Create a new service like this one, but with the given plugin factory.
         """
-        setattr(
-            owner,
-            f"_plugin_service_plugins_{self.ownership.name}",
-            tuple(await self.prepare_plugins(owner, *plugins)),
+        return type(self)(
+            self.plugin_type,
+            auto=self._auto,
+            new=new,
+            new_collection=self._new_collection,
+            resolve=self._resolve,
         )
 
-    async def prepare_plugins(
-        self,
-        owner: OwnerT,
-        /,
-        *plugins: InitT | ResolvableDefinition[DefinitionT],
-    ) -> Iterable[InitT | ResolvableDefinition[DefinitionT]]:
+    def new_collection(
+        self, new_collection: NewCollection[OwnerT, DefinitionT, GetServiceT], /
+    ) -> PluginCollectionService:
         """
-        Prepare the init plugins before the service is initialized.
-
-        Perform actions such as validation or ordering here.
+        Create a new service like this one, but with the given collection factory.
         """
-        # Deduplicate init plugins, where later ones override earlier ones.
-        return {
-            self.resolve_init_plugin_id(plugin): plugin for plugin in plugins
-        }.values()
-
-    @final
-    def get_plugins(
-        self, owner: OwnerT, /
-    ) -> Sequence[InitT | ResolvableDefinition[DefinitionT]]:
-        """
-        Get the initialized plugins.
-        """
-        owner.assert_bootstrapped()
-        return getattr(owner, f"_plugin_service_plugins_{self.ownership.name}")
-
-    @abstractmethod
-    def new_service(self, owner: OwnerT, /) -> GetServiceT:
-        """
-        Create the new service value for the given service provider.
-        """
-
-    @abstractmethod
-    def resolve_init_plugin_id(
-        self, plugin: InitT | ResolvableDefinition[DefinitionT], /
-    ) -> MachineName:
-        """
-        Resolve a service plugin definition to its plugin ID.
-        """
+        return type(self)(
+            self.plugin_type,
+            auto=self._auto,
+            new=self._new,
+            new_collection=new_collection,
+            resolve=self._resolve,
+        )
 
 
 class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
@@ -224,7 +328,7 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
                 *(
                     self.__collect_init_plugin(service, init_plugin)
                     for service in self.plugin_services
-                    for init_plugin in service.get_init_plugins(self)
+                    for init_plugin in service.get_dependencies(self)
                 ),
                 self.__collect_auto_plugins(),
                 *(

@@ -27,8 +27,8 @@ class TestDemo:
     ) -> None:
         mocker.patch("betty.wiki.populator.Populator.populate")
         async with new_isolated_project() as project:
-            Project.loaders.add_init_plugins(project, Demo)
-            Project.service_providers.add_init_plugins(project, Spdx)
+            Project.loaders.require(project, Demo)
+            Project.service_providers.require(project, Spdx)
             async with project:
                 await load(project)
                 assert len(project.ancestry[Person]) != 0

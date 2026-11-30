@@ -1,10 +1,7 @@
 from collections.abc import Sequence
-from typing import override
 
 from betty.definition import ResolvableDefinition
-from betty.definition.id import resolve_id
 from betty.definition.ordered import OrderedDefinition
-from betty.machine_name import MachineName
 from betty.plugin import PluginDefinition, PluginTypeDefinition
 from betty.service_level import HasServiceLevel, ServiceLevel
 from betty.services.plugin import (
@@ -16,7 +13,6 @@ from betty.test_utils.locale.localizable import dummy_countable_localizable
 from betty.tests.services.test_plugin import (
     PluginServiceManagerTestBase,
 )
-from betty.typing import Unreachable
 
 
 @PluginTypeDefinition(
@@ -40,29 +36,6 @@ class _CollectionPluginServiceManagerTestSut(
 ):
     def __init__(self):
         super().__init__(_DummyOrderedPluginDefinition)
-
-    @override
-    def new_service(
-        self, owner: HasPluginServices, /
-    ) -> Sequence[_DummyOrderedPluginDefinition]:
-        raise Unreachable
-
-    @override
-    def new_service_item(
-        self,
-        owner: HasPluginServices,
-        plugin: ResolvableDefinition[_DummyOrderedPluginDefinition],
-        /,
-    ) -> _DummyOrderedPluginDefinition:
-        raise Unreachable
-
-    @override
-    def resolve_init_plugin_id(
-        self,
-        plugin: ResolvableDefinition[_DummyOrderedPluginDefinition],
-        /,
-    ) -> MachineName:
-        return resolve_id(plugin)
 
 
 class _CollectionPluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):

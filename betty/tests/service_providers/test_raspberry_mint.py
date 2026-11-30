@@ -72,7 +72,7 @@ class TestRaspberryMint:
     @webpack_test
     async def test_generate(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, RaspberryMint)
+            Project.service_providers.require(project, RaspberryMint)
             async with project:
                 await generate(project)
                 assert (project.www_directory / "betty.webmanifest").is_file()
@@ -102,7 +102,7 @@ class TestRaspberryMintConfig(DataTestBase[RaspberryMintConfig]):
     ) -> None:
         sut = RaspberryMintConfig(regional_content={"unknown-region": []})
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, RaspberryMint)
+            Project.service_providers.require(project, RaspberryMint)
             async with project:
                 with pytest.raises(HumanFacingException) as exc_info:
                     await sut.validate(project)

@@ -4,8 +4,6 @@ from typing import override
 import pytest
 
 from betty.definition import ResolvableDefinition, resolve_definition
-from betty.definition.id import resolve_id
-from betty.machine_name import MachineName
 from betty.requirements.service import UnmetServiceRequirement
 from betty.service_level import DownstreamServiceLevel, ServiceLevel
 from betty.services.plugin import (
@@ -37,15 +35,7 @@ class _PluginServiceRequirementTestPluginServiceManager(
     def new_service(
         self, owner: ResolvableServiceLevelHasPluginServices, /
     ) -> Sequence[DummyPluginDefinition]:
-        return tuple(map(resolve_definition, self.get_init_plugins(owner)))
-
-    @override
-    def resolve_init_plugin_id(
-        self,
-        plugin: ResolvableDefinition[DummyPluginDefinition],
-        /,
-    ) -> MachineName:
-        return resolve_id(plugin)
+        return tuple(map(resolve_definition, self.get_dependencies(owner)))
 
 
 class _PluginServiceRequirementTestServices(ServiceLevel, HasPluginServices):
@@ -59,7 +49,7 @@ class _PluginServiceRequirementTestServices(ServiceLevel, HasPluginServices):
                 )
             }
         )
-        type(self).my_first_plugins.add_init_plugins(self, *my_first_plugins)
+        type(self).my_first_plugins.require(self, *my_first_plugins)
 
     my_first_plugins = _PluginServiceRequirementTestPluginServiceManager()
 

@@ -26,7 +26,7 @@ async def test_regional_content_front_page_summary(
     file: str, new_isolated_project: NewIsolatedProject
 ) -> None:
     async with new_isolated_project() as project:
-        Project.service_providers.add_init_plugins(
+        Project.service_providers.require(
             project,
             ServiceProviderManufacturer(
                 RaspberryMint,
@@ -54,7 +54,7 @@ async def test_regional_content_front_page_content(
     file: str, new_isolated_project: NewIsolatedProject
 ) -> None:
     async with new_isolated_project() as project:
-        Project.service_providers.add_init_plugins(
+        Project.service_providers.require(
             project,
             ServiceProviderManufacturer(
                 RaspberryMint,

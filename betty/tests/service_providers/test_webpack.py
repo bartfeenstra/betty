@@ -24,7 +24,7 @@ class TestWebpack:
 
         await write(webpack_build_directory / self._SENTINEL, self._SENTINEL)
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Webpack)
+            Project.service_providers.require(project, Webpack)
             async with project:
                 await generate(project)
                 assert (
@@ -33,7 +33,7 @@ class TestWebpack:
 
     async def test_builder(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Webpack)
+            Project.service_providers.require(project, Webpack)
             async with project:
                 webpack = await project.service_providers[Webpack]
                 assert await webpack.builder is await webpack.builder

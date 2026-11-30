@@ -22,13 +22,11 @@ if TYPE_CHECKING:
     )
 
 
-@final
-class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
+class PluginServiceDependency[DefinitionT: PluginDefinition, GetServiceT]:
     """
-    A requirement on a plugin service.
+    A dependency on a plugin service.
     """
 
-    @final
     def __init__(
         self,
         service: PluginServiceManager[
@@ -54,6 +52,24 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
         """
         The definitions of the required service plugins.
         """
+
+
+@final
+class PluginServiceRequest[DefinitionT: PluginDefinition, GetServiceT](
+    PluginServiceDependency[DefinitionT, GetServiceT]
+):
+    """
+    A request from a plugin service.
+    """
+
+
+@final
+class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT](
+    PluginServiceDependency[DefinitionT, GetServiceT]
+):
+    """
+    A requirement from a plugin service.
+    """
 
     async def __call__(self, services: ServiceLevel, /) -> GetServiceT:
         """

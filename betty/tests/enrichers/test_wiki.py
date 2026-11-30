@@ -23,7 +23,7 @@ class TestWiki:
         )
 
         async with new_isolated_project() as project:
-            Project.enrichers.add_init_plugins(project, Wiki)
+            Project.enrichers.require(project, Wiki)
             async with project:
                 entity = Link("https://example.com")
                 project.ancestry.add(entity)

@@ -1,9 +1,8 @@
 from collections.abc import Iterable, Sequence
-from typing import Final, override
+from typing import Final
 
 from betty.app import App
 from betty.definition import ResolvableDefinition
-from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.service import Service
 from betty.service_level import HasServiceLevel, ServiceLevel
@@ -21,7 +20,6 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
-from betty.typing import Unreachable
 
 
 class _HasPluginServices(HasPluginServices, HasServiceLevel):
@@ -56,7 +54,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
-                type(self).plugins.add_init_plugins(self, plugin)
+                type(self).plugins.require(self, plugin)
 
         async with _Owner() as owner:
             assert plugin in owner.plugins
@@ -136,7 +134,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
-                type(self).plugins.add_init_plugins(self, plugin)
+                type(self).plugins.require(self, plugin)
 
         async with _Owner() as owner:
             assert plugin in owner.plugins
@@ -158,7 +156,7 @@ class TestHasPluginServices:
                         plugin_discoveries={DummyPluginDefinition: tuple(plugins)}
                     )
                 )
-                type(self).dependents.add_init_plugins(self, init_plugin)
+                type(self).dependents.require(self, init_plugin)
 
         dependency = DummyPluginDefinition("dependency")
         dependent = DummyPluginDefinition(
@@ -215,22 +213,6 @@ class _PluginServiceManagerTestSut(
     def __init__(self, *, auto: bool = True):
         super().__init__(DummyPluginDefinition, auto=auto)
 
-    @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> Sequence[MachineName]:
-        raise Unreachable
-
-    @override
-    def resolve_init_plugin_id(
-        self,
-        plugin: ResolvableDefinition[DummyPluginDefinition] | DummyPluginManufacturer,
-        /,
-    ) -> MachineName:
-        if isinstance(plugin, DummyPluginManufacturer):
-            return plugin.plugin_id
-        return resolve_id(plugin)
-
 
 class _PluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
     my_first_service = _PluginServiceManagerTestSut()
@@ -239,7 +221,7 @@ class _PluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
         super().__init__(
             services=ServiceLevel(plugin_discoveries={DummyPluginDefinition: plugins})
         )
-        type(self).my_first_service.add_init_plugins(self, *plugins)
+        type(self).my_first_service.require(self, *plugins)
 
 
 class TestPluginServiceManager:
@@ -247,7 +229,7 @@ class TestPluginServiceManager:
         owner = _PluginServiceManagerTestOwner(
             DummyPluginOne.definition, DummyPluginTwo.definition
         )
-        init_plugins = _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        init_plugins = _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         )
         assert tuple(init_plugins) == (
@@ -264,13 +246,13 @@ class TestPluginServiceManager:
         assert sut.auto
 
     def test_get_init_plugins__without_plugins(self) -> None:
-        assert not _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert not _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             _PluginServiceManagerTestOwner()
         )
 
     async def test_get_init_plugins__with_plugins(self) -> None:
         owner = _PluginServiceManagerTestOwner(DummyPluginOne)
-        assert _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         ) == [DummyPluginOne]
 
@@ -291,7 +273,7 @@ class TestPluginServiceManager:
 
     def test_pre_init_owner(self) -> None:
         owner = _PluginServiceManagerTestOwner()
-        assert not _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert not _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         )
 

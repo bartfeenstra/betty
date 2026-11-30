@@ -9,7 +9,7 @@ from betty.wiki.client import Summary
 async def test(assert_jinja_file: AssertJinja) -> None:
     summary = Summary("en", "Amsterdam", "Amstelredam", "Capital of the Netherlands")
     copyright_notice = WikipediaContributors("https://example.com")
-    Project.asset_directories.add_init_plugins(assert_jinja_file.project, wiki)
+    Project.asset_directories.require(assert_jinja_file.project, wiki)
     async with assert_jinja_file(
         "component/wiki/wikipedia-summary.html.j2",
         data={

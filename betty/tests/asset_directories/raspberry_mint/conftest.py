@@ -16,5 +16,5 @@ async def assert_raspberry_mint_jinja_file(
     Return an assertion to render a Raspberry Mint template file.
     """
     async with new_isolated_project() as project:
-        Project.asset_directories.add_init_plugins(project, raspberry_mint)
+        Project.asset_directories.require(project, raspberry_mint)
         yield AssertJinja(project, Environment.get_template)

@@ -12,14 +12,14 @@ if TYPE_CHECKING:
 class TestWiki:
     async def test_client(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Wiki)
+            Project.service_providers.require(project, Wiki)
             async with project:
                 wiki = await project.service_providers[Wiki]
                 assert await wiki.client is await wiki.client
 
     async def test_populator(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as project:
-            Project.service_providers.add_init_plugins(project, Wiki)
+            Project.service_providers.require(project, Wiki)
             async with project:
                 wiki = await project.service_providers[Wiki]
                 assert await wiki.populator is await wiki.populator
