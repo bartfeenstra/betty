@@ -107,7 +107,7 @@ from betty.porters.keyed_mapping import KeyedMappingPorter
 from betty.porters.omit_field import OmitFieldPorter
 from betty.privacy.privatizer import Privatizer
 from betty.render import RenderDispatcher, RendererDefinition
-from betty.requirements.service_level import RequirableServiceLevel
+from betty.requirements.service_level import _ServiceLevelRequirementGetter
 from betty.role import RoleDefinition
 from betty.sample import Sample, Size
 from betty.server import ServerDefinition
@@ -134,7 +134,6 @@ if TYPE_CHECKING:
     from betty.localizer import AnyLocalizable
     from betty.media_type import ResolvableMediaType
     from betty.pathlib import StrPath
-    from betty.plugin import PluginDefinition as PluginDefinition
     from betty.services.plugin import SupportPlugins
     from betty.store import TransientStore
     from betty.url_generator import UrlGenerator
@@ -624,11 +623,7 @@ class ProjectConfig(_ProjectConfig, Object, AttrFreezable):
     },
 )
 class Project(
-    _ProjectConfig,
-    DownstreamServiceLevel[App],
-    RequirableServiceLevel,
-    HasAssets,
-    Data[ObjectDefinition],
+    _ProjectConfig, DownstreamServiceLevel[App], HasAssets, Data[ObjectDefinition]
 ):
     """
     Define a Betty project.
@@ -642,6 +637,8 @@ class Project(
        * - Configuration
          - :py:class:`betty.project.ProjectConfig`
     """
+
+    require: Final[_ServiceLevelRequirementGetter] = _ServiceLevelRequirementGetter()
 
     copyright_notice = PluginInstanceService(CopyrightNoticeDefinition)
     css_resources = PluginDefinitionsService(CssResourceDefinition)
