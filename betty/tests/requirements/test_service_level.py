@@ -5,7 +5,7 @@ import pytest
 from betty.requirement import UnmetRequirement
 from betty.requirements.service_level import (
     RequirableServiceLevel,
-    ServiceLevelRequirement,
+    ServiceLevelTransformer,
 )
 from betty.service_level import DownstreamServiceLevel, ServiceLevel
 
@@ -18,29 +18,34 @@ class _DownstreamServiceLevel(DownstreamServiceLevel):
     pass
 
 
-class TestServiceLevelRequirement:
+class TestServiceLevelTransformer:
     def test_services(self) -> None:
-        assert ServiceLevelRequirement(_ServiceLevel).services is _ServiceLevel
+        assert ServiceLevelTransformer(_ServiceLevel).services is _ServiceLevel
 
     async def test___call____unmet(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelTransformer(_ServiceLevel)
         with pytest.raises(UnmetRequirement):
-            await sut(ServiceLevel())
+            sut(ServiceLevel())
 
     async def test___call____met(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelTransformer(_ServiceLevel)
         services = _ServiceLevel()
-        assert await sut(services) is services
+        assert sut(services) is services
 
     async def test___call____chained_unmet(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelTransformer(_ServiceLevel)
         with pytest.raises(UnmetRequirement):
-            await sut(_DownstreamServiceLevel(upstream=ServiceLevel()))
+            sut(_DownstreamServiceLevel(upstream=ServiceLevel()))
 
     async def test___call____chained_met(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelTransformer(_ServiceLevel)
         services = _ServiceLevel()
-        assert await sut(_DownstreamServiceLevel(upstream=services)) is services
+        assert sut(_DownstreamServiceLevel(upstream=services)) is services
+
+    def test_is_arg(self) -> None:
+        sut = ServiceLevelTransformer(_ServiceLevel)
+        assert sut.is_arg(ServiceLevel())
+        assert not sut.is_arg(object())
 
 
 class TestRequirableServiceLevel:
@@ -48,4 +53,7 @@ class TestRequirableServiceLevel:
         class _RequirableServiceLevel(RequirableServiceLevel):
             pass
 
-        assert _RequirableServiceLevel.require.services is _RequirableServiceLevel
+        services = _RequirableServiceLevel()
+        assert _RequirableServiceLevel.require(services) is services
+        with pytest.raises(UnmetRequirement):
+            _RequirableServiceLevel.require(ServiceLevel())

@@ -615,6 +615,17 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     "betty/requirement.py": {
         "UnmetRequirement": MissingReason.STATIC_CONTENT_ONLY,
     },
+    "betty/requirements/service_level.py": {
+        "ServiceLevelTransformer": {
+            "__delattr__": MissingReason.DATACLASS,
+            "__eq__": MissingReason.DATACLASS,
+            "__getstate__": MissingReason.DATACLASS,
+            "__hash__": MissingReason.DATACLASS,
+            "__replace__": MissingReason.DATACLASS,
+            "__setattr__": MissingReason.DATACLASS,
+            "__setstate__": MissingReason.DATACLASS,
+        },
+    },
     "betty/document.py": {
         "Breadcrumb": MissingReason.DATACLASS,
         "DocumentProvider": MissingReason.STATIC_CONTENT_ONLY,

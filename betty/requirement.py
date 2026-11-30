@@ -4,19 +4,15 @@ Requirements checking.
 
 from __future__ import annotations
 
-from abc import ABCMeta, abstractmethod
 from asyncio import gather
-from functools import partial
-from typing import TYPE_CHECKING, Any, Concatenate, Self, final, overload, override
+from typing import TYPE_CHECKING
 
-from betty.asyncio import ResolvableAwaitable, resolve_await
+from betty.asyncio import resolve_await
 from betty.exception import HumanFacingException
-from betty.functools.decor import CallableDecorator
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Iterable
 
-    from betty.functools.decor import DecoratedCallable, DecoratedCallableType
     from betty.service_level import ServiceLevel
 
 
@@ -30,73 +26,6 @@ class UnmetRequirement(HumanFacingException):
 
 
 type Requires[CheckT] = Iterable[Requirement[CheckT]]
-
-
-class RequirableDecorator[CheckT](CallableDecorator, metaclass=ABCMeta):
-    """
-    A base class for requirements that can also be used as decorators.
-    """
-
-    def __init__(self, *args: Any, **kwargs: Any):
-        super().__init__(callable_decorator=partial(_RequirableDecorator, self._check))
-
-    @overload
-    async def __call__(self, services: ServiceLevel, /) -> CheckT:
-        pass
-
-    @overload
-    def __call__(self) -> Self:
-        pass
-
-    @overload
-    def __call__[**P, ReturnT](
-        self,
-        decorated: DecoratedCallableType[
-            Concatenate[CheckT, P], ResolvableAwaitable[ReturnT]
-        ],
-        /,
-    ) -> DecoratedCallable[Concatenate[ServiceLevel, P], Awaitable[ReturnT]]:
-        pass
-
-    @override
-    def __call__(self, services_or_decorated=None, *args, **kwargs):
-        from betty.service_level import ServiceLevel
-
-        if isinstance(services_or_decorated, ServiceLevel):
-            return self._check(services_or_decorated)
-        if services_or_decorated is None:
-            return super().__call__()
-        return super().__call__(services_or_decorated)
-
-    @abstractmethod
-    async def _check(self, services: ServiceLevel, /) -> CheckT:
-        """
-        Check the requirement.
-        """
-
-
-@final
-class _RequirableDecorator[CheckT, **P, ReturnT]:
-    __slots__ = "_check", "_decorated"
-
-    def __init__(
-        self,
-        check: Callable[[ServiceLevel], Awaitable[CheckT]],
-        decorated: Callable[
-            Concatenate[CheckT, P],
-            Awaitable[ReturnT] | ReturnT,
-        ],
-        /,
-    ):
-        self._check = check
-        self._decorated = decorated
-
-    async def __call__(
-        self, services: ServiceLevel, /, *args: P.args, **kwargs: P.kwargs
-    ) -> ReturnT:
-        return await resolve_await(
-            self._decorated(await self._check(services), *args, **kwargs)
-        )
 
 
 async def check(services: ServiceLevel, /, *requirements: Requirement) -> bool:

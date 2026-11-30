@@ -5,24 +5,33 @@ The function decoration API.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Protocol, Self, final, overload, runtime_checkable
+from dataclasses import dataclass
+from functools import partial
+from typing import (
+    Any,
+    Concatenate,
+    Protocol,
+    Self,
+    TypeIs,
+    final,
+    overload,
+    runtime_checkable,
+)
 
-type DecoratorCallableType[
-    **DecoratorP,
-    DecoratorReturnT,
-    **DecoratedP,
-    DecoratedReturnT,
-] = Callable[
-    [Callable[DecoratedP, DecoratedReturnT]], Callable[DecoratorP, DecoratorReturnT]
-]
+type WrapperType[
+    **WrapperP,
+    WrapperReturnT,
+    **WrappedP,
+    WrappedReturnT,
+] = Callable[[Callable[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]]
 
-type DecoratedCallableType[**P, ReturnT] = (
-    _DecoratedDescriptorCallableType[P, ReturnT] | Callable[P, ReturnT]
+type WrappedType[**P, ReturnT] = (
+    _WrappedDescriptorType[P, ReturnT] | Callable[P, ReturnT]
 )
 
 
 @runtime_checkable
-class _DecoratedDescriptorCallableType[**P, ReturnT](Protocol):
+class _WrappedDescriptorType[**P, ReturnT](Protocol):
     def __get__[T](
         self, instance: T | None, owner: type[T] | None = None, /
     ) -> Callable[P, ReturnT]:
@@ -30,70 +39,92 @@ class _DecoratedDescriptorCallableType[**P, ReturnT](Protocol):
 
 
 @final
-class DecoratedCallable[**P, ReturnT]:
+class Wrapped[**P, ReturnT]:
     """
-    Apply a decorator to a callable.
+    Apply a wrapper to a callable.
     """
 
-    __slots__ = "_decorated", "_decorator"
+    __slots__ = "__wrapped__", "_wrapped", "_wrapper"
 
-    def __init__[**DecoratedP, DecoratedReturnT](
+    def __init__[**WrappedP, WrappedReturnT](
         self,
-        decorator: DecoratorCallableType[P, ReturnT, DecoratedP, DecoratedReturnT],
-        decorated: DecoratedCallableType[DecoratedP, DecoratedReturnT],
+        wrapper: WrapperType[P, ReturnT, WrappedP, WrappedReturnT],
+        wrapped: WrappedType[WrappedP, WrappedReturnT],
         /,
     ):
-        self._decorator = decorator
-        self._decorated = decorated
+        self.__wrapped__ = wrapped
+        self._wrapped = wrapper(
+            wrapped,  # ty: ignore[invalid-argument-type]
+        )
+        self._wrapper = wrapper
 
     def __get__[T](
         self, instance: T | None, owner: type[T] | None = None
     ) -> Callable[P, ReturnT]:
-        if isinstance(self._decorated, _DecoratedDescriptorCallableType):
-            decorated = self._decorated.__get__(instance, owner)
-        else:
-            decorated = self._decorated
-        return self._decorator(decorated)
+        if isinstance(self.__wrapped__, _WrappedDescriptorType):
+            return self._wrapper(self.__wrapped__.__get__(instance, owner))
+        return self
 
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> ReturnT:
         """
-        Call the decorated function.
+        Call the wrapped function.
         """
-        if not callable(self._decorated):
-            raise TypeError(f"{self._decorated} is not supported")
-        return self._decorator(
-            self._decorated,  # ty:ignore[invalid-argument-type]
-        )(*args, **kwargs)
+        return self._wrapped(*args, **kwargs)
 
 
-class CallableDecorator[**P, ReturnT, **DecoratedP, DecoratedReturnT]:
+def _is_any(_arg: Any, /) -> TypeIs[Any]:
+    return True
+
+
+@final
+class Arg0Transformer[ArgOutT, ArgInT]:
     """
-    An object capable of decorating a callable.
+    A wrapper that transforms the first positional argument.
     """
+
+    __slots__ = ("_is_arg", "_transform", "_wrapper")
 
     def __init__(
         self,
-        *,
-        callable_decorator: DecoratorCallableType[
-            P, ReturnT, DecoratedP, DecoratedReturnT
-        ],
+        transform: Callable[[ArgInT], ArgOutT],
+        is_arg: Callable[[Any], TypeIs[ArgInT]] = _is_any,
+        /,
     ):
-        self.__callable_decorator = callable_decorator
+        self._is_arg = is_arg
+        self._transform = transform
+        self._wrapper = partial(_Arg0Transformer, transform)
+
+    @overload
+    async def __call__(self, arg: ArgInT, /) -> ArgOutT:
+        pass
 
     @overload
     def __call__(self) -> Self:
         pass
 
     @overload
-    def __call__(
-        self, decorated: DecoratedCallableType[DecoratedP, DecoratedReturnT], /
-    ) -> DecoratedCallable[P, ReturnT]:
+    def __call__[**P, ReturnT](
+        self, wrapped: WrappedType[Concatenate[ArgOutT, P], ReturnT], /
+    ) -> Wrapped[Concatenate[ArgInT, P], ReturnT]:
         pass
 
-    def __call__(self, decorated=None):
+    @final
+    def __call__(self, arg_or_wrapped=None, *args, **kwargs):
         """
-        Decorate a callable.
+        Transform the argument.
         """
-        if decorated is None:
+        if arg_or_wrapped is None:
             return self
-        return DecoratedCallable(self.__callable_decorator, decorated)
+        if self._is_arg(arg_or_wrapped):
+            return self._transform(arg_or_wrapped)
+        return Wrapped(self._wrapper, arg_or_wrapped)
+
+
+@final
+@dataclass(frozen=True, slots=True)
+class _Arg0Transformer[ArgOutT, ArgInT, **P, ReturnT]:
+    transform: Callable[[ArgInT], ArgOutT]
+    wrapped: Callable[Concatenate[ArgOutT, P], ReturnT]
+
+    def __call__(self, arg: ArgInT, /, *args: P.args, **kwargs: P.kwargs) -> ReturnT:
+        return self.wrapped(self.transform(arg), *args, **kwargs)
