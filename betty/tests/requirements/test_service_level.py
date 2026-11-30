@@ -4,7 +4,6 @@ import pytest
 
 from betty.requirement import UnmetRequirement
 from betty.requirements.service_level import (
-    RequirableServiceLevel,
     ServiceLevelTransformer,
 )
 from betty.service_level import DownstreamServiceLevel, ServiceLevel
@@ -46,14 +45,3 @@ class TestServiceLevelTransformer:
         sut = ServiceLevelTransformer(_ServiceLevel)
         assert sut.is_arg(ServiceLevel())
         assert not sut.is_arg(object())
-
-
-class TestRequirableServiceLevel:
-    def test_require(self) -> None:
-        class _RequirableServiceLevel(RequirableServiceLevel):
-            pass
-
-        services = _RequirableServiceLevel()
-        assert _RequirableServiceLevel.require(services) is services
-        with pytest.raises(UnmetRequirement):
-            _RequirableServiceLevel.require(ServiceLevel())

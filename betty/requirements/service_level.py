@@ -5,7 +5,7 @@ Service level requirements.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Final, TypeIs, final
+from typing import Any, TypeIs, final
 
 from betty.functools.decor import Arg0Transformer
 from betty.importlib import fully_qualified_name
@@ -48,11 +48,3 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
         Check that an argument is a service level.
         """
         return isinstance(arg, ServiceLevel)
-
-
-class RequirableServiceLevel(ServiceLevel):
-    """
-    A service level that can be required.
-    """
-
-    require: Final[_ServiceLevelRequirementGetter] = _ServiceLevelRequirementGetter()
