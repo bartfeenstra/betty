@@ -229,7 +229,7 @@ class TestPluginServiceManager:
         owner = _PluginServiceManagerTestOwner(
             DummyPluginOne.definition, DummyPluginTwo.definition
         )
-        init_plugins = _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        init_plugins = _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         )
         assert tuple(init_plugins) == (
@@ -246,13 +246,13 @@ class TestPluginServiceManager:
         assert sut.auto
 
     def test_get_init_plugins__without_plugins(self) -> None:
-        assert not _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert not _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             _PluginServiceManagerTestOwner()
         )
 
     async def test_get_init_plugins__with_plugins(self) -> None:
         owner = _PluginServiceManagerTestOwner(DummyPluginOne)
-        assert _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         ) == [DummyPluginOne]
 
@@ -273,7 +273,7 @@ class TestPluginServiceManager:
 
     def test_pre_init_owner(self) -> None:
         owner = _PluginServiceManagerTestOwner()
-        assert not _PluginServiceManagerTestOwner.my_first_service.get_init_plugins(
+        assert not _PluginServiceManagerTestOwner.my_first_service.get_dependencies(
             owner
         )
 

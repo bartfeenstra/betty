@@ -35,7 +35,7 @@ class _PluginServiceRequirementTestPluginServiceManager(
     def new_service(
         self, owner: ResolvableServiceLevelHasPluginServices, /
     ) -> Sequence[DummyPluginDefinition]:
-        return tuple(map(resolve_definition, self.get_init_plugins(owner)))
+        return tuple(map(resolve_definition, self.get_dependencies(owner)))
 
 
 class _PluginServiceRequirementTestServices(ServiceLevel, HasPluginServices):
