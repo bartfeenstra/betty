@@ -40,7 +40,9 @@ from betty.serialize import SerializerDefinition
 from betty.serializers.json import Json
 from betty.service import Service
 from betty.services.asset import HasAssets
+from betty.services.factory import HasFactory
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery, PluginDiscoveries
 from betty.services.plugin.instance.collection.catalog import PluginInstancesService
 from betty.services.simple import service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
@@ -59,14 +61,13 @@ if TYPE_CHECKING:
     from babel import Locale
 
     from betty.pathlib import StrPath
-    from betty.service_level import PluginDiscoveries
     from betty.services.plugin import SupportPlugins
     from betty.services.simple.synchronous import TypedSynchronousServiceOrFactory
     from betty.store import TransientStore
 
 
 @final
-class App(HasAssets):
+class App(HasAssets, HasFactory, HasPluginDiscovery):
     """
     The Betty application.
 

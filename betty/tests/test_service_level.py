@@ -1,40 +1,11 @@
 from __future__ import annotations
 
-import pytest
-
 from betty.service_level import (
     DownstreamServiceLevel,
     HasServiceLevel,
     ServiceLevel,
     resolve_service_level,
 )
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
-
-
-class TestServiceLevel:
-    def test_plugins__with_plugin_type_not_found(self) -> None:
-        sut = ServiceLevel()
-        with pytest.raises(KeyError):
-            sut.plugins[DummyPluginDefinition]
-
-    async def test_plugins__with_plugin_definition_cls(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[DummyPluginDefinition].ids())
-
-    async def test_plugins__with_machine_name(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[DummyPluginDefinition.definition.id].ids())
-
-    async def test_plugins__with_str(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[str(DummyPluginDefinition.definition.id)].ids())
-
-    async def test_factory(self) -> None:
-        class _TargetType:
-            pass
-
-        sut = ServiceLevel()
-        assert isinstance(await sut.factory.new(_TargetType), _TargetType)
 
 
 class TestDownstreamServiceLevel:

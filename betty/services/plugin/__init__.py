@@ -30,6 +30,7 @@ if TYPE_CHECKING:
 
     from betty.machine_name import MachineName
     from betty.requirement import Requirement
+    from betty.services.plugin.discovery import HasPluginDiscovery
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
 
@@ -202,13 +203,13 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
     """
 
     def __init__(
-        self: Intersection[Self, ResolvableServiceLevel],
+        self: Intersection[Self, ResolvableServiceLevel[HasPluginDiscovery]],
         *args: Any,
         support_plugins: SupportPlugins = (),
         **kwargs: Any,
     ):
         super().__init__(*args, **kwargs)
-        self._services = resolve_service_level(self)
+        self._services: HasPluginDiscovery = resolve_service_level(self)  # ty: ignore[invalid-assignment]
         self._support_plugins: Sequence[PluginDefinition] = tuple(
             map(resolve_definition, support_plugins)
         )

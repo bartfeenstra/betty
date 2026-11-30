@@ -13,6 +13,7 @@ from betty.services.plugin import (
     ResolvableServiceLevelHasPluginServices,
 )
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
     DummyPluginManufacturer,
@@ -192,7 +193,7 @@ class TestHasPluginServices:
 
 
 class PluginServiceManagerTestBase:
-    _services: Final[ServiceLevel] = ServiceLevel(
+    _services: Final[ServiceLevel] = HasPluginDiscovery(
         plugin_discoveries={
             DummyPluginDefinition: [
                 DummyPluginOne,

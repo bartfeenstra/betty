@@ -13,13 +13,12 @@ from betty.content_builder import ContentBuilder, build
 from betty.factory import Factory, Manufacturable
 from betty.jinja import context_document
 from betty.jinja.filter import JinjaFilter, JinjaFilterDefinition
+from betty.project import Project
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from jinja2.runtime import Context
-
-    from betty.service_level import ServiceLevel
 
 
 @final
@@ -35,9 +34,10 @@ class BuildContent(JinjaFilter, Manufacturable):
         self._factory = factory
 
     @override
+    @Project.require
     @classmethod
-    async def new(cls, services: ServiceLevel, /) -> Self:
-        return cls(factory=services.factory)
+    async def new(cls, project: Project, /) -> Self:
+        return cls(factory=project.factory)
 
     @pass_context
     async def __call__(  # noqa: D102

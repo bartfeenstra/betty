@@ -54,8 +54,8 @@ if TYPE_CHECKING:
 
     from betty.pathlib import StrPath
     from betty.portable import PortableMapping
-    from betty.service_level import PluginDiscoveries
     from betty.services.plugin import SupportPlugins
+    from betty.services.plugin.discovery import PluginDiscoveries
     from betty.user.ui import Ui
 
 

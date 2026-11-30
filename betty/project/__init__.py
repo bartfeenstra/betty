@@ -112,14 +112,16 @@ from betty.role import RoleDefinition
 from betty.sample import Sample, Size
 from betty.server import ServerDefinition
 from betty.service import Service
-from betty.service_level import DownstreamServiceLevel, PluginDiscoveries
+from betty.service_level import DownstreamServiceLevel
 from betty.service_provider import (
     ResolvableServiceProviderManufacturer,
     ServiceProviderDefinition,
     ServiceProviderManufacturer,
 )
 from betty.services.asset import HasAssets
+from betty.services.factory import HasFactory
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery, PluginDiscoveries
 from betty.services.plugin.instance.collection.catalog import PluginInstancesService
 from betty.services.plugin.instance.single import PluginInstanceService
 from betty.services.simple import service
@@ -623,7 +625,12 @@ class ProjectConfig(_ProjectConfig, Object, AttrFreezable):
     },
 )
 class Project(
-    _ProjectConfig, DownstreamServiceLevel[App], HasAssets, Data[ObjectDefinition]
+    _ProjectConfig,
+    DownstreamServiceLevel[App],
+    HasAssets,
+    HasFactory,
+    HasPluginDiscovery,
+    Data[ObjectDefinition],
 ):
     """
     Define a Betty project.

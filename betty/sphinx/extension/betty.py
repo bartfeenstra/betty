@@ -28,7 +28,7 @@ from betty.functools import Result
 from betty.localizer import default_localizer
 from betty.machine_name import MachineName
 from betty.project import Project
-from betty.service_level import ServiceLevel
+from betty.services.plugin.discovery import HasPluginDiscovery
 
 if TYPE_CHECKING:
     from sphinx.application import Sphinx
@@ -210,7 +210,7 @@ class _PluginTypeDirective(SphinxDirective):
     def run(self) -> list[nodes.Node]:
         # Right-strip periods to avoid D400 and D415 violations.
         plugin_type_id = self.arguments[0].rstrip(".")
-        plugin_type = ServiceLevel().plugins[plugin_type_id].type
+        plugin_type = HasPluginDiscovery().plugins[plugin_type_id].type
         plugins = _to_thread(lambda: winuvloop.run(_get_plugins()))
         return [
             self._build_summary(plugin_type),
@@ -292,7 +292,7 @@ class _PluginTypesDirective(SphinxDirective):
             _build_definition_list([
                 self._build_builtin_plugin_type_definition(plugin_type.type)
                 for plugin_type in sorted(
-                    ServiceLevel().plugins,
+                    HasPluginDiscovery().plugins,
                     key=lambda plugin_type: plugin_type.type.definition.label.localize(
                         default_localizer
                     ),
