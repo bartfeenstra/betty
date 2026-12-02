@@ -100,7 +100,7 @@ class App(HasAssets, HasPluginDiscovery):
          - :py:class:`betty.app.AppConfig`
     """
 
-    require: Final[require_service_level] = require_service_level()
+    require = require_service_level
 
     media_types = PluginDefinitionsService(MediaTypeDefinition)
     rate_limits = PluginDefinitionsService(RateLimitDefinition)

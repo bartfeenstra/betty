@@ -666,7 +666,7 @@ class Project(_ProjectConfig, HasAssets, HasPluginDiscovery, Data[ObjectDefiniti
          - :py:class:`betty.project.ProjectConfig`
     """
 
-    require: Final[require_service_level] = require_service_level()
+    require = require_service_level
 
     copyright_notice = PluginInstanceService(CopyrightNoticeDefinition)
     css_resources = PluginDefinitionsService(CssResourceDefinition)

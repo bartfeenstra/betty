@@ -16,7 +16,7 @@ from typing_extensions import disjoint_base
 from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.prop import HasProps, Prop
-from betty.requirements.service import ServiceManagerRequirementGetter
+from betty.requirements.service import require_service
 
 type ServiceFactory[OwnerT: ServiceContainer, FactoryServiceT] = Callable[
     [OwnerT], FactoryServiceT
@@ -49,7 +49,7 @@ class ServiceManager[
     Manage a single service for a service provider.
     """
 
-    require: ServiceManagerRequirementGetter = ServiceManagerRequirementGetter()
+    require: require_service = require_service()
 
     def __init__(self, factory: ServiceOrFactory[OwnerT, ServiceT, FactoryServiceT], /):
         self.__service_or_factory = factory

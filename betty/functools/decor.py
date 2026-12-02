@@ -9,16 +9,9 @@ __lazy_modules__ = {"collections.abc", "functools"}
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
-from typing import (
-    Any,
-    Concatenate,
-    Protocol,
-    Self,
-    TypeIs,
-    final,
-    overload,
-    runtime_checkable,
-)
+from typing import Any, Concatenate, Self, TypeIs, final, overload
+
+from betty.types import DunderGet
 
 type WrapperType[
     **WrapperP,
@@ -27,20 +20,7 @@ type WrapperType[
     WrappedReturnT,
 ] = Callable[[Callable[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]]
 
-type WrappedType[**P, ReturnT] = (
-    _WrappedDescriptorType[P, ReturnT] | Callable[P, ReturnT]
-)
-
-
-# @todo Is there something in the stdlib or typeshed for this?
-# @todo If not, add our own?
-# @todo
-@runtime_checkable
-class _WrappedDescriptorType[**P, ReturnT](Protocol):
-    def __get__[T](
-        self, instance: T | None, owner: type[T] | None = None, /
-    ) -> Callable[P, ReturnT]:
-        pass  # pragma: nocover
+type WrappedType[**P, ReturnT] = DunderGet[Any, ReturnT] | Callable[P, ReturnT]
 
 
 @final
@@ -66,7 +46,7 @@ class Wrapped[**P, ReturnT]:
     def __get__[T](
         self, instance: T | None, owner: type[T] | None = None
     ) -> Callable[P, ReturnT]:
-        if isinstance(self.__wrapped__, _WrappedDescriptorType):
+        if isinstance(self.__wrapped__, DunderGet):
             return self._wrapper(self.__wrapped__.__get__(instance, owner))
         return self
 

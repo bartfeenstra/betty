@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, TypeIs, final
 
 from betty.classtools.class_var.frozen import FrozenClassVar
-from betty.functools.decor import Arg0Transformer
+from betty.functools.decor import Arg0Transformer, Arg1Inserter
 from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
@@ -21,13 +21,18 @@ if TYPE_CHECKING:
     from betty.user.location import Locator
 
 
+def _is_service_level(arg: Any, /) -> TypeIs[ServiceLevel]:
+    return isinstance(arg, ServiceLevel)
+
+
 @FrozenClassVar
-def require_service_level[OwnerT: ServiceLevel](owner: type[OwnerT], /):
+def require_service_level[OwnerT: ServiceLevel](
+    owner: type[OwnerT], /
+) -> Arg0Transformer[ServiceLevel, OwnerT]:
     """
     Get a requirement on a service level.
     """
-    transformer = ServiceLevelTransformer(owner)
-    return Arg0Transformer(transformer, transformer.is_arg)
+    return Arg0Transformer(ServiceLevelTransformer(owner), _is_service_level)
 
 
 @final
@@ -41,7 +46,7 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
 
     def __call__(self, services_: ServiceLevel, /) -> ServiceLevelT:
         """
-        Transform the service level.
+        Get the service level.
         """
         for services in services_.levels:
             if isinstance(services, self.services):
@@ -49,12 +54,6 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
         raise UnmetRequirement(
             f"This requires a(n) {fully_qualified_name(self.services)}, but a(n) {fully_qualified_name(services)} was given."
         )
-
-    def is_arg(self, arg: Any) -> TypeIs[ServiceLevel]:
-        """
-        Check that an argument is a service level.
-        """
-        return isinstance(arg, ServiceLevel)
 
 
 class UnmetServiceRequirement(UnmetRequirement):
@@ -76,18 +75,18 @@ class UnmetServiceRequirement(UnmetRequirement):
         """
 
 
-@final
-class ServiceManagerRequirementGetter:
+@property
+def require_service[OwnerT: ServiceManager](
+    owner: OwnerT, /
+) -> Arg1Inserter[ServiceLevel, OwnerT]:
     """
     Get a requirement on a service manager.
     """
-
-    def __get__[OwnerT: ServiceManager](self, instance: OwnerT, owner: type[OwnerT]):
-        return ServiceManagerRequirement(instance)
+    return Arg1Inserter(ServiceManagerTransformer(owner), _is_service_level)
 
 
 @final
-class ServiceManagerRequirement[GetServiceT]:
+class ServiceManagerTransformer[GetServiceT]:
     """
     Check that a service is available.
     """
@@ -105,7 +104,10 @@ class ServiceManagerRequirement[GetServiceT]:
         The required service manager.
         """
 
-    async def _check(self, services_: ServiceLevel, /) -> GetServiceT:
+    async def __call__(self, services_: ServiceLevel, /) -> GetServiceT:
+        """
+        Get the service.
+        """
         ownership = self.service.ownership
         for services in services_.levels:
             if isinstance(services, ownership.owner):
