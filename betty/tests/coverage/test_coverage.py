@@ -35,7 +35,8 @@ class MissingReason(Enum):
     """
 
     DEVELOPMENT = "This testable is for Betty development purposes only"
-    ABSTRACT = "This testable is abstract"
+    ABSTRACT_CLS = "This testable is an abstract class"
+    _ABSTRACT_METHOD = "This testable is an abstract method"
     INTERNAL = "This testable is internal to Betty itself"
     SHOULD_BE_COVERED = "This testable should be covered by a test but isn't yet"
     STATIC_CONTENT_ONLY = "This testable has no testable components"
@@ -71,25 +72,16 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "Field": MissingReason.DATACLASS,
     },
     "betty/asset.py": {
-        "AssetError": MissingReason.ABSTRACT,
-        "AssetRepository": MissingReason.ABSTRACT,
+        "AssetError": MissingReason.ABSTRACT_CLS,
+        "AssetRepository": MissingReason.ABSTRACT_CLS,
     },
     "betty/asset_directories.py": MissingReason.STATIC_CONTENT_ONLY,
-    "betty/association.py": {
-        "Association": {
-            "associate": MissingReason.ABSTRACT,
-            "disassociate": MissingReason.ABSTRACT,
-            "get_associates": MissingReason.ABSTRACT,
-            "is_resolver": MissingReason.ABSTRACT,
-            "resolve": MissingReason.ABSTRACT,
-        },
-    },
     "betty/associations/to_one.py": {
         "MissingAssociate": MissingReason.STATIC_CONTENT_ONLY,
         "Placeholder": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/asyncio.py": {
-        "ReAwaitable": MissingReason.ABSTRACT,
+        "ReAwaitable": MissingReason.ABSTRACT_CLS,
     },
     "betty/attr.py": {
         "Attr": {},
@@ -136,8 +128,6 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
         "Lock": {
             "__aexit__": MissingReason.COVERED_ELSEWHERE,
-            "acquire": MissingReason.ABSTRACT,
-            "release": MissingReason.ABSTRACT,
         },
         "RateLimiter": {
             "__aenter__": MissingReason.SHOULD_BE_COVERED,
@@ -145,19 +135,12 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
         "Semaphore": {
             "__aexit__": MissingReason.COVERED_ELSEWHERE,
-            "acquire": MissingReason.ABSTRACT,
-            "release": MissingReason.ABSTRACT,
         },
     },
     "betty/content_builder.py": {
-        "ContentBuilder": MissingReason.ABSTRACT,
+        "ContentBuilder": MissingReason.ABSTRACT_CLS,
         "ContentBuilderDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "ContentBuilderManufacturer": MissingReason.STATIC_CONTENT_ONLY,
-    },
-    "betty/content_builders/template.py": {
-        "Template": {
-            "build_template": MissingReason.ABSTRACT,
-        },
     },
     "betty/contextlib.py": {
         "SynchronizedContextManager": {
@@ -174,28 +157,18 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
             "asset_directories": MissingReason.STATIC_CONTENT_ONLY,
         },
     },
-    "betty/services/plugin/__init__.py": {
-        "PluginServiceManager": {
-            "new_service": MissingReason.ABSTRACT,
-        },
-    },
-    "betty/services/plugin/collection/__init__.py": {
-        "CollectionPluginServiceManager": {
-            "new_service_item": MissingReason.ABSTRACT,
-        },
-    },
     "betty/sys.py": {
         "ExitCode": MissingReason.ENUM,
     },
     "betty/data.py": {
-        "Data": MissingReason.ABSTRACT,
+        "Data": MissingReason.ABSTRACT_CLS,
     },
     "betty/datas/aggregate/collection/__init__.py": {
-        "CollectionDefinition": MissingReason.ABSTRACT,
-        "MutableCollectionDefinition": MissingReason.ABSTRACT,
+        "CollectionDefinition": MissingReason.ABSTRACT_CLS,
+        "MutableCollectionDefinition": MissingReason.ABSTRACT_CLS,
     },
     "betty/datas/aggregate/record/__init__.py": {
-        "FieldPorter": MissingReason.ABSTRACT,
+        "FieldPorter": MissingReason.ABSTRACT_CLS,
     },
     "betty/datas/aggregate/record/object.py": {
         "Object": MissingReason.STATIC_CONTENT_ONLY,
@@ -238,11 +211,11 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/factory.py": {
-        "DataManufacturable": MissingReason.ABSTRACT,
-        "FactoryError": MissingReason.ABSTRACT,
-        "Manufacturable": MissingReason.ABSTRACT,
-        "ManufacturerError": MissingReason.ABSTRACT,
-        "UnsupportedManufacturer": MissingReason.ABSTRACT,
+        "DataManufacturable": MissingReason.ABSTRACT_CLS,
+        "FactoryError": MissingReason.ABSTRACT_CLS,
+        "Manufacturable": MissingReason.ABSTRACT_CLS,
+        "ManufacturerError": MissingReason.ABSTRACT_CLS,
+        "UnsupportedManufacturer": MissingReason.ABSTRACT_CLS,
     },
     "betty/functools/__init__.py": {
         "Result": {
@@ -251,10 +224,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     },
     "betty/freezers/frozen.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/frozen.py": {
-        "Freezable": {
-            "is_frozen": MissingReason.ABSTRACT,
-        },
-        "FreezableClassVar": MissingReason.ABSTRACT,
+        "FreezableClassVar": MissingReason.ABSTRACT_CLS,
         "frozen": MissingReason.COVERED_ELSEWHERE,
         "FrozenError": MissingReason.COVERED_ELSEWHERE,
     },
@@ -293,20 +263,15 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "JinjaTestDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "JinjaTestManufacturer": MissingReason.STATIC_CONTENT_ONLY,
     },
-    "betty/job/__init__.py": {
-        "Job": {
-            "do": MissingReason.ABSTRACT,
-        },
-    },
     "betty/job/executor/__init__.py": {
-        "Executor": MissingReason.ABSTRACT,
+        "Executor": MissingReason.ABSTRACT_CLS,
     },
     "betty/job/scheduler/__init__.py": {
         "Cancelled": MissingReason.STATIC_CONTENT_ONLY,
         "Closed": MissingReason.STATIC_CONTENT_ONLY,
         "Completed": MissingReason.STATIC_CONTENT_ONLY,
         "Released": MissingReason.STATIC_CONTENT_ONLY,
-        "Scheduler": MissingReason.ABSTRACT,
+        "Scheduler": MissingReason.ABSTRACT_CLS,
     },
     "betty/js_resources.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/life_cycle/__init__.py": {
@@ -317,14 +282,14 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "Shutdowner": MissingReason.PROTOCOL,
     },
     "betty/link.py": {
-        "Link": MissingReason.ABSTRACT,
+        "Link": MissingReason.ABSTRACT_CLS,
     },
     "betty/links.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/load.py": {
-        "Loader": MissingReason.ABSTRACT,
+        "Loader": MissingReason.ABSTRACT_CLS,
         "LoaderDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "LoaderManufacturer": MissingReason.STATIC_CONTENT_ONLY,
-        "Enricher": MissingReason.ABSTRACT,
+        "Enricher": MissingReason.ABSTRACT_CLS,
         "EnricherDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "EnricherManufacturer": MissingReason.STATIC_CONTENT_ONLY,
     },
@@ -338,13 +303,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/locale/error.py": {
-        "LocaleError": MissingReason.ABSTRACT,
-    },
-    "betty/localizable.py": {
-        "CountableLocalizable": {
-            "count": MissingReason.ABSTRACT,
-        },
-        "Localizable": {"localize": MissingReason.ABSTRACT},
+        "LocaleError": MissingReason.ABSTRACT_CLS,
     },
     "betty/localizables/gettext.py": {
         "gettext": MissingReason.SHOULD_BE_COVERED,
@@ -353,7 +312,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "pgettext": MissingReason.SHOULD_BE_COVERED,
     },
     "betty/localizables/markup.py": {
-        "LocalizableSequence": MissingReason.ABSTRACT,
+        "LocalizableSequence": MissingReason.ABSTRACT_CLS,
     },
     "betty/localizables/static.py": {
         "InvalidPluralTag": MissingReason.STATIC_CONTENT_ONLY,
@@ -361,7 +320,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "MissingPluralTag": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/localized.py": {
-        "Localized": MissingReason.ABSTRACT,
+        "Localized": MissingReason.ABSTRACT_CLS,
     },
     "betty/machine_name.py": {
         "MachineName": {
@@ -373,27 +332,27 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     },
     "betty/media_types.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/collection/__init__.py": {
-        "Addable": MissingReason.ABSTRACT,
-        "Appendable": MissingReason.ABSTRACT,
-        "Clearable": MissingReason.ABSTRACT,
-        "Extendable": MissingReason.ABSTRACT,
-        "Otherable": MissingReason.ABSTRACT,
-        "Updatable": MissingReason.ABSTRACT,
+        "Addable": MissingReason.ABSTRACT_CLS,
+        "Appendable": MissingReason.ABSTRACT_CLS,
+        "Clearable": MissingReason.ABSTRACT_CLS,
+        "Extendable": MissingReason.ABSTRACT_CLS,
+        "Otherable": MissingReason.ABSTRACT_CLS,
+        "Updatable": MissingReason.ABSTRACT_CLS,
     },
     "betty/collection/catalog.py": {
-        "Catalog": MissingReason.ABSTRACT,
-        "MutableCatalog": MissingReason.ABSTRACT,
+        "Catalog": MissingReason.ABSTRACT_CLS,
+        "MutableCatalog": MissingReason.ABSTRACT_CLS,
     },
     "betty/collection/mapping.py": {
-        "ResolvableMapping": MissingReason.ABSTRACT,
-        "MutableResolvableMapping": MissingReason.ABSTRACT,
+        "ResolvableMapping": MissingReason.ABSTRACT_CLS,
+        "MutableResolvableMapping": MissingReason.ABSTRACT_CLS,
     },
     "betty/collection/sequence.py": {
-        "MutableResolvableSequence": MissingReason.ABSTRACT,
+        "MutableResolvableSequence": MissingReason.ABSTRACT_CLS,
     },
     "betty/collections/__init__.py": {
-        "KeyResolvable": MissingReason.ABSTRACT,
-        "ValueResolvable": MissingReason.ABSTRACT,
+        "KeyResolvable": MissingReason.ABSTRACT_CLS,
+        "ValueResolvable": MissingReason.ABSTRACT_CLS,
     },
     "betty/copyright_notice.py": {
         "CopyrightNotice": MissingReason.STATIC_CONTENT_ONLY,
@@ -409,13 +368,13 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "Entity": MissingReason.SHOULD_BE_COVERED,
     },
     "betty/entity/collection/__init__.py": {
-        "EntityCollection": MissingReason.ABSTRACT,
+        "EntityCollection": MissingReason.ABSTRACT_CLS,
     },
     "betty/event_type.py": {
         "EventType": MissingReason.STATIC_CONTENT_ONLY,
         "EventTypeDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "EventTypeManufacturer": MissingReason.INHERITED,
-        "ShouldExistEventType": MissingReason.ABSTRACT,
+        "ShouldExistEventType": MissingReason.ABSTRACT_CLS,
     },
     "betty/license.py": {
         "License": MissingReason.STATIC_CONTENT_ONLY,
@@ -429,7 +388,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     },
     "betty/gettext.py": {
         "new_translation": MissingReason.SHOULD_BE_COVERED,
-        "Translations": MissingReason.ABSTRACT,
+        "Translations": MissingReason.ABSTRACT_CLS,
         "update_translations": MissingReason.SHOULD_BE_COVERED,
         "update_builtin_translations": MissingReason.SHOULD_BE_COVERED,
     },
@@ -438,15 +397,10 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "NpmUnavailable": MissingReason.SHOULD_BE_COVERED,
     },
     "betty/operator.py": {
-        "Operator": MissingReason.ABSTRACT,
+        "Operator": MissingReason.ABSTRACT_CLS,
     },
     "betty/multiprocessing.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/path.py": MissingReason.SHOULD_BE_COVERED,
-    "betty/pipeline.py": {
-        "Pipeline": {
-            "__call__": MissingReason.ABSTRACT,
-        }
-    },
     "betty/place_type.py": {
         "PlaceType": MissingReason.STATIC_CONTENT_ONLY,
         "PlaceTypeDefinition": MissingReason.STATIC_CONTENT_ONLY,
@@ -474,19 +428,19 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     "betty/place_types/town.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/place_types/village.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/plugin/cls.py": {
-        "Plugin": MissingReason.ABSTRACT,
+        "Plugin": MissingReason.ABSTRACT_CLS,
     },
     "betty/plugin/error.py": {
-        "PluginError": MissingReason.ABSTRACT,
+        "PluginError": MissingReason.ABSTRACT_CLS,
     },
     "betty/plugin/factory.py": {
         "PluginManufacturerDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "PluginManufacturerError": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/portable/__init__.py": {
-        "KeyedPorter": MissingReason.ABSTRACT,
-        "Portable": MissingReason.ABSTRACT,
-        "Porter": MissingReason.ABSTRACT,
+        "KeyedPorter": MissingReason.ABSTRACT_CLS,
+        "Portable": MissingReason.ABSTRACT_CLS,
+        "Porter": MissingReason.ABSTRACT_CLS,
     },
     "betty/portable/error.py": {
         "NotDumpable": MissingReason.STATIC_CONTENT_ONLY,
@@ -514,7 +468,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/progress.py": {
-        "Progress": MissingReason.ABSTRACT,
+        "Progress": MissingReason.ABSTRACT_CLS,
     },
     "betty/event_types/adoption.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/event_types/baptism.py": MissingReason.STATIC_CONTENT_ONLY,
@@ -570,7 +524,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "Spdx": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/service_providers/webpack/build.py": {
-        "EntryPointProvider": MissingReason.ABSTRACT,
+        "EntryPointProvider": MissingReason.ABSTRACT_CLS,
         "webpack_build_id": MissingReason.SHOULD_BE_COVERED,
     },
     "betty/project/__init__.py": {
@@ -593,12 +547,11 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/project/generate.py": {
-        "Generator": MissingReason.ABSTRACT,
+        "Generator": MissingReason.ABSTRACT_CLS,
     },
     "betty/prop.py": {
         "Prop": {
             "__set_name__": MissingReason.COVERED_ELSEWHERE,
-            "get": MissingReason.ABSTRACT,
         },
         "PropDefinition": {
             "__delattr__": MissingReason.DATACLASS,
@@ -609,7 +562,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/render.py": {
-        "Renderer": MissingReason.ABSTRACT,
+        "Renderer": MissingReason.ABSTRACT_CLS,
         "RendererDefinition": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/requirement.py": {
@@ -638,12 +591,12 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     },
     "betty/samples.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/serialize.py": {
-        "Serializer": MissingReason.ABSTRACT,
+        "Serializer": MissingReason.ABSTRACT_CLS,
         "SerializerDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "SerializationError": MissingReason.STATIC_CONTENT_ONLY,
     },
     "betty/server.py": {
-        "Server": MissingReason.ABSTRACT,
+        "Server": MissingReason.ABSTRACT_CLS,
         "ServerDefinition": MissingReason.STATIC_CONTENT_ONLY,
         "ServerManufacturer": MissingReason.STATIC_CONTENT_ONLY,
         "ServerNotStarted": MissingReason.STATIC_CONTENT_ONLY,
@@ -677,9 +630,9 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     },
     "betty/sphinx/extension/betty.py": MissingReason.COVERED_ELSEWHERE,
     "betty/store.py": {
-        "Store": MissingReason.ABSTRACT,
+        "Store": MissingReason.ABSTRACT_CLS,
         "StoreItem": MissingReason.SHOULD_BE_COVERED,
-        "TransientStore": MissingReason.ABSTRACT,
+        "TransientStore": MissingReason.ABSTRACT_CLS,
     },
     "betty/subprocess.py": {
         "FileNotFound": MissingReason.STATIC_CONTENT_ONLY,
@@ -691,13 +644,13 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         for path in (Path("betty") / "test_utils").rglob("**/*.py")
     },
     "betty/url.py": {
-        "HasUrl": MissingReason.ABSTRACT,
+        "HasUrl": MissingReason.ABSTRACT_CLS,
     },
     "betty/url_generator.py": {
-        "GenerationError": MissingReason.ABSTRACT,
+        "GenerationError": MissingReason.ABSTRACT_CLS,
         "UnsupportedMediaType": MissingReason.SHOULD_BE_COVERED,
         "UnsupportedResource": MissingReason.STATIC_CONTENT_ONLY,
-        "UrlGenerator": MissingReason.ABSTRACT,
+        "UrlGenerator": MissingReason.ABSTRACT_CLS,
     },
     "betty/user/__init__.py": {
         "Severity": MissingReason.ENUM,
@@ -709,7 +662,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         },
     },
     "betty/user/ui.py": {
-        "Ui": MissingReason.ABSTRACT,
+        "Ui": MissingReason.ABSTRACT_CLS,
         "UiError": MissingReason.STATIC_CONTENT_ONLY,
         "UiTimeoutError": MissingReason.STATIC_CONTENT_ONLY,
     },
@@ -803,10 +756,11 @@ class CoverageTester:
             / file.relative_to(root_directory / "betty" / "tests").parent
             / file.name[5:]
         )
+        ignore = self._ignore_src_module_paths.get(expected_src_module_path, None)
         if expected_src_module_path in self._ignore_src_module_paths and isinstance(
-            self._ignore_src_module_paths[expected_src_module_path], MissingReason
+            ignore, MissingReason
         ):
-            yield f"{expected_src_module_path} has a matching test file at {file}, which was unexpectedly declared as known to be missing."  # pragma: no cover
+            yield f"{expected_src_module_path} has a matching test file at {file}, which was unexpectedly declared as known to be missing ({ignore.value})"  # pragma: no cover
 
 
 class _Importable(Protocol):
@@ -944,7 +898,7 @@ class _ModuleFunctionCoverageTester:
                 formatted_test_members = ", ".join(
                     f"{test_function.__name__}()" for test_function in test_functions
                 )
-                yield f"The source function {self._src_function.__module__}.{self._src_function.__name__}() has (a) matching test function(s) {formatted_test_members} in {self._test_module_name}, which was unexpectedly declared as known to be missing."
+                yield f"The source function {self._src_function.__module__}.{self._src_function.__name__}() has (a) matching test function(s) {formatted_test_members} in {self._test_module_name}, which was unexpectedly declared as known to be missing ({self._ignore.value})"
             return
 
         if isinstance(self._ignore, MissingReason):
@@ -981,7 +935,7 @@ class _ModuleClassCoverageTester:
 
         if expected_test_class_name in self._test_classes:
             if isinstance(self._ignore, MissingReason):
-                yield f"The source class {self._src_class.__module__}.{self._src_class.__name__} has a matching test class at {self._test_classes[expected_test_class_name].__module__}.{self._test_classes[expected_test_class_name].__name__}, which was unexpectedly declared as known to be missing."
+                yield f"The source class {self._src_class.__module__}.{self._src_class.__name__} has a matching test class at {self._test_classes[expected_test_class_name].__module__}.{self._test_classes[expected_test_class_name].__name__}, which was unexpectedly declared as known to be missing ({self._ignore.value})"
                 return
             assert not isinstance(self._ignore, MissingReason)
             yield from self._test_members(
@@ -1046,6 +1000,10 @@ class _ModuleClassCoverageTester:
         src_member: Callable[..., Any],
         ignore: _ModuleFunctionIgnore,
     ) -> Iterable[str]:
+        if getattr(src_member, "__isabstractmethod__", False):
+            if ignore:
+                yield f"The source member {self._src_class.__module__}.{self._src_class.__name__}.{src_member_name}() was needlessly declared as known to be missing, because it is an abstract method."
+            ignore = MissingReason._ABSTRACT_METHOD
         expected_test_member_name = f"test_{src_member_name}"
         expected_test_member_name_prefix = f"{expected_test_member_name}__"
         test_members = [
@@ -1056,14 +1014,14 @@ class _ModuleClassCoverageTester:
             or name.startswith(expected_test_member_name_prefix)
         ]
         if test_members:
-            if isinstance(ignore, MissingReason):
+            if ignore:
                 formatted_test_members = ", ".join(
                     f"{test_member.__name__}()" for test_member in test_members
                 )
-                yield f"The source member {self._src_class.__module__}.{self._src_class.__name__}.{src_member_name}() has (a) matching test method(s) {formatted_test_members} in {test_class.__module__}.{test_class.__name__}, which was unexpectedly declared as known to be missing."
+                yield f"The source member {self._src_class.__module__}.{self._src_class.__name__}.{src_member_name}() has (a) matching test method(s) {formatted_test_members} in {test_class.__module__}.{test_class.__name__}, which was unexpectedly declared as known to be missing ({ignore.value})"
             return
 
-        if isinstance(ignore, MissingReason):
+        if ignore:
             return
 
         yield f"Failed to find a test method named {expected_test_member_name}() or any methods whose names start with `{expected_test_member_name_prefix}` in {self._test_module_name}.{test_class.__name__} for the source member {self._src_module_name}.{self._src_class.__name__}.{src_member_name}()."
