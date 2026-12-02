@@ -18,9 +18,9 @@ import yaml
 
 from betty import media_types
 from betty.assertions.portable import assert_portable_data
+from betty.inspect import is_runtime_checkable_mapping, is_runtime_checkable_sequence
 from betty.localizables.gettext import _
 from betty.serialize import SerializationError, Serializer, SerializerDefinition
-from betty.typing import is_runtime_checkable_mapping, is_runtime_checkable_sequence
 
 if TYPE_CHECKING:
     from betty.media_type import MediaType

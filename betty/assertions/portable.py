@@ -18,10 +18,10 @@ from betty.assertions.mapping import assert_mapping
 from betty.assertions.sequence import assert_sequence
 from betty.assertions.str import assert_str
 from betty.exception import HumanFacingException
+from betty.inspect import is_runtime_checkable_mapping, is_runtime_checkable_sequence
 from betty.localizables.gettext import _
 from betty.pipeline import Vent
 from betty.portable import PortableData, is_portable_scalar
-from betty.typing import is_runtime_checkable_mapping, is_runtime_checkable_sequence
 
 
 def assert_portable_data(value: Any, /) -> PortableData:
