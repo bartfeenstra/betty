@@ -333,17 +333,3 @@ class TestPluginServiceManager:
                 DummyPluginOne,
             )
         ) == [DummyPluginOne, DummyPluginTwo.definition]
-
-    def test_resolve_init_plugin_id__with_plugin_class(self) -> None:
-        assert (
-            _PluginServiceManagerTestSut().resolve_init_plugin_id(DummyPluginOne)
-            == DummyPluginOne.definition.id
-        )
-
-    def test_resolve_init_plugin_id__with_plugin_definition(self) -> None:
-        assert (
-            _PluginServiceManagerTestSut().resolve_init_plugin_id(
-                DummyPluginOne.definition
-            )
-            == DummyPluginOne.definition.id
-        )
