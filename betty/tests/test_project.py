@@ -28,21 +28,21 @@ class TestProject:
     async def test_new(self, isolated_app: App, tmp_path: Path) -> None:
         configuration = ProjectConfig(title="Betty", url="https://example.com")
         sut = await Project.new(isolated_app, configuration, directory=tmp_path)
-        assert sut.upstream is isolated_app
+        assert sut.app is isolated_app
         assert sut.directory == tmp_path
 
     async def test_app(self) -> None:
         async with Project.new_isolated() as sut:
             assert sut.app is sut.app
-            assert sut.app is sut.upstream
+            assert sut.app is sut.app
 
     async def test_new_isolated__without_app(self) -> None:
         async with Project.new_isolated() as sut:
-            assert sut.upstream is sut.upstream
+            assert sut.app is sut.app
 
     async def test_new_isolated(self, isolated_app: App) -> None:
         async with Project.new_isolated(app=isolated_app) as sut:
-            assert sut.upstream is isolated_app
+            assert sut.app is isolated_app
 
     async def test_jinja(self, new_isolated_project: NewIsolatedProject) -> None:
         async with new_isolated_project() as sut, sut:

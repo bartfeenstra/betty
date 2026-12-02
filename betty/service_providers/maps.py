@@ -57,4 +57,4 @@ class Maps(Generator, EntryPointProvider[Project], Manufacturable):
 
     @override
     async def generate(self, scheduler: Scheduler) -> None:
-        await scheduler.add(_GenerateMapsPlacePreviews(project=self.services))
+        await scheduler.add(_GenerateMapsPlacePreviews(project=self.level))

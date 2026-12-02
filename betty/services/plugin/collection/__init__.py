@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING, final, override
 from betty.definition.ordered import OrderedDefinition
 from betty.machine_name import MachineName
 from betty.plugin import PluginDefinition
-from betty.service_level import resolve_service_level
 from betty.services.plugin import (
+    PluginServiceContainer,
     PluginServiceManager,
-    ResolvableServiceLevelHasPluginServices,
 )
 
 if TYPE_CHECKING:
@@ -25,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class CollectionPluginServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceT,
     GetServiceItemT,
@@ -46,14 +45,13 @@ class CollectionPluginServiceManager[
             self.resolve_init_plugin_id(plugin): plugin
             for plugin in await super().prepare_plugins(owner, *plugins)
         }
-        services = resolve_service_level(
-            owner,  # ty:ignore[invalid-argument-type]
-        )
         return (
             plugins_by_id[plugin_id]
             for plugin_id in self.__sort_plugins(
                 await gather(
-                    *map(services.plugins[self.plugin_type].get, plugins_by_id.keys())
+                    *map(
+                        owner.level.plugins[self.plugin_type].get, plugins_by_id.keys()
+                    )
                 ),
             )
         )

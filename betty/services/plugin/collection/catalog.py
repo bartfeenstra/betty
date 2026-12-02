@@ -12,7 +12,7 @@ from betty.definition.id import ResolvableId, resolve_id
 from betty.machine_name import MachineName
 from betty.plugin import PluginDefinition
 from betty.plugin.error import PluginNotFound
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection import CollectionPluginServiceManager
 
 type PluginServiceCatalog[DefinitionT: PluginDefinition, ItemT] = Catalog[
@@ -25,7 +25,7 @@ class _PluginNotFound(PluginNotFound, KeyError):
 
 
 class CatalogPluginServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceItemT,
     InitT,

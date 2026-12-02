@@ -33,9 +33,7 @@ if TYPE_CHECKING:
 _npm_project_directory: Final[Path] = webpack_entry_point_directory / "webpack"
 
 
-class EntryPointProvider[ServiceLevelT: ServiceLevel = ServiceLevel](
-    ServiceProvider[ServiceLevelT]
-):
+class EntryPointProvider[LevelT: ServiceLevel = ServiceLevel](ServiceProvider[LevelT]):
     """
     An extension that provides Webpack entry points.
     """

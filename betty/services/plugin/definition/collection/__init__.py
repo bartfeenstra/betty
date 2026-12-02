@@ -8,13 +8,13 @@ from typing import final, override
 
 from betty.definition import ResolvableDefinition, resolve_definition
 from betty.plugin import PluginDefinition
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection import CollectionPluginServiceManager
 from betty.services.plugin.definition import PluginDefinitionServiceManager
 
 
 class CollectionPluginDefinitionServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceT,
 ](

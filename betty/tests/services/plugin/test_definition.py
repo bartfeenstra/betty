@@ -1,8 +1,6 @@
 from typing import override
 
-from betty.services.plugin import (
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.definition import PluginDefinitionServiceManager
 from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
 from betty.typing import Unreachable
@@ -10,7 +8,7 @@ from betty.typing import Unreachable
 
 class _PluginPluginDefinitionServiceManagerTestSut(
     PluginDefinitionServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         DummyPluginDefinition,
     ]
@@ -19,9 +17,7 @@ class _PluginPluginDefinitionServiceManagerTestSut(
         super().__init__(DummyPluginDefinition)
 
     @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> DummyPluginDefinition:
+    def new_service(self, owner: PluginServiceContainer, /) -> DummyPluginDefinition:
         raise Unreachable
 
 

@@ -10,10 +10,7 @@ from aioresponses import aioresponses
 
 from betty.definition.discover import Discovery, discover
 from betty.license import LicenseDefinition
-from betty.licenses.spdx import (
-    SpdxLicenseDiscoverer,
-    spdx_license_id_to_license_id,
-)
+from betty.licenses.spdx import SpdxLicenseDiscoverer, spdx_license_id_to_license_id
 from betty.service_level import ServiceLevel
 from betty.stores.file import TransientBinaryFileStore
 from betty.test_utils.conftest import NewIsolatedApp

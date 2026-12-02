@@ -1,7 +1,5 @@
 import pytest
 
-from betty.service_level import HasServiceLevel
-from betty.services.plugin import HasPluginServices
 from betty.services.plugin.instance.single import PluginInstanceService
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
@@ -9,17 +7,16 @@ from betty.test_utils.plugin import (
     DummyPluginWithLifeCycle,
     ManufacturableDummyPlugin,
 )
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 
 class TestPluginInstanceService(PluginServiceManagerTestBase):
-    class _Owner(HasPluginServices, HasServiceLevel):
+    class _Owner(DummyPluginServiceContainer):
         my_first_service = PluginInstanceService(DummyPluginDefinition)
 
         def __init__(self, init_plugin: ManufacturableDummyPlugin):
-            super().__init__(services=TestPluginInstanceService._services)
+            super().__init__(level=TestPluginInstanceService._services)
             type(self).my_first_service.add_init_plugins(self, init_plugin)
 
     @pytest.mark.parametrize(

@@ -14,11 +14,7 @@ from betty.localizables.gettext import _
 from betty.plugin import PluginDefinition
 from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
 from betty.requirements.service import UnmetServiceRequirement
-from betty.service_level import resolve_service_level
-from betty.services.plugin import (
-    PluginServiceManager,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer, PluginServiceManager
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -29,7 +25,7 @@ if TYPE_CHECKING:
 
 
 class PluginInstanceServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: Intersection[PluginDefinition, ClsDefinition],
     GetServiceT,
     PluginManufacturerT: PluginManufacturer,
@@ -56,13 +52,10 @@ class PluginInstanceServiceManager[
         """
         Create a new plugin instance service item from its init value.
         """
-        services = resolve_service_level(
-            owner,  # ty:ignore[invalid-argument-type]
-        )
 
         async def _get_plugin() -> PluginT:
-            plugin = await services.factory.new(
-                item.cls if isinstance(item, ClsDefinition) else item  # ty: ignore[invalid-argument-type]
+            plugin = await owner.level.factory.new(
+                item.cls if isinstance(item, ClsDefinition) else item
             )
             if isinstance(plugin, Bootstrappable | Shutdownable):
                 await owner.life_cycle.bind(plugin)

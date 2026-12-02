@@ -7,13 +7,13 @@ from __future__ import annotations
 from typing import final
 
 from betty.asset import AssetDirectoryDefinition, AssetRepository, StaticAssetRepository
-from betty.service_level import ServiceLevel
-from betty.services.plugin import HasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.services.simple import service
 
 
-class HasAssets(ServiceLevel, HasPluginServices):
+class HasAssets(HasPluginDiscovery, PluginServiceContainer):
     """
     Expose assets from a variety of directories.
     """

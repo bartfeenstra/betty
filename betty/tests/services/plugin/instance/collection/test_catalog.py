@@ -1,5 +1,3 @@
-from betty.service_level import HasServiceLevel
-from betty.services.plugin import HasPluginServices
 from betty.services.plugin.instance.collection.catalog import PluginInstancesService
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
@@ -8,17 +6,16 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     ManufacturableDummyPlugin,
 )
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 
 class TestPluginInstancesService(PluginServiceManagerTestBase):
-    class _Owner(HasPluginServices, HasServiceLevel):
+    class _Owner(DummyPluginServiceContainer):
         my_first_service = PluginInstancesService(DummyPluginDefinition)
 
         def __init__(self, *init_plugins: ManufacturableDummyPlugin):
-            super().__init__(services=TestPluginInstancesService._services)
+            super().__init__(level=TestPluginInstancesService._services)
             type(self).my_first_service.add_init_plugins(self, *init_plugins)
 
     async def test_new_service__without_plugins(self) -> None:

@@ -11,8 +11,8 @@ from betty.localizables.markup import JoinAnd
 from betty.plugin import PluginDefinition
 from betty.requirements.service import UnmetServiceRequirement
 from betty.services.plugin import (
+    PluginServiceContainer,
     PluginServiceManager,
-    ResolvableServiceLevelHasPluginServices,
 )
 
 if TYPE_CHECKING:
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class SinglePluginServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceT,
     InitT,

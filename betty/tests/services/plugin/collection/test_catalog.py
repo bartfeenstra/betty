@@ -3,11 +3,7 @@ from typing import override
 from betty.definition import ResolvableDefinition, resolve_definition
 from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
-from betty.service_level import HasServiceLevel
-from betty.services.plugin import (
-    HasPluginServices,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection.catalog import CatalogPluginServiceManager
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
@@ -15,12 +11,13 @@ from betty.test_utils.plugin import (
     DummyPluginThree,
     DummyPluginTwo,
 )
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 
 class _CatalogPluginServiceManagerTestSut(
     CatalogPluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         DummyPluginDefinition,
         ResolvableDefinition[DummyPluginDefinition],
@@ -32,7 +29,7 @@ class _CatalogPluginServiceManagerTestSut(
     @override
     def new_service_item(
         self,
-        owner: HasPluginServices,
+        owner: PluginServiceContainer,
         plugin: ResolvableDefinition[DummyPluginDefinition],
         /,
     ) -> DummyPluginDefinition:
@@ -52,11 +49,11 @@ class TestCatalogPluginServiceManager(PluginServiceManagerTestBase):
             assert owner.my_first_service[DummyPluginOne] is DummyPluginOne.definition
 
 
-class _CatalogPluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
+class _CatalogPluginServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _CatalogPluginServiceManagerTestSut()
 
     def __init__(self):
-        super().__init__(services=TestCatalogPluginServiceManager._services)
+        super().__init__(level=TestCatalogPluginServiceManager._services)
         type(self).my_first_service.add_init_plugins(
             self, DummyPluginThree, DummyPluginTwo, DummyPluginOne
         )

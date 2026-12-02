@@ -7,13 +7,13 @@ from betty.definition import ResolvableDefinition, resolve_definition
 from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.requirements.service import UnmetServiceRequirement
-from betty.service_level import DownstreamServiceLevel, ServiceLevel
+from betty.service_level import ServiceLevel
 from betty.services.plugin import (
-    HasPluginServices,
+    PluginServiceContainer,
     PluginServiceManager,
     PluginServiceRequirement,
-    ResolvableServiceLevelHasPluginServices,
 )
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
@@ -24,7 +24,7 @@ from betty.test_utils.plugin import (
 
 class _PluginServiceRequirementTestPluginServiceManager(
     PluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         Sequence[DummyPluginDefinition],
         DummyPluginDefinition,
@@ -35,7 +35,7 @@ class _PluginServiceRequirementTestPluginServiceManager(
 
     @override
     def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
+        self, owner: PluginServiceContainer, /
     ) -> Sequence[DummyPluginDefinition]:
         return tuple(map(resolve_definition, self.get_init_plugins(owner)))
 
@@ -48,7 +48,9 @@ class _PluginServiceRequirementTestPluginServiceManager(
         return resolve_id(plugin)
 
 
-class _PluginServiceRequirementTestServices(ServiceLevel, HasPluginServices):
+class _PluginServiceRequirementTestServiceContainer(
+    PluginServiceContainer, HasPluginDiscovery
+):
     def __init__(self, *my_first_plugins: ResolvableDefinition[DummyPluginDefinition]):
         super().__init__(
             plugin_discoveries={
@@ -68,34 +70,38 @@ class TestPluginServiceRequirement:
     async def test___call____without_required_service(self) -> None:
 
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins
         )
         with pytest.raises(UnmetServiceRequirement):
             await sut(ServiceLevel())
 
     async def test___call____with_upstream_without_required_service(self) -> None:
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins
         )
         with pytest.raises(UnmetServiceRequirement):
-            await sut(DownstreamServiceLevel(upstream=ServiceLevel()))
+            await sut(ServiceLevel(upstream=ServiceLevel()))
 
     async def test___call____with_required_service_without_required_plugin(
         self,
     ) -> None:
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins, DummyPluginOne
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins,
+            DummyPluginOne,
         )
-        services = _PluginServiceRequirementTestServices()
+        services = _PluginServiceRequirementTestServiceContainer()
         async with services:
             with pytest.raises(UnmetServiceRequirement):
                 await sut(services)
 
     async def test___call____with_required_service_with_required_plugin(self) -> None:
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins, DummyPluginOne
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins,
+            DummyPluginOne,
         )
-        services = _PluginServiceRequirementTestServices(DummyPluginOne.definition)
+        services = _PluginServiceRequirementTestServiceContainer(
+            DummyPluginOne.definition
+        )
         async with services:
             assert DummyPluginOne.definition in await sut(services)
 
@@ -103,23 +109,27 @@ class TestPluginServiceRequirement:
         self,
     ) -> None:
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins, DummyPluginOne
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins,
+            DummyPluginOne,
         )
-        services = _PluginServiceRequirementTestServices()
+        services = _PluginServiceRequirementTestServiceContainer()
         async with services:
             with pytest.raises(UnmetServiceRequirement):
-                await sut(DownstreamServiceLevel(upstream=services))
+                await sut(ServiceLevel(upstream=services))
 
     async def test___call____with_upstream_required_service_with_required_plugin(
         self,
     ) -> None:
         sut = PluginServiceRequirement(
-            _PluginServiceRequirementTestServices.my_first_plugins, DummyPluginOne
+            _PluginServiceRequirementTestServiceContainer.my_first_plugins,
+            DummyPluginOne,
         )
-        services = _PluginServiceRequirementTestServices(DummyPluginOne.definition)
+        services = _PluginServiceRequirementTestServiceContainer(
+            DummyPluginOne.definition
+        )
         async with services:
             assert DummyPluginOne.definition in await sut(
-                DownstreamServiceLevel(upstream=services)
+                ServiceLevel(upstream=services)
             )
 
     def test_plugins__without_plugins(self) -> None:

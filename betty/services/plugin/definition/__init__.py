@@ -10,8 +10,8 @@ from betty.definition import ResolvableDefinition
 from betty.definition.id import resolve_id
 from betty.plugin import PluginDefinition
 from betty.services.plugin import (
+    PluginServiceContainer,
     PluginServiceManager,
-    ResolvableServiceLevelHasPluginServices,
 )
 
 if TYPE_CHECKING:
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class PluginDefinitionServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceT,
 ](

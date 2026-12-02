@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from betty.definition.cls import ClsDefinition
 from betty.importlib import fully_qualified_name
-from betty.service_level import ServiceLevel
+from betty.services.plugin.discovery import HasPluginDiscovery
 
 if TYPE_CHECKING:
     import pytest
@@ -44,7 +44,7 @@ class PluginDocumentationTestBase:
             new_isolated_project(app=app) as project,
             project,
         ):
-            for plugin_type in ServiceLevel().plugins:
+            for plugin_type in HasPluginDiscovery().plugins:
                 with subtests.test():
                     self._test_plugin_type(plugin_type.type)
                 async for plugin in project.plugins[plugin_type.type]:

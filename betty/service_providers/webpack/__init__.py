@@ -50,10 +50,10 @@ class Webpack(Generator, ServiceProvider[Project], Manufacturable):
         await scheduler.add(
             _GenerateWebpackAssets(
                 builder=await self.builder,
-                cache_directory=self.services.binary_file_cache.with_scope(
+                cache_directory=self.level.binary_file_cache.with_scope(
                     "webpack"
                 ).directory,
-                www_directory=self.services.www_directory,
+                www_directory=self.level.www_directory,
             )
         )
 
@@ -65,11 +65,11 @@ class Webpack(Generator, ServiceProvider[Project], Manufacturable):
         return build.Builder(
             [
                 extension
-                for extension in await gather(*self.services.service_providers)
+                for extension in await gather(*self.level.service_providers)
                 if isinstance(extension, EntryPointProvider)
             ],
-            self.services.debug,
-            await self.services.jinja,
-            self.services.root_path,
-            ui=self.services.upstream.ui,
+            self.level.debug,
+            await self.level.jinja,
+            self.level.root_path,
+            ui=self.level.app.ui,
         )

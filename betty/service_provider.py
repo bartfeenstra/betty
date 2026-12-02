@@ -4,7 +4,7 @@ The service provider API.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, final
+from typing import TYPE_CHECKING, Any, final, override
 
 from betty.definition import HasDefinition
 from betty.definition.cls import ClsDefinition
@@ -17,23 +17,38 @@ from betty.plugin.factory import (
     PluginManufacturerDefinition,
     ResolvablePluginManufacturer,
 )
-from betty.service_level import HasServiceLevel, ServiceLevel
-from betty.services.plugin import HasPluginServices
+from betty.service_level import ServiceContainer, ServiceLevel
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from betty.localizer import AnyLocalizable
     from betty.machine_name import ResolvableMachineName
     from betty.requirement import Requires
 
 
 class ServiceProvider[ServiceLevelT: ServiceLevel = ServiceLevel](
-    HasServiceLevel[ServiceLevelT],
-    HasPluginServices,
-    HasDefinition["ServiceProviderDefinition"],
+    ServiceContainer, HasDefinition["ServiceProviderDefinition"]
 ):
     """
     Integrate custom services with a :py:class:`service level <betty.service_level.ServiceLevel>`.
     """
+
+    def __init__(self, *args: Any, services: ServiceLevelT, **kwargs: Any):
+        super().__init__(*args, **kwargs)
+        self.__services = services
+
+    @final
+    @override
+    @property
+    def level(self) -> ServiceLevelT:
+        return self.__services
+
+    @final
+    @override
+    @property
+    def levels(self) -> Iterable[ServiceLevel]:
+        yield from self.__services.levels
 
 
 @final
@@ -83,8 +98,6 @@ type ResolvableServiceProviderManufacturer = ResolvablePluginManufacturer[
 ]
 
 
-type ManufacturableServiceProvider[ServiceLevelT: ServiceLevel] = ManufacturablePlugin[
-    ServiceProviderDefinition,
-    ServiceProviderManufacturer,
-    ServiceProvider[ServiceLevelT],
+type ManufacturableServiceProvider = ManufacturablePlugin[
+    ServiceProviderDefinition, ServiceProviderManufacturer, ServiceProvider
 ]

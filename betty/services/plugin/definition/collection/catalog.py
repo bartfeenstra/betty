@@ -8,7 +8,7 @@ from typing import final
 
 from betty.definition import ResolvableDefinition
 from betty.plugin import PluginDefinition
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection.catalog import (
     CatalogPluginServiceManager,
     PluginServiceCatalog,
@@ -21,12 +21,12 @@ from betty.services.plugin.definition.collection import (
 @final
 class PluginDefinitionsService[DefinitionT: PluginDefinition](
     CollectionPluginDefinitionServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         PluginServiceCatalog[DefinitionT, DefinitionT],
     ],
     CatalogPluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         DefinitionT,
         ResolvableDefinition[DefinitionT],

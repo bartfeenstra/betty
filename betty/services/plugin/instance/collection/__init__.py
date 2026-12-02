@@ -10,7 +10,7 @@ from betty.asyncio import ReAwaitable
 from betty.definition.cls import ClsDefinition
 from betty.plugin import PluginDefinition
 from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection import CollectionPluginServiceManager
 from betty.services.plugin.instance import PluginInstanceServiceManager
 
@@ -19,18 +19,14 @@ if TYPE_CHECKING:
 
 
 class CollectionPluginInstanceServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: Intersection[PluginDefinition, ClsDefinition],
     GetServiceT,
     PluginManufacturerT: PluginManufacturer,
     PluginT,
 ](
     PluginInstanceServiceManager[
-        OwnerT,
-        DefinitionT,
-        GetServiceT,
-        PluginManufacturerT,
-        PluginT,
+        OwnerT, DefinitionT, GetServiceT, PluginManufacturerT, PluginT
     ],
     CollectionPluginServiceManager[
         OwnerT,

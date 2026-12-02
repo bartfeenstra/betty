@@ -6,14 +6,14 @@ from betty.requirement import UnmetRequirement
 from betty.requirements.service_level import (
     ServiceLevelTransformer,
 )
-from betty.service_level import DownstreamServiceLevel, ServiceLevel
+from betty.service_level import ServiceLevel
 
 
 class _ServiceLevel(ServiceLevel):
     pass
 
 
-class _DownstreamServiceLevel(DownstreamServiceLevel):
+class _DownstreamServiceLevel(ServiceLevel):
     pass
 
 

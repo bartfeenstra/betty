@@ -390,9 +390,9 @@ class RaspberryMint(
         )
 
         await scheduler.add(
-            GenerateLogo(project=self.services),
-            _GenerateRaspberryMintSearchIndex(project=self.services),
-            _GenerateRaspberryMintWebmanifest(project=self.services),
+            GenerateLogo(project=self.level),
+            _GenerateRaspberryMintSearchIndex(project=self.level),
+            _GenerateRaspberryMintWebmanifest(project=self.level),
         )
 
     @override
@@ -403,7 +403,7 @@ class RaspberryMint(
     @override
     def webpack_entry_point_cache_keys(self) -> Sequence[str]:
         return (
-            self.services.root_path,
+            self.level.root_path,
             self.primary_color,
             self.secondary_color,
             self.tertiary_color,
@@ -418,7 +418,7 @@ class RaspberryMint(
             DefaultRegionalContent,
         )
 
-        async with DefaultRegionalContent(self.services) as content:
+        async with DefaultRegionalContent(self.level) as content:
             regional_content_manufacturers = {
                 **await content.get(),
                 **self._regional_content_manufacturers,
@@ -431,7 +431,7 @@ class RaspberryMint(
                     await gather(*[
                         gather(
                             *map(
-                                self.services.factory.new,
+                                self.level.factory.new,
                                 map(ContentBuilderManufacturer.resolve, region_content),
                             )
                         )

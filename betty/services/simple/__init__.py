@@ -15,11 +15,11 @@ if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
 
     from betty.asyncio import ReAwaitable, ResolvableAwaitable
-    from betty.service import ResolvableServiceLevelHasServices, ServiceManager
+    from betty.service import ServiceContainer, ServiceManager
 
 
 @overload
-def service[OwnerT: ResolvableServiceLevelHasServices, ServiceT](
+def service[OwnerT: ServiceContainer, ServiceT](
     factory: Callable[[OwnerT], Awaitable[ServiceT]], /
 ) -> ServiceManager[
     OwnerT,
@@ -32,7 +32,7 @@ def service[OwnerT: ResolvableServiceLevelHasServices, ServiceT](
 
 
 @overload
-def service[OwnerT: ResolvableServiceLevelHasServices, ServiceT](
+def service[OwnerT: ServiceContainer, ServiceT](
     factory: Callable[[OwnerT], ServiceT], /
 ) -> ServiceManager[OwnerT, ServiceT, ServiceT, Callable[[], ServiceT], ServiceT]:
     pass
