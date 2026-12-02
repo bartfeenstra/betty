@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from betty.service_level import ServiceContainer, ServiceLevel
+from betty.service import ServiceContainer, ServiceLevel
 from betty.services.simple import service
 
 

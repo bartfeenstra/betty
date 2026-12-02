@@ -3,7 +3,7 @@ from betty.discoverers.module import (
     HasDefinitionDiscoverer,
     SubmoduleHasDefinitionDiscoverer,
 )
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.tests.discoverers.module_fixtures import ClsDefinition, Definition, module
 from betty.tests.discoverers.module_fixtures.module import submodule
 

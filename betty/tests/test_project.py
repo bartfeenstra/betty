@@ -9,7 +9,7 @@ from babel import Locale
 from betty.exception import HumanFacingException
 from betty.locale import default_locale, default_locale_tag
 from betty.project import Project, ProjectConfig, ProjectLocale
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.service_provider import ServiceProvider, ServiceProviderDefinition
 from betty.test_utils.data import DataTestBase
 

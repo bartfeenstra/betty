@@ -8,7 +8,7 @@ import pytest
 from betty.importlib import fully_qualified_name
 from betty.plugin.error import PluginNotFound
 from betty.plugin.repo import PluginRepository
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.string import kebab_case_to_snake_case
 from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
 

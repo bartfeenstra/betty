@@ -16,7 +16,7 @@ from betty.definition import (
     ResolvableDefinition,
 )
 from betty.requirement import UnmetRequirement
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.typing import RuntimeCheckableSequence, is_runtime_checkable_sequence
 
 type Discovery[DefinitionT: Definition = Definition] = (

@@ -9,7 +9,7 @@ from betty.localizables.gettext import _
 from betty.service_provider import ServiceProvider, ServiceProviderDefinition
 
 if TYPE_CHECKING:
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
 
 
 @final

@@ -3,7 +3,7 @@ from typing import Any, Self, override
 import pytest
 
 from betty.factory import Factory, Manufacturable, Manufacturer, UnsupportedManufacturer
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.typing import Unreachable
 
 

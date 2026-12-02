@@ -15,7 +15,7 @@ from betty.definition import Definition, HasDefinition
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
 
 
 class _ModuleDiscoverer[DefinitionT: Definition]:

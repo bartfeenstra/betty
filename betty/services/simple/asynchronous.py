@@ -13,8 +13,13 @@ from betty.asyncio import (
     resolve_await,
 )
 from betty.life_cycle import Bootstrappable, Shutdownable
-from betty.service import Service, ServiceFactory, ServiceManager, ServiceOrFactory
-from betty.service_level import ServiceContainer
+from betty.service import (
+    Service,
+    ServiceContainer,
+    ServiceFactory,
+    ServiceManager,
+    ServiceOrFactory,
+)
 
 type AsynchronousServiceFactory[OwnerT: ServiceContainer, ServiceT] = ServiceFactory[
     OwnerT, ResolvableAwaitable[ServiceT]

@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 from betty.life_cycle import LifeCycle
-from betty.service import Service
-from betty.service_level import ServiceContainer, ServiceLevel
+from betty.service import Service, ServiceContainer, ServiceLevel
 from betty.services.simple import AsynchronousServiceManager
 
 

@@ -10,7 +10,7 @@ from betty.discoverers.module import (
     SubmoduleHasDefinitionDiscoverer,
 )
 from betty.importlib import fully_qualified_name
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.tests.discoverers.module_fixtures import (
     ClsDefinition,
     Definition,

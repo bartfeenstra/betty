@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from betty.definition.discover import Discovery
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
 
 
 @final
