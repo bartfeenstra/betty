@@ -6,7 +6,7 @@ import pytest
 
 from betty.definition.discover import Discovery, discover
 from betty.requirement import UnmetRequirement
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,

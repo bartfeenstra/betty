@@ -13,8 +13,7 @@ from betty.exception import HumanFacingException
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Iterable
 
-    from betty.service_level import ServiceLevel
-
+    from betty.service import ServiceLevel
 
 type Requirement[CheckT] = Callable[[ServiceLevel], Awaitable[CheckT] | CheckT]
 

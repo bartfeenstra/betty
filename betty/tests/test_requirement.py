@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from betty.requirement import UnmetRequirement, check
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 
 
 async def test_check__without_requirements() -> None:

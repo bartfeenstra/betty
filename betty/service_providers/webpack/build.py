@@ -19,7 +19,7 @@ from betty.hashid import hashid, hashid_file_content, hashid_sequence
 from betty.jinja import make_copy_function
 from betty.json import JsonObject
 from betty.pathlib import resolve_path
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.service_provider import ServiceProvider
 
 if TYPE_CHECKING:

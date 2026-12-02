@@ -10,7 +10,7 @@ from betty.plugin.factory import (
     PluginManufacturerError,
     PluginManufacturerPorter,
 )
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test_utils.data import DummyData
 from betty.test_utils.plugin import (

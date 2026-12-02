@@ -9,7 +9,7 @@ from betty.job import Context
 from betty.npm import NpmUnavailable
 from betty.pathlib import StrPath
 from betty.project import Project
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.service_provider import ServiceProvider, ServiceProviderDefinition
 from betty.service_providers.webpack.build import Builder, EntryPointProvider
 from betty.test_utils.user.ui import StaticUi

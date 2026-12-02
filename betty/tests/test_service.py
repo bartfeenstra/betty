@@ -7,8 +7,7 @@ import pytest
 
 from betty.functools import LazyReCallable
 from betty.life_cycle import AlreadyBootstrapped
-from betty.service import Service, ServiceManager
-from betty.service_level import ServiceContainer, ServiceLevel
+from betty.service import Service, ServiceContainer, ServiceLevel, ServiceManager
 from betty.typing import Unreachable
 
 
@@ -82,3 +81,28 @@ class TestServiceManager:
         async with owner:
             with pytest.raises(AlreadyBootstrapped):
                 _Owner.my_first_service.override(owner, Service(object()))
+
+
+class TestServiceContainer:
+    pass
+
+
+class TestServiceLevel:
+    def test_level(self) -> None:
+        sut = ServiceLevel()
+        assert sut.level is sut
+
+    def test_levels__without_upstream(self) -> None:
+        sut = ServiceLevel()
+        assert list(sut.levels) == [sut]
+
+    def test_levels__with_upstream(self) -> None:
+        upstream = ServiceLevel()
+        sut = ServiceLevel(upstream=upstream)
+        assert list(sut.levels) == [sut, upstream]
+
+    def test_levels__with_upstreams(self) -> None:
+        upstream_upstream = ServiceLevel()
+        upstream = ServiceLevel(upstream=upstream_upstream)
+        sut = ServiceLevel(upstream=upstream)
+        assert list(sut.levels) == [sut, upstream, upstream_upstream]

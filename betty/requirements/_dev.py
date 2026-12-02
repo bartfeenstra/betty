@@ -3,7 +3,7 @@ from __future__ import annotations
 from betty.about import is_dev, version
 from betty.functools.decor import Arg0Transformer
 from betty.requirement import UnmetRequirement
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 
 
 @Arg0Transformer

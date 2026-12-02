@@ -1,18 +1,19 @@
 """
-An API for providing application-wide services.
+The service API.
 """
 
 from __future__ import annotations
 
-from abc import abstractmethod
-from collections.abc import Callable
+from abc import ABCMeta, abstractmethod
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, final, override
+from typing import Any, Final, Self, final, override
 
-from betty.prop import Prop
+from typing_extensions import disjoint_base
 
-if TYPE_CHECKING:
-    from betty.service_level import ServiceContainer
+from betty.freezers.life_cycle import FrozenOnBootstrap
+from betty.life_cycle.manage import ManagedLifeCycle
+from betty.prop import HasProps, Prop
 
 type ServiceFactory[OwnerT: ServiceContainer, FactoryServiceT] = Callable[
     [OwnerT], FactoryServiceT
@@ -105,3 +106,57 @@ class ServiceManager[
         """
         owner.assert_not_bootstrapped()
         setattr(owner, f"_service_{self.ownership.name}_or_factory", service)
+
+
+@disjoint_base
+class ServiceContainer[ServiceLevelT: ServiceLevel](
+    FrozenOnBootstrap, HasProps, ManagedLifeCycle, metaclass=ABCMeta
+):
+    """
+    A service container.
+    """
+
+    @property
+    @abstractmethod
+    def level(self) -> ServiceLevelT:
+        """
+        The nearest available service level.
+        """
+
+    @property
+    @abstractmethod
+    def levels(self) -> Iterable[ServiceLevel]:
+        """
+        All available service levels, all the way upstream.
+        """
+
+
+@disjoint_base
+class ServiceLevel(ServiceContainer):
+    """
+    A service level.
+    """
+
+    def __init__(self, *args: Any, upstream: ServiceLevel | None = None, **kwargs: Any):
+        from betty.factory import Factory
+
+        super().__init__(*args, **kwargs)
+        self.__upstream = upstream
+        self.factory: Final[Factory] = Factory(self)
+        """
+        The object factory.
+        """
+
+    @final
+    @override
+    @property
+    def level(self) -> Self:
+        return self
+
+    @final
+    @override
+    @property
+    def levels(self) -> Iterable[ServiceLevel]:
+        yield self
+        if self.__upstream:
+            yield from self.__upstream.levels

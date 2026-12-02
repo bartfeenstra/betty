@@ -10,7 +10,7 @@ from typing import Any, TypeIs, final
 from betty.functools.decor import Arg0Transformer
 from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 
 
 @final

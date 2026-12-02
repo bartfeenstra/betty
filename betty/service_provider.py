@@ -17,7 +17,7 @@ from betty.plugin.factory import (
     PluginManufacturerDefinition,
     ResolvablePluginManufacturer,
 )
-from betty.service_level import ServiceContainer, ServiceLevel
+from betty.service import ServiceContainer, ServiceLevel
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -31,7 +31,7 @@ class ServiceProvider[ServiceLevelT: ServiceLevel = ServiceLevel](
     ServiceContainer, HasDefinition["ServiceProviderDefinition"]
 ):
     """
-    Integrate custom services with a :py:class:`service level <betty.service_level.ServiceLevel>`.
+    Integrate custom services with a :py:class:`service level <betty.service.ServiceLevel>`.
     """
 
     def __init__(self, *args: Any, services: ServiceLevelT, **kwargs: Any):

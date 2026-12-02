@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from betty.definition.discover import Discovery
     from betty.localizer import AnyLocalizable
     from betty.portable import PortableData, PortableSequence
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
     from betty.stores.file import TransientBinaryFileStore
     from betty.user.ui import Ui
 

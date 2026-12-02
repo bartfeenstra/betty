@@ -8,7 +8,7 @@ from betty.test_utils.locale.localizable import dummy_countable_localizable
 from betty.typing import Unreachable
 
 if TYPE_CHECKING:
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
 
 
 class TestPluginTypeDefinition:

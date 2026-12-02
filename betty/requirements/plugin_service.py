@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Collection
 
     from betty.definition import ResolvableDefinition
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
     from betty.services.plugin import (
         PluginServiceContainer,
         PluginServiceManager,

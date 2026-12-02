@@ -16,8 +16,7 @@ from betty.definition import ResolvableDefinition, resolve_definition
 from betty.functools import LazyReCallable
 from betty.plugin import PluginDefinition
 from betty.requirements.plugin_service import PluginServiceRequirement
-from betty.service import Service, ServiceManager
-from betty.service_level import ServiceContainer
+from betty.service import Service, ServiceContainer, ServiceManager
 from betty.typing import Unreachable
 
 if TYPE_CHECKING:

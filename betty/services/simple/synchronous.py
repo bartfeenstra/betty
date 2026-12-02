@@ -8,8 +8,13 @@ from collections.abc import Callable
 from typing import final, override
 
 from betty.functools import LazyReCallable
-from betty.service import Service, ServiceFactory, ServiceManager, ServiceOrFactory
-from betty.service_level import ServiceContainer
+from betty.service import (
+    Service,
+    ServiceContainer,
+    ServiceFactory,
+    ServiceManager,
+    ServiceOrFactory,
+)
 
 type SynchronousServiceFactory[OwnerT: ServiceContainer, ServiceT] = ServiceFactory[
     OwnerT, ServiceT

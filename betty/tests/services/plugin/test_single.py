@@ -6,7 +6,7 @@ from betty.definition import ResolvableDefinition
 from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.requirements.service import UnmetServiceRequirement
-from betty.service_level import ServiceLevel
+from betty.service import ServiceLevel
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.single import SinglePluginServiceManager
 from betty.test_utils.plugin import (

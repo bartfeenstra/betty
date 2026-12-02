@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Awaitable, Iterable, Mapping
 
     from betty.machine_name import MachineName
-    from betty.service_level import ServiceLevel
+    from betty.service import ServiceLevel
 
 
 @final
