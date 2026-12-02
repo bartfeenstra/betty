@@ -4,11 +4,7 @@ import pytest
 
 from betty.plugin.factory import ManufacturablePlugin
 from betty.requirements.service import UnmetServiceRequirement
-from betty.service_level import HasServiceLevel, ServiceLevel
-from betty.services.plugin import (
-    HasPluginServices,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.instance import PluginInstanceServiceManager
 from betty.test_utils.plugin import (
     DummyPlugin,
@@ -19,15 +15,14 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
 class _PluginInstanceServiceManagerTestSut(
     PluginInstanceServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         DummyPlugin,
         DummyPluginManufacturer,
@@ -38,11 +33,11 @@ class _PluginInstanceServiceManagerTestSut(
         super().__init__(DummyPluginDefinition)
 
     @override
-    def new_service(self, owner: HasPluginServices, /) -> DummyPlugin:
+    def new_service(self, owner: PluginServiceContainer, /) -> DummyPlugin:
         raise Unreachable
 
 
-class _PluginInstanceServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
+class _PluginInstanceServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _PluginInstanceServiceManagerTestSut()
 
 
@@ -58,7 +53,7 @@ class TestPluginInstanceServiceManager(PluginServiceManagerTestBase):
     async def test_new_plugin_instance_service_item(
         self, item: ManufacturablePlugin
     ) -> None:
-        owner = _PluginInstanceServiceManagerTestOwner(services=self._services)
+        owner = _PluginInstanceServiceManagerTestOwner(level=self._services)
         async with owner:
             service_item = _PluginInstanceServiceManagerTestOwner.my_first_service.new_plugin_instance_service_item(
                 owner, item
@@ -78,7 +73,7 @@ class TestPluginInstanceServiceManager(PluginServiceManagerTestBase):
     async def test_new_plugin_instance_service_item__with_life_cycle(
         self, item: ManufacturablePlugin
     ) -> None:
-        owner = _PluginInstanceServiceManagerTestOwner(services=self._services)
+        owner = _PluginInstanceServiceManagerTestOwner(level=self._services)
         async with owner:
             service_item = _PluginInstanceServiceManagerTestOwner.my_first_service.new_plugin_instance_service_item(
                 owner, item
@@ -95,7 +90,7 @@ class TestPluginInstanceServiceManager(PluginServiceManagerTestBase):
         manufacturer_three = DummyPluginManufacturer(DummyPluginThree)
         assert list(
             await _PluginInstanceServiceManagerTestOwner.my_first_service.prepare_plugins(
-                _PluginInstanceServiceManagerTestOwner(services=ServiceLevel()),
+                _PluginInstanceServiceManagerTestOwner(),
                 DummyPluginOne,
                 manufacturer_one,
                 DummyPluginOne,
@@ -110,7 +105,7 @@ class TestPluginInstanceServiceManager(PluginServiceManagerTestBase):
         with pytest.raises(UnmetServiceRequirement):
             await (
                 _PluginInstanceServiceManagerTestOwner.my_first_service.prepare_plugins(
-                    _PluginInstanceServiceManagerTestOwner(services=ServiceLevel()),
+                    _PluginInstanceServiceManagerTestOwner(),
                     DummyPluginManufacturer(DummyPluginOne),
                     DummyPluginManufacturer(DummyPluginOne),
                 )

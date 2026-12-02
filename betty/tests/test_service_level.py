@@ -1,64 +1,28 @@
 from __future__ import annotations
 
-import pytest
+from betty.service_level import ServiceLevel
 
-from betty.service_level import (
-    DownstreamServiceLevel,
-    HasServiceLevel,
-    ServiceLevel,
-    resolve_service_level,
-)
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
+
+class TestServiceContainer:
+    pass
 
 
 class TestServiceLevel:
-    def test_plugins__with_plugin_type_not_found(self) -> None:
+    def test_level(self) -> None:
         sut = ServiceLevel()
-        with pytest.raises(KeyError):
-            sut.plugins[DummyPluginDefinition]
+        assert sut.level is sut
 
-    async def test_plugins__with_plugin_definition_cls(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[DummyPluginDefinition].ids())
-
-    async def test_plugins__with_machine_name(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[DummyPluginDefinition.definition.id].ids())
-
-    async def test_plugins__with_str(self) -> None:
-        sut = ServiceLevel(plugin_discoveries={DummyPluginDefinition: [DummyPluginOne]})
-        assert list(await sut.plugins[str(DummyPluginDefinition.definition.id)].ids())
-
-    async def test_factory(self) -> None:
-        class _TargetType:
-            pass
-
+    def test_levels__without_upstream(self) -> None:
         sut = ServiceLevel()
-        assert isinstance(await sut.factory.new(_TargetType), _TargetType)
+        assert list(sut.levels) == [sut]
 
-
-class TestDownstreamServiceLevel:
-    def test_upstream(self) -> None:
+    def test_levels__with_upstream(self) -> None:
         upstream = ServiceLevel()
-        sut = DownstreamServiceLevel(upstream=upstream)
-        assert sut.upstream is upstream
+        sut = ServiceLevel(upstream=upstream)
+        assert list(sut.levels) == [sut, upstream]
 
-
-class TestHasServiceLevel:
-    def test___init__(self) -> None:
-        class _Owner(HasServiceLevel):
-            pass
-
-        services = ServiceLevel()
-        owner = _Owner(services=services)
-        assert owner.services is services
-
-
-def test_resolve_service_level__with_service_level() -> None:
-    services = ServiceLevel()
-    assert resolve_service_level(services) is services
-
-
-def test_resolve_service_level__with_has_service_level() -> None:
-    services = ServiceLevel()
-    assert resolve_service_level(HasServiceLevel(services=services)) is services
+    def test_levels__with_upstreams(self) -> None:
+        upstream_upstream = ServiceLevel()
+        upstream = ServiceLevel(upstream=upstream_upstream)
+        sut = ServiceLevel(upstream=upstream)
+        assert list(sut.levels) == [sut, upstream, upstream_upstream]

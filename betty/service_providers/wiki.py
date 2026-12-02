@@ -33,12 +33,12 @@ class Wiki(ServiceProvider[Project], Manufacturable):
         The API client.
         """
         return Client(
-            download_directory=self.services.app.binary_file_cache.with_scope(
+            download_directory=self.level.app.binary_file_cache.with_scope(
                 "wiki-client"
             ).directory,
-            http_client=await self.services.app.http_client,
-            media_types=self.services.app.media_types,
-            ui=self.services.app.ui,
+            http_client=await self.level.app.http_client,
+            media_types=self.level.app.media_types,
+            ui=self.level.app.ui,
         )
 
     @service
@@ -47,13 +47,13 @@ class Wiki(ServiceProvider[Project], Manufacturable):
         The ancestry populator.
         """
         copyright_notice, http_client = await gather(
-            self.services.factory.new(WikipediaContributors), self.client
+            self.level.factory.new(WikipediaContributors), self.client
         )
         return populator_api.Populator(
-            self.services.ancestry,
-            list(self.services.locales.keys()),
-            self.services.localizers,
+            self.level.ancestry,
+            list(self.level.locales.keys()),
+            self.level.localizers,
             http_client,
             copyright_notice,
-            ui=self.services.app.ui,
+            ui=self.level.app.ui,
         )

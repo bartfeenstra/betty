@@ -3,11 +3,7 @@ from typing import override
 
 import pytest
 
-from betty.service_level import HasServiceLevel
-from betty.services.plugin import (
-    HasPluginServices,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.instance.collection import (
     CollectionPluginInstanceServiceManager,
 )
@@ -18,15 +14,14 @@ from betty.test_utils.plugin import (
     DummyPluginWithLifeCycle,
     ManufacturableDummyPlugin,
 )
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
 class _CollectionPluginInstanceServiceManagerTestSut(
     CollectionPluginInstanceServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         Sequence[DummyPlugin],
         DummyPluginManufacturer,
@@ -34,12 +29,12 @@ class _CollectionPluginInstanceServiceManagerTestSut(
     ]
 ):
     @override
-    def new_service(self, owner: HasPluginServices, /) -> Sequence[DummyPlugin]:
+    def new_service(self, owner: PluginServiceContainer, /) -> Sequence[DummyPlugin]:
         raise Unreachable
 
 
 class TestCollectionPluginInstanceServiceManager(PluginServiceManagerTestBase):
-    class _Owner(HasPluginServices, HasServiceLevel):
+    class _Owner(DummyPluginServiceContainer):
         my_first_service = _CollectionPluginInstanceServiceManagerTestSut(
             DummyPluginDefinition
         )
@@ -55,7 +50,7 @@ class TestCollectionPluginInstanceServiceManager(PluginServiceManagerTestBase):
     async def test_new_service_item(
         self, init_plugin: ManufacturableDummyPlugin
     ) -> None:
-        owner = self._Owner(services=self._services)
+        owner = self._Owner(level=self._services)
         async with owner:
             assert isinstance(
                 await self._Owner.my_first_service.new_service_item(owner, init_plugin),

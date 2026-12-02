@@ -8,18 +8,16 @@ from typing import final, override
 
 from betty.definition import ResolvableDefinition, resolve_definition
 from betty.plugin import PluginDefinition
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.definition import PluginDefinitionServiceManager
 from betty.services.plugin.single import SinglePluginServiceManager
 
 
 @final
 class PluginDefinitionService[DefinitionT: PluginDefinition](
-    PluginDefinitionServiceManager[
-        ResolvableServiceLevelHasPluginServices, DefinitionT, DefinitionT
-    ],
+    PluginDefinitionServiceManager[PluginServiceContainer, DefinitionT, DefinitionT],
     SinglePluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         DefinitionT,
         ResolvableDefinition[DefinitionT],
@@ -30,7 +28,5 @@ class PluginDefinitionService[DefinitionT: PluginDefinition](
     """
 
     @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> DefinitionT:
+    def new_service(self, owner: PluginServiceContainer, /) -> DefinitionT:
         return resolve_definition(self.get_plugins(owner)[0])

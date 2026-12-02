@@ -4,18 +4,17 @@ Single plugin instance services.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, final, override
+from typing import final, override
+
+from ty_extensions import Intersection
 
 from betty.asyncio import ReAwaitable
 from betty.definition.cls import ClsDefinition
 from betty.plugin import PluginDefinition
 from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.instance import PluginInstanceServiceManager
 from betty.services.plugin.single import SinglePluginServiceManager
-
-if TYPE_CHECKING:
-    from ty_extensions import Intersection
 
 
 @final
@@ -25,14 +24,14 @@ class PluginInstanceService[
     PluginT,
 ](
     PluginInstanceServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         ReAwaitable[PluginT],
         PluginManufacturerT,
         PluginT,
     ],
     SinglePluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         ReAwaitable[PluginT],
         ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],
@@ -43,7 +42,5 @@ class PluginInstanceService[
     """
 
     @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> ReAwaitable[PluginT]:
+    def new_service(self, owner: PluginServiceContainer, /) -> ReAwaitable[PluginT]:
         return self.new_plugin_instance_service_item(owner, self.get_plugins(owner)[0])

@@ -6,13 +6,9 @@ from betty.definition import ResolvableDefinition
 from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.service import Service
-from betty.service_level import HasServiceLevel, ServiceLevel
-from betty.services.plugin import (
-    HasPluginServices,
-    PluginServiceManager,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer, PluginServiceManager
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
     DummyPluginManufacturer,
@@ -21,25 +17,26 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
 from betty.typing import Unreachable
 
 
-class _HasPluginServices(HasPluginServices, HasServiceLevel):
+class _PluginDiscoveryServiceContainer(HasPluginDiscovery, DummyPluginServiceContainer):
     pass
 
 
-class TestHasPluginServices:
+class TestPluginServiceContainer:
     async def test_bootstrap__without_services(self) -> None:
-        services = ServiceLevel()
-        async with _HasPluginServices(services=services) as sut:
-            assert sut.services is services
+        services = HasPluginDiscovery()
+        async with DummyPluginServiceContainer(level=services) as sut:
+            assert sut.level is services
 
     async def test_bootstrap__without_plugins(self, isolated_app: App) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition)
 
         owner = _Owner(
-            services=ServiceLevel(plugin_discoveries={DummyPluginDefinition: []})
+            level=HasPluginDiscovery(plugin_discoveries={DummyPluginDefinition: []})
         )
         async with owner:
             assert not owner.plugins
@@ -47,12 +44,12 @@ class TestHasPluginServices:
     async def test_bootstrap__with_isolated(self, isolated_app: App) -> None:
         plugin = DummyPluginDefinition("plugin")
 
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition)
 
             def __init__(self):
                 super().__init__(
-                    services=ServiceLevel(
+                    level=HasPluginDiscovery(
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
@@ -64,11 +61,11 @@ class TestHasPluginServices:
     async def test_bootstrap__without_auto_service_without_auto_plugin(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition, auto=False)
 
         owner = _Owner(
-            services=ServiceLevel(
+            level=HasPluginDiscovery(
                 plugin_discoveries={
                     DummyPluginDefinition: [DummyPluginDefinition("plugin")]
                 }
@@ -80,11 +77,11 @@ class TestHasPluginServices:
     async def test_bootstrap__without_auto_service_with_auto_plugin(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition, auto=False)
 
         owner = _Owner(
-            services=ServiceLevel(
+            level=HasPluginDiscovery(
                 plugin_discoveries={
                     DummyPluginDefinition: [DummyPluginDefinition("plugin", auto=True)]
                 }
@@ -96,11 +93,11 @@ class TestHasPluginServices:
     async def test_bootstrap__with_auto_service_without_auto_plugin(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition)
 
         owner = _Owner(
-            services=ServiceLevel(
+            level=HasPluginDiscovery(
                 plugin_discoveries={
                     DummyPluginDefinition: [DummyPluginDefinition("plugin")]
                 }
@@ -112,12 +109,14 @@ class TestHasPluginServices:
     async def test_bootstrap__with_auto_service_with_auto_plugin(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition)
 
         plugin = DummyPluginDefinition("plugin", auto=True)
         owner = _Owner(
-            services=ServiceLevel(plugin_discoveries={DummyPluginDefinition: [plugin]})
+            level=HasPluginDiscovery(
+                plugin_discoveries={DummyPluginDefinition: [plugin]}
+            )
         )
         async with owner:
             assert plugin in owner.plugins
@@ -127,12 +126,12 @@ class TestHasPluginServices:
     ) -> None:
         plugin = DummyPluginDefinition("dependent", requires={lambda _: None})
 
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             plugins = PluginDefinitionsService(DummyPluginDefinition)
 
             def __init__(self):
                 super().__init__(
-                    services=ServiceLevel(
+                    level=HasPluginDiscovery(
                         plugin_discoveries={DummyPluginDefinition: [plugin]}
                     )
                 )
@@ -144,7 +143,7 @@ class TestHasPluginServices:
     async def test_bootstrap__with_plugin_service_requirement(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             dependencies = PluginDefinitionsService(DummyPluginDefinition)
             dependents = PluginDefinitionsService(DummyPluginDefinition)
 
@@ -154,7 +153,7 @@ class TestHasPluginServices:
                 init_plugin: ResolvableDefinition[DummyPluginDefinition],
             ):
                 super().__init__(
-                    services=ServiceLevel(
+                    level=HasPluginDiscovery(
                         plugin_discoveries={DummyPluginDefinition: tuple(plugins)}
                     )
                 )
@@ -172,7 +171,7 @@ class TestHasPluginServices:
     async def test_bootstrap__with_supported_plugin_plugin_service_requirement(
         self, isolated_app: App
     ) -> None:
-        class _Owner(_HasPluginServices):
+        class _Owner(DummyPluginServiceContainer):
             dependencies = PluginDefinitionsService(DummyPluginDefinition)
             dependents = PluginDefinitionsService(DummyPluginDefinition)
 
@@ -181,8 +180,8 @@ class TestHasPluginServices:
             "dependent", requires={_Owner.dependencies.require(dependency)}
         )
         owner = _Owner(
-            services=ServiceLevel(
-                plugin_discoveries={DummyPluginDefinition: [dependent, dependency]},
+            level=_PluginDiscoveryServiceContainer(
+                plugin_discoveries={DummyPluginDefinition: [dependent, dependency]}
             ),
             support_plugins={dependent},
         )
@@ -192,7 +191,7 @@ class TestHasPluginServices:
 
 
 class PluginServiceManagerTestBase:
-    _services: Final[ServiceLevel] = ServiceLevel(
+    _services: Final[HasPluginDiscovery] = HasPluginDiscovery(
         plugin_discoveries={
             DummyPluginDefinition: [
                 DummyPluginOne,
@@ -206,7 +205,7 @@ class PluginServiceManagerTestBase:
 
 class _PluginServiceManagerTestSut(
     PluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DummyPluginDefinition,
         Sequence[MachineName],
         ResolvableDefinition[DummyPluginDefinition] | DummyPluginManufacturer,
@@ -216,9 +215,7 @@ class _PluginServiceManagerTestSut(
         super().__init__(DummyPluginDefinition, auto=auto)
 
     @override
-    def new_service(
-        self, owner: ResolvableServiceLevelHasPluginServices, /
-    ) -> Sequence[MachineName]:
+    def new_service(self, owner: PluginServiceContainer, /) -> Sequence[MachineName]:
         raise Unreachable
 
     @override
@@ -232,12 +229,14 @@ class _PluginServiceManagerTestSut(
         return resolve_id(plugin)
 
 
-class _PluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
+class _PluginServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _PluginServiceManagerTestSut()
 
     def __init__(self, *plugins: ResolvableDefinition[DummyPluginDefinition]):
         super().__init__(
-            services=ServiceLevel(plugin_discoveries={DummyPluginDefinition: plugins})
+            level=HasPluginDiscovery(
+                plugin_discoveries={DummyPluginDefinition: plugins}
+            )
         )
         type(self).my_first_service.add_init_plugins(self, *plugins)
 

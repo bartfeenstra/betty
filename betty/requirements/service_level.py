@@ -10,7 +10,7 @@ from typing import Any, TypeIs, final
 from betty.functools.decor import Arg0Transformer
 from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
-from betty.service_level import DownstreamServiceLevel, ServiceLevel
+from betty.service_level import ServiceLevel
 
 
 @final
@@ -31,14 +31,13 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
 
     services: type[ServiceLevelT]
 
-    def __call__(self, services: ServiceLevel, /) -> ServiceLevelT:
+    def __call__(self, services_: ServiceLevel, /) -> ServiceLevelT:
         """
         Transform the service level.
         """
-        if isinstance(services, self.services):
-            return services
-        if isinstance(services, DownstreamServiceLevel):
-            return self(services.upstream)
+        for services in services_.levels:
+            if isinstance(services, self.services):
+                return services
         raise UnmetRequirement(
             f"This requires a(n) {fully_qualified_name(self.services)}, but a(n) {fully_qualified_name(services)} was given."
         )

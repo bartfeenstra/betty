@@ -5,16 +5,19 @@ from typing import override
 
 import pytest
 
-from betty.classtools.init import Init
 from betty.functools import LazyReCallable
 from betty.life_cycle import AlreadyBootstrapped
-from betty.life_cycle.manage import ManagedLifeCycle
-from betty.service import ResolvableServiceLevelHasServices, Service, ServiceManager
-from betty.service_level import HasServiceLevel, ServiceLevel
+from betty.service import Service, ServiceManager
+from betty.service_level import ServiceContainer, ServiceLevel
 from betty.typing import Unreachable
 
 
-class _DummyServiceManager[OwnerT: ResolvableServiceLevelHasServices](
+class _ServiceContainer(ServiceContainer):
+    level = ServiceLevel()
+    levels = (level,)
+
+
+class _DummyServiceManager[OwnerT: _ServiceContainer](
     ServiceManager[OwnerT, object, object, Callable[[], object], object]
 ):
     @override
@@ -36,28 +39,28 @@ class TestServiceManager:
     def test_get(self) -> None:
         service = object()
 
-        class _Owner(HasServiceLevel, ManagedLifeCycle, Init):
+        class _Owner(_ServiceContainer):
             @_DummyServiceManager
             def my_first_service(self) -> object:
                 return service
 
-        assert _Owner.my_first_service.get(_Owner(services=ServiceLevel())) is service
+        assert _Owner.my_first_service.get(_Owner()) is service
 
     async def test_pre_init_owner__initialized_already(self) -> None:
-        class _Owner(HasServiceLevel, ManagedLifeCycle, Init):
+        class _Owner(_ServiceContainer):
             @_DummyServiceManager
             def my_first_service(self) -> object:
                 raise Unreachable
 
-        owner = _Owner(services=ServiceLevel())
+        owner = _Owner()
         async with owner:
             with pytest.raises(AlreadyBootstrapped):
                 _Owner.my_first_service.pre_init_owner(owner)
 
     async def test_override(self) -> None:
-        class _Owner(HasServiceLevel, ManagedLifeCycle, Init):
+        class _Owner(_ServiceContainer):
             def __init__(self, my_first_service: object, /):
-                super().__init__(services=ServiceLevel())
+                super().__init__()
                 type(self).my_first_service.override(self, Service(my_first_service))
 
             @_DummyServiceManager
@@ -70,12 +73,12 @@ class TestServiceManager:
             assert owner.my_first_service is service
 
     async def test_override__initialized_already(self) -> None:
-        class _Owner(HasServiceLevel, ManagedLifeCycle, Init):
+        class _Owner(_ServiceContainer):
             @_DummyServiceManager
             def my_first_service(self) -> object:
                 raise Unreachable
 
-        owner = _Owner(services=ServiceLevel())
+        owner = _Owner()
         async with owner:
             with pytest.raises(AlreadyBootstrapped):
                 _Owner.my_first_service.override(owner, Service(object()))

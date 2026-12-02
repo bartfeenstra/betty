@@ -1,47 +1,50 @@
 from __future__ import annotations
 
-from betty.classtools.init import Init
 from betty.life_cycle import LifeCycle
-from betty.life_cycle.manage import ManagedLifeCycle
 from betty.service import Service
-from betty.service_level import HasServiceLevel, ServiceLevel
+from betty.service_level import ServiceContainer, ServiceLevel
 from betty.services.simple import AsynchronousServiceManager
+
+
+class _ServiceContainer(ServiceContainer):
+    level = ServiceLevel()
+    levels = (level,)
 
 
 class TestAsynchronousServiceManager:
     async def test_get__with_service(self) -> None:
         my_first_service_value = object()
 
-        class _Owner(HasServiceLevel, Init, ManagedLifeCycle):
+        class _Owner(_ServiceContainer):
             my_first_service = AsynchronousServiceManager(
                 Service(my_first_service_value)
             )
 
-        owner = _Owner(services=ServiceLevel())
+        owner = _Owner()
         async with owner:
             assert await owner.my_first_service is my_first_service_value
 
     async def test_get__with_factory(self) -> None:
         my_first_service_value = object()
 
-        class _Owner(HasServiceLevel, Init, ManagedLifeCycle):
+        class _Owner(_ServiceContainer):
             my_first_service = AsynchronousServiceManager(
                 lambda _: my_first_service_value
             )
 
-        owner = _Owner(services=ServiceLevel())
+        owner = _Owner()
         async with owner:
             assert await owner.my_first_service is my_first_service_value
 
     async def test_get__with_life_cycle(self) -> None:
         my_first_service_value = LifeCycle()
 
-        class _Owner(HasServiceLevel, Init, ManagedLifeCycle):
+        class _Owner(_ServiceContainer):
             my_first_service = AsynchronousServiceManager(
                 Service(my_first_service_value)
             )
 
-        owner = _Owner(services=ServiceLevel())
+        owner = _Owner()
         async with owner:
             actual = await owner.my_first_service
             assert actual is my_first_service_value

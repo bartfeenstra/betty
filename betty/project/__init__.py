@@ -112,7 +112,6 @@ from betty.role import RoleDefinition
 from betty.sample import Sample, Size
 from betty.server import ServerDefinition
 from betty.service import Service
-from betty.service_level import DownstreamServiceLevel, PluginDiscoveries
 from betty.service_provider import (
     ResolvableServiceProviderManufacturer,
     ServiceProviderDefinition,
@@ -120,6 +119,7 @@ from betty.service_provider import (
 )
 from betty.services.asset import HasAssets
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
+from betty.services.plugin.discovery import HasPluginDiscovery, PluginDiscoveries
 from betty.services.plugin.instance.collection.catalog import PluginInstancesService
 from betty.services.plugin.instance.single import PluginInstanceService
 from betty.services.simple import service
@@ -622,9 +622,7 @@ class ProjectConfig(_ProjectConfig, Object, AttrFreezable):
         Attr("multilingual"): FieldDefinition(BoolDefinition(label=_("Multilingual"))),
     },
 )
-class Project(
-    _ProjectConfig, DownstreamServiceLevel[App], HasAssets, Data[ObjectDefinition]
-):
+class Project(_ProjectConfig, HasAssets, HasPluginDiscovery, Data[ObjectDefinition]):
     """
     Define a Betty project.
 
@@ -690,6 +688,10 @@ class Project(
         self.ancestry: Final[EntityPool] = EntityPool()
         """
         The project's ancestry.
+        """
+        self.app: Final[App] = app
+        """
+        The application this project runs within.
         """
         self.name = MachineName(hashid(str(directory)))
         self.title = title
@@ -787,13 +789,6 @@ class Project(
             cls.cache.override(project, Service(NoOpStore()))
             cls.localizers.override(project, Service(LocalizerRepository()))
             yield project
-
-    @property
-    def app(self) -> App:
-        """
-        The application this project runs within.
-        """
-        return self.upstream
 
     def localize_www_directory(self, locale: Locale) -> Path:
         """

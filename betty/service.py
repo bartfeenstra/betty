@@ -9,20 +9,16 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, final, override
 
-from betty.classtools.init import Init
-from betty.life_cycle.manage import ManagedLifeCycle
 from betty.prop import Prop
 
 if TYPE_CHECKING:
-    from ty_extensions import Intersection
+    from betty.service_level import ServiceContainer
 
-    from betty.service_level import ResolvableServiceLevel
-
-type ServiceFactory[OwnerT: ResolvableServiceLevelHasServices, FactoryServiceT] = (
-    Callable[[OwnerT], FactoryServiceT]
-)
+type ServiceFactory[OwnerT: ServiceContainer, FactoryServiceT] = Callable[
+    [OwnerT], FactoryServiceT
+]
 type ServiceOrFactory[
-    OwnerT: ResolvableServiceLevelHasServices,
+    OwnerT: ServiceContainer,
     ServiceT,
     FactoryServiceT,
 ] = Service[ServiceT] | ServiceFactory[OwnerT, FactoryServiceT]
@@ -38,13 +34,8 @@ class Service[ServiceT]:
     service: ServiceT
 
 
-type ResolvableServiceLevelHasServices = Intersection[
-    ResolvableServiceLevel, Init, ManagedLifeCycle
-]
-
-
 class ServiceManager[
-    OwnerT: ResolvableServiceLevelHasServices,
+    OwnerT: ServiceContainer,
     ServiceT,
     GetServiceT,
     GetterServiceT,

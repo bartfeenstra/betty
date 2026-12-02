@@ -4,13 +4,15 @@ Multiple plugin instances services.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, final
+from typing import final
+
+from ty_extensions import Intersection
 
 from betty.asyncio import ReAwaitable
 from betty.definition.cls import ClsDefinition
 from betty.plugin import PluginDefinition
 from betty.plugin.factory import ManufacturablePlugin, PluginManufacturer
-from betty.services.plugin import ResolvableServiceLevelHasPluginServices
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection.catalog import (
     CatalogPluginServiceManager,
     PluginServiceCatalog,
@@ -18,9 +20,6 @@ from betty.services.plugin.collection.catalog import (
 from betty.services.plugin.instance.collection import (
     CollectionPluginInstanceServiceManager,
 )
-
-if TYPE_CHECKING:
-    from ty_extensions import Intersection
 
 
 @final
@@ -30,14 +29,14 @@ class PluginInstancesService[
     PluginT,
 ](
     CollectionPluginInstanceServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         PluginServiceCatalog[DefinitionT, ReAwaitable[PluginT]],
         PluginManufacturerT,
         PluginT,
     ],
     CatalogPluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         DefinitionT,
         ReAwaitable[PluginT],
         ManufacturablePlugin[DefinitionT, PluginManufacturerT, PluginT],

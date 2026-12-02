@@ -48,7 +48,7 @@ class Trees(Generator, EntryPointProvider[Project], Manufacturable):
 
     @override
     async def generate(self, scheduler: Scheduler) -> None:
-        await scheduler.add(_GenerateTreesPeopleJson(project=self.services))
+        await scheduler.add(_GenerateTreesPeopleJson(project=self.level))
 
     @override
     @classmethod

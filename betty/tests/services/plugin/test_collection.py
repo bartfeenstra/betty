@@ -6,16 +6,12 @@ from betty.definition.id import resolve_id
 from betty.definition.ordered import OrderedDefinition
 from betty.machine_name import MachineName
 from betty.plugin import PluginDefinition, PluginTypeDefinition
-from betty.service_level import HasServiceLevel, ServiceLevel
-from betty.services.plugin import (
-    HasPluginServices,
-    ResolvableServiceLevelHasPluginServices,
-)
+from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection import CollectionPluginServiceManager
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test_utils.locale.localizable import dummy_countable_localizable
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
@@ -31,7 +27,7 @@ class _DummyOrderedPluginDefinition(OrderedDefinition, PluginDefinition):
 
 class _CollectionPluginServiceManagerTestSut(
     CollectionPluginServiceManager[
-        ResolvableServiceLevelHasPluginServices,
+        PluginServiceContainer,
         _DummyOrderedPluginDefinition,
         Sequence[_DummyOrderedPluginDefinition],
         _DummyOrderedPluginDefinition,
@@ -43,14 +39,14 @@ class _CollectionPluginServiceManagerTestSut(
 
     @override
     def new_service(
-        self, owner: HasPluginServices, /
+        self, owner: PluginServiceContainer, /
     ) -> Sequence[_DummyOrderedPluginDefinition]:
         raise Unreachable
 
     @override
     def new_service_item(
         self,
-        owner: HasPluginServices,
+        owner: PluginServiceContainer,
         plugin: ResolvableDefinition[_DummyOrderedPluginDefinition],
         /,
     ) -> _DummyOrderedPluginDefinition:
@@ -65,7 +61,7 @@ class _CollectionPluginServiceManagerTestSut(
         return resolve_id(plugin)
 
 
-class _CollectionPluginServiceManagerTestOwner(HasPluginServices, HasServiceLevel):
+class _CollectionPluginServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _CollectionPluginServiceManagerTestSut()
 
 
@@ -80,7 +76,7 @@ class TestCollectionPluginServiceManager(PluginServiceManagerTestBase):
             "after-center-2", after={"center"}
         )
         owner = _CollectionPluginServiceManagerTestOwner(
-            services=ServiceLevel(
+            level=HasPluginDiscovery(
                 plugin_discoveries={
                     _DummyOrderedPluginDefinition: (
                         after_center_2,

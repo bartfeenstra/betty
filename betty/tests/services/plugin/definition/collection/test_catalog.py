@@ -1,26 +1,21 @@
 from betty.definition import ResolvableDefinition
-from betty.service_level import HasServiceLevel
-from betty.services.plugin import HasPluginServices
-from betty.services.plugin.definition.collection.catalog import (
-    PluginDefinitionsService,
-)
+from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
 from betty.test_utils.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginThree,
     DummyPluginTwo,
 )
-from betty.tests.services.test_plugin import (
-    PluginServiceManagerTestBase,
-)
+from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 
 class TestPluginDefinitionsService(PluginServiceManagerTestBase):
-    class _Owner(HasPluginServices, HasServiceLevel):
+    class _Owner(DummyPluginServiceContainer):
         my_first_service = PluginDefinitionsService(DummyPluginDefinition)
 
         def __init__(self, *init_plugins: ResolvableDefinition[DummyPluginDefinition]):
-            super().__init__(services=TestPluginDefinitionsService._services)
+            super().__init__(level=TestPluginDefinitionsService._services)
             type(self).my_first_service.add_init_plugins(self, *init_plugins)
 
     async def test_new_service__without_plugin_definitions(self) -> None:

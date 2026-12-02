@@ -13,14 +13,11 @@ from typing import TYPE_CHECKING, Any, Final, Protocol, Self, final, override
 
 from betty.classtools.class_var import ClassVars
 from betty.definition import ResolvableDefinition, resolve_definition
-from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.functools import LazyReCallable
-from betty.life_cycle.manage import ManagedLifeCycle
 from betty.plugin import PluginDefinition
-from betty.prop import HasProps
 from betty.requirements.plugin_service import PluginServiceRequirement
 from betty.service import Service, ServiceManager
-from betty.service_level import ResolvableServiceLevel, resolve_service_level
+from betty.service_level import ServiceContainer
 from betty.typing import Unreachable
 
 if TYPE_CHECKING:
@@ -30,6 +27,7 @@ if TYPE_CHECKING:
 
     from betty.machine_name import MachineName
     from betty.requirement import Requirement
+    from betty.services.plugin.discovery import HasPluginDiscovery
 
 type SupportPlugins = Iterable[ResolvableDefinition[PluginDefinition]]
 
@@ -49,7 +47,7 @@ class _PluginServiceRequirementGetter:
     def __get__[DefinitionT: PluginDefinition, GetServiceT](
         self,
         instance: PluginServiceManager[
-            ResolvableServiceLevelHasPluginServices,
+            PluginServiceContainer,
             DefinitionT,
             GetServiceT,
             Any,
@@ -60,7 +58,7 @@ class _PluginServiceRequirementGetter:
 
 
 class PluginServiceManager[
-    OwnerT: ResolvableServiceLevelHasPluginServices,
+    OwnerT: PluginServiceContainer,
     DefinitionT: PluginDefinition,
     GetServiceT,
     InitT,
@@ -196,19 +194,15 @@ class PluginServiceManager[
         """
 
 
-class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
+class PluginServiceContainer[ServiceLevelT: HasPluginDiscovery](
+    ServiceContainer[ServiceLevelT]
+):
     """
-    A plugin service provider.
+    A plugin service container.
     """
 
-    def __init__(
-        self: Intersection[Self, ResolvableServiceLevel],
-        *args: Any,
-        support_plugins: SupportPlugins = (),
-        **kwargs: Any,
-    ):
+    def __init__(self, *args: Any, support_plugins: SupportPlugins = (), **kwargs: Any):
         super().__init__(*args, **kwargs)
-        self._services = resolve_service_level(self)
         self._support_plugins: Sequence[PluginDefinition] = tuple(
             map(resolve_definition, support_plugins)
         )
@@ -218,7 +212,7 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
         super().__init_subclass__(**kwargs)
         cls.plugin_services = ClassVars(cls, PluginServiceManager)
 
-    async def __initialize(self: Intersection[Self, ResolvableServiceLevel]) -> None:
+    async def __initialize(self: Intersection[Self, ServiceContainer]) -> None:
         init_plugins = chain(
             *await gather(*[
                 *(
@@ -246,11 +240,11 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
     async def __collect_init_plugin[InitT](
         self,
         service: PluginServiceManager[
-            ResolvableServiceLevelHasPluginServices, PluginDefinition, Any, InitT
+            PluginServiceContainer, PluginDefinition, Any, InitT
         ],
         init_plugin: InitT,
     ) -> Iterable[tuple[PluginServiceManager, Any]]:
-        plugin = await self._services.plugins[service.plugin_type][
+        plugin = await self.level.plugins[service.plugin_type][
             service.resolve_init_plugin_id(init_plugin)
         ]
         return (
@@ -268,14 +262,14 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
             )
             for service in self.plugin_services
             if service.auto
-            async for plugin in self._services.plugins[service.plugin_type]
+            async for plugin in self.level.plugins[service.plugin_type]
             if plugin.auto
         ])
 
     async def __collect_plugin_requirements(
         self, plugin_type: type[PluginDefinition], plugin_id: MachineName
     ) -> Iterable[tuple[PluginServiceManager, PluginDefinition]]:
-        plugin = await self._services.plugins[plugin_type][plugin_id]
+        plugin = await self.level.plugins[plugin_type][plugin_id]
         return chain(*await gather(*map(self.__collect_requirement, plugin.requires)))
 
     async def __collect_requirement(
@@ -294,8 +288,3 @@ class HasPluginServices(FrozenOnBootstrap, HasProps, ManagedLifeCycle):
                 ),
             )
         return ()
-
-
-type ResolvableServiceLevelHasPluginServices = Intersection[
-    ResolvableServiceLevel, HasPluginServices
-]

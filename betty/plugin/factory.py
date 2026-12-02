@@ -31,6 +31,7 @@ from betty.portable import (
     freeze_portable_data,
 )
 from betty.sample import Sample, Samples, Size
+from betty.services.plugin.discovery import HasPluginDiscovery
 
 if TYPE_CHECKING:
     from ty_extensions import Intersection
@@ -107,6 +108,7 @@ class PluginManufacturer[DefinitionT: PluginDefinition, PluginT](
         """
         Create a new instance of the configured plugin.
         """
+        assert isinstance(services, HasPluginDiscovery)
         plugin_cls = (
             await services.plugins[self.definition.plugin_type][self.plugin_id]
         ).cls
