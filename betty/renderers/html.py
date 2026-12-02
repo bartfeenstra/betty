@@ -4,6 +4,8 @@ Render HTML.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.html.url", "betty.media_types"}
+
 from typing import TYPE_CHECKING, Final, Self, override
 
 from betty.factory import Manufacturable

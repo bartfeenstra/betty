@@ -4,6 +4,13 @@ Documentation servers.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.documentation",
+    "betty.pathlib",
+    "betty.servers",
+    "contextlib",
+}
+
 from contextlib import AsyncExitStack
 from typing import TYPE_CHECKING, final, override
 

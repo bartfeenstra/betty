@@ -4,6 +4,8 @@ The ``negotiate_has_dates`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"contextlib"}
+
 from contextlib import suppress
 from typing import TYPE_CHECKING, final
 

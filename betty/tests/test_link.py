@@ -1,3 +1,5 @@
+__lazy_modules__ = {"typing"}
+
 from typing import Final
 
 from betty.link import Link, LinkDefinition, StaticLink

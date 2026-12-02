@@ -4,6 +4,8 @@ Port entities as entity references.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity"}
+
 from typing import final, override
 
 from betty.datas.entity_reference import EntityReference

@@ -1,5 +1,7 @@
 """Provide fixtures for a source method without a matching test method."""
 
+__lazy_modules__ = {"betty.typing"}
+
 from betty.typing import Unreachable
 
 

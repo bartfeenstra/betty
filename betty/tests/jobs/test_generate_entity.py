@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.jobs.generate_entity",
+    "betty.jobs.generate_entity_type",
+    "betty.jobs.generate_www_directory",
+    "betty.project",
+    "betty.test_utils.entity",
+    "betty.test_utils.job",
+}
+
 from betty.jobs.generate_entity import GenerateEntity
 from betty.jobs.generate_entity_type import GenerateEntityType
 from betty.jobs.generate_www_directory import GenerateWwwDirectory

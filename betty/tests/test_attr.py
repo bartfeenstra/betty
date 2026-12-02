@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.data", "betty.datas.aggregate.record", "betty.typing"}
+
 from typing import override
 
 from betty.attr import Attr, HasAttrs

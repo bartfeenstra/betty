@@ -4,6 +4,14 @@ Catalog definitions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.mapping",
+    "betty.assertions.sequence",
+    "betty.collection.catalog",
+    "betty.portable",
+    "betty.porters.callback",
+}
+
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, final, override
 

@@ -4,6 +4,38 @@ Create demonstration projects.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "babel",
+    "betty",
+    "betty.content_builder",
+    "betty.content_builders.raspberry_mint_columns",
+    "betty.content_builders.raspberry_mint_entity_card",
+    "betty.content_builders.raspberry_mint_incomplete_translation_warning",
+    "betty.content_builders.raspberry_mint_section",
+    "betty.content_builders.render",
+    "betty.content_builders.wikipedia_summary",
+    "betty.datas.entity_reference",
+    "betty.enrichers.deriver",
+    "betty.enrichers.wiki",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.entities.source",
+    "betty.license",
+    "betty.links",
+    "betty.loaders.demo",
+    "betty.locale",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.media_types",
+    "betty.project",
+    "betty.service_provider",
+    "betty.service_providers.maps",
+    "betty.service_providers.raspberry_mint",
+    "betty.service_providers.spdx",
+    "betty.service_providers.trees",
+}
+
 from typing import TYPE_CHECKING
 
 from babel import Locale

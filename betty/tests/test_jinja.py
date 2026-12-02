@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.document",
+    "betty.jinja",
+    "betty.job",
+    "betty.locale",
+    "betty.test_utils",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.document import Document

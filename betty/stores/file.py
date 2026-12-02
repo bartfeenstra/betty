@@ -4,6 +4,16 @@ Persistent key-value stores backed by the file system.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.file",
+    "betty.hashid",
+    "betty.pathlib",
+    "functools",
+    "pickle",
+    "shutil",
+}
+
 import asyncio
 import shutil
 from abc import abstractmethod

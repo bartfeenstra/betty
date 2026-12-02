@@ -4,6 +4,8 @@ Reusable definition data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.porters.fields"}
+
 from abc import abstractmethod
 from typing import TYPE_CHECKING, Any, Self
 

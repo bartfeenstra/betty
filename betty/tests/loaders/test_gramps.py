@@ -1,3 +1,27 @@
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.note",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.entities.source",
+    "betty.event_type",
+    "betty.event_types.birth",
+    "betty.gramps",
+    "betty.load",
+    "betty.place_type",
+    "betty.place_types.borough",
+    "betty.place_types.city",
+    "betty.project",
+    "betty.role",
+    "betty.roles.attendee",
+    "betty.roles.subject",
+    "betty.test_utils.conftest",
+    "gzip",
+    "pathlib",
+    "tempfile",
+}
+
 import gzip
 from pathlib import Path
 from tempfile import TemporaryDirectory

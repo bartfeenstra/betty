@@ -4,6 +4,13 @@ Generic plugin API errors.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.plugin",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.definition.id import resolve_id

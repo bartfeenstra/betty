@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.store", "betty.stores.no_op"}
+
 from betty.store import StoreItem
 from betty.stores.no_op import NoOpStore
 

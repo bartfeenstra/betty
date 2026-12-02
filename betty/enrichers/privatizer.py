@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.enrichers.deriver",
+    "betty.jobs.derive_ancestry",
+    "betty.jobs.privatize_ancestry",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.enrichers.deriver import Deriver

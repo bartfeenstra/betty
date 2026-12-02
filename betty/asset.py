@@ -4,6 +4,8 @@ The Assets API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.concurrent", "betty.pathlib"}
+
 from abc import ABCMeta, abstractmethod
 from asyncio import to_thread
 from typing import TYPE_CHECKING, Final, Self, final, override

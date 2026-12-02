@@ -4,6 +4,8 @@ User interfaces that do nothing.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.progresses.no_op"}
+
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Final, final, overload, override
 

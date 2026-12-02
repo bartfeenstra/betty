@@ -4,6 +4,8 @@ URL handling within HTML.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty", "lxml.html"}
+
 from typing import TYPE_CHECKING
 
 from lxml.html import fragment_fromstring, tostring

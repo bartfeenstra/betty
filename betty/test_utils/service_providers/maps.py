@@ -4,6 +4,22 @@ Test utilities for :py:mod:`betty.service_providers.maps`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.place",
+    "betty.entities.place_name",
+    "betty.project",
+    "betty.project.generate",
+    "betty.servers",
+    "betty.service_provider",
+    "betty.service_providers.maps",
+    "betty.test_utils",
+    "geopy",
+    "pathlib",
+    "playwright.async_api",
+    "re",
+    "shutil",
+}
+
 import re  # noqa: I001
 from pathlib import Path
 from shutil import copytree

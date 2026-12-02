@@ -4,6 +4,14 @@ Test utilities for :py:mod:`betty.job.executor`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.job",
+    "betty.job.scheduler",
+    "betty.test_utils",
+    "betty.test_utils.job.scheduler",
+}
+
 from asyncio import sleep
 from typing import TYPE_CHECKING
 

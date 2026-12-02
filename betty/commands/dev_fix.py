@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"subprocess"}
+
 from subprocess import CalledProcessError, check_call
 from typing import TYPE_CHECKING, final, override
 
@@ -28,6 +30,7 @@ class DevFix(DevCommand):
             # Fix Python code style violations.
             check_call(["ruff", "check", "--preview", "--fix", "."])
             check_call(["ruff", "format", "--preview", "."])
+            check_call(["python", "-m", "flake8_lazy", "--apply", "set", "betty"])
 
             # Fix CSS code style violations.
             check_call([

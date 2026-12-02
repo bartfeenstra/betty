@@ -4,6 +4,26 @@ Provide an API to determine if information should be kept private.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.has_citations",
+    "betty.associations.has_file_references",
+    "betty.associations.has_notes",
+    "betty.date",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.entity",
+    "betty.event_types.death",
+    "betty.localizables.gettext",
+    "betty.privacy",
+    "betty.roles.subject",
+    "betty.user",
+    "contextlib",
+    "datetime",
+}
+
 from contextlib import suppress
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any

@@ -4,6 +4,8 @@ Collections for to-many associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.association", "betty.entity", "betty.functools"}
+
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, final, overload, override
 

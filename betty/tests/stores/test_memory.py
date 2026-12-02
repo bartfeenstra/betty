@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.stores.memory", "collections.abc"}
+
 from collections.abc import AsyncGenerator, Iterator, Sequence
 from contextlib import asynccontextmanager
 from typing import Any, override

@@ -4,6 +4,8 @@ Plugin definition services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.id", "betty.plugin"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.definition import ResolvableDefinition

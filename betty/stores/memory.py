@@ -4,6 +4,8 @@ Key-value stores that store items in volatile memory.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc"}
+
 from collections.abc import MutableMapping, Sequence
 from dataclasses import dataclass
 from typing import Self, final, override

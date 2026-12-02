@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "aiohttp",
+    "aioresponses",
+    "betty.entities.link",
+    "betty.jobs.populate_link",
+    "betty.localizer",
+    "betty.test_utils.job",
+}
+
 import pytest
 from aiohttp import ClientSession
 from aioresponses import aioresponses

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.rich"}
+
 from betty.rich import Theme
 
 

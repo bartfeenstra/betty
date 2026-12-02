@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.asset",
+    "betty.commands.update_translations",
+    "betty.console",
+    "betty.test_utils.conftest",
+    "betty.test_utils.console",
+    "collections.abc",
+    "pathlib",
+    "pytest_mock",
+    "unittest.mock",
+}
+
 from collections.abc import AsyncIterator
 from pathlib import Path
 from unittest.mock import ANY

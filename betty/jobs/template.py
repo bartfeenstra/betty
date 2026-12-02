@@ -4,6 +4,8 @@ Jobs to generate HTML pages for entities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.file", "betty.jinja", "betty.media_type", "math"}
+
 from abc import ABCMeta, abstractmethod
 from asyncio import to_thread
 from math import ceil

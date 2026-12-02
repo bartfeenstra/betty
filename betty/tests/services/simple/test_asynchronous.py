@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.life_cycle", "betty.services.simple"}
+
 from betty.life_cycle import LifeCycle
 from betty.service import Service, ServiceContainer, ServiceLevel
 from betty.services.simple import AsynchronousServiceManager

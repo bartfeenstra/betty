@@ -4,6 +4,8 @@ Adapters between Betty and Python sequences.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"contextlib", "itertools"}
+
 from collections.abc import Iterable, MutableSequence, Sequence
 from contextlib import suppress
 from itertools import chain

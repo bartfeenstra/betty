@@ -4,6 +4,8 @@ Machine names.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.markup", "uuid"}
+
 import re
 from typing import TYPE_CHECKING, Final, Self, final
 from uuid import uuid4

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.dirs", "betty.jobs._generate_trees_people_json"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import trees

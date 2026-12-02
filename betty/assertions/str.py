@@ -4,6 +4,14 @@ String data assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.assertions.type",
+    "betty.localizables.gettext",
+    "betty.pipeline",
+    "typing",
+}
+
 from typing import Any
 
 from betty.assertions import _HumanFacingValueError

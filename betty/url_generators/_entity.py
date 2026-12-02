@@ -4,6 +4,8 @@ Entity URL generators.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.media_type", "betty.media_types"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.collections.mapping.dict import empty_frozen_dict

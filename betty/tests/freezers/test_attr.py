@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.freezers.attr"}
+
 from betty.freezers.attr import AttrFreezable
 
 

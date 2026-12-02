@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.entities.person",
+    "betty.privacy",
+    "betty.service_providers._theme",
+    "betty.test_utils.conftest",
+}
+
 from betty.entities.person import Person
 from betty.privacy import Privacy
 from betty.service_providers._theme import person_descendant_families

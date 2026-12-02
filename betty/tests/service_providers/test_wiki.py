@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.project", "betty.service_providers.wiki"}
+
 from typing import TYPE_CHECKING
 
 from betty.project import Project

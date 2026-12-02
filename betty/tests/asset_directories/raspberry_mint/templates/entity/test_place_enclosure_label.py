@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.document",
+    "betty.entities.enclosure",
+    "betty.entities.place",
+    "betty.test_utils.conftest",
+}
+
 from betty.document import Document, EntityContexts
 from betty.entities.enclosure import Enclosure
 from betty.entities.place import Place

@@ -4,6 +4,8 @@ Proxy properties.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.classtools.init", "betty.data"}
+
 from typing import TYPE_CHECKING, Any, override
 
 from betty.attr import Attr

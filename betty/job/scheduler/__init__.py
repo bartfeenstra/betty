@@ -4,6 +4,8 @@ Job scheduling.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.job", "collections.abc"}
+
 from abc import ABCMeta, abstractmethod
 from collections.abc import Awaitable, Callable, Sequence
 from typing import TYPE_CHECKING, Final, Self, final

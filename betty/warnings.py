@@ -4,6 +4,8 @@ Provide utilities for raising warnings.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"typing"}
+
 import warnings
 from typing import LiteralString
 

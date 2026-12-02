@@ -4,6 +4,13 @@ To-one entity associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.record",
+    "betty.datas.entity_as_reference",
+    "betty.entity",
+    "contextlib",
+}
+
 from contextlib import suppress
 from typing import TYPE_CHECKING, ClassVar, TypeGuard, cast, final, override
 

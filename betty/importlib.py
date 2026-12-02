@@ -4,6 +4,8 @@ Provide ``import`` utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"typing"}
+
 from typing import Any
 
 

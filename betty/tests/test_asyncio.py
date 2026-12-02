@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.asyncio", "typing"}
+
 from typing import Any
 
 from betty.asyncio import LazyReAwaitable, resolve_await

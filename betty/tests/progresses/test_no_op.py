@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.progresses.no_op"}
+
 from betty.progresses.no_op import NoOpProgress
 
 

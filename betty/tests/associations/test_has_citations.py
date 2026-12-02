@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.source",
+    "betty.test_utils.associations.has_citations",
+}
+
 from betty.entities.citation import Citation
 from betty.entities.source import Source
 from betty.test_utils.associations.has_citations import DummyHasCitations

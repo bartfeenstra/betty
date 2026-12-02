@@ -4,6 +4,8 @@ Fetch information from Wikipedia.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.static"}
+
 import re
 from typing import TYPE_CHECKING, Final, cast
 

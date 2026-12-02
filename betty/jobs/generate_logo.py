@@ -4,6 +4,8 @@ Jobs to generate project logos.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.jobs.generate_www_directory", "shutil"}
+
 from asyncio import to_thread
 from shutil import copyfile
 from typing import TYPE_CHECKING, final, override

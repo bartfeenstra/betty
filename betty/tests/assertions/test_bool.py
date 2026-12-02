@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.bool", "betty.exception", "pytest"}
+
 import pytest
 
 from betty.assertions.bool import assert_bool

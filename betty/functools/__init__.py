@@ -4,6 +4,8 @@ Provide functional programming utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.asyncio", "contextlib", "itertools", "threading"}
+
 import contextlib
 import threading
 from asyncio import sleep

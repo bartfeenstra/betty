@@ -4,6 +4,12 @@ Test utilities for :py:mod:`betty.entity`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entity.collection.multiple",
+    "betty.localizer",
+    "betty.test_utils",
+}
+
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, final
 

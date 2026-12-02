@@ -4,6 +4,8 @@ Asynchronous simple services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.life_cycle"}
+
 from typing import final, override
 
 from betty.asyncio import (

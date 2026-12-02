@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.servers.no_op", "urllib.parse"}
+
 from urllib.parse import urlparse
 
 from betty.servers.no_op import NoOpServer

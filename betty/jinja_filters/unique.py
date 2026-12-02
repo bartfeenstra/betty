@@ -4,6 +4,8 @@ The ``unique`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"jinja2.async_utils"}
+
 from typing import TYPE_CHECKING, final
 
 from jinja2.async_utils import auto_aiter

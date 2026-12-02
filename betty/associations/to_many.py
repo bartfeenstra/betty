@@ -4,6 +4,15 @@ To-many entity associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.collection.sequence",
+    "betty.datas.aggregate.record",
+    "betty.datas.entity_as_reference",
+    "betty.entity",
+    "betty.localizables.gettext",
+    "collections.abc",
+}
+
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, TypeGuard, final, override
 

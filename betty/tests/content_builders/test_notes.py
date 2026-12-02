@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.content_builders.notes",
+    "betty.document",
+    "betty.entities.note",
+    "betty.project",
+    "betty.test_utils.associations.has_notes",
+}
+
 from betty.content_builders.notes import Notes
 from betty.document import Document
 from betty.entities.note import Note

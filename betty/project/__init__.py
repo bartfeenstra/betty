@@ -8,6 +8,36 @@ site from the entire project.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "babel",
+    "betty.about",
+    "betty.app",
+    "betty.asset",
+    "betty.asset_directories",
+    "betty.collections.catalog.dict",
+    "betty.collections.sequence.list",
+    "betty.dirs",
+    "betty.entity.collection.pool",
+    "betty.exception",
+    "betty.gettext",
+    "betty.hashid",
+    "betty.licenses.all_rights_reserved",
+    "betty.locale",
+    "betty.localizer",
+    "betty.pathlib",
+    "betty.porters.fields",
+    "betty.porters.keyed_mapping",
+    "betty.privacy.privatizer",
+    "betty.service",
+    "betty.stores.file",
+    "betty.stores.no_op",
+    "collections",
+    "shutil",
+    "tempfile",
+    "urllib.parse",
+}
+
 from asyncio import gather, to_thread
 from collections import defaultdict
 from contextlib import AsyncExitStack, asynccontextmanager

@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.classtools.init",
+    "betty.datas.aggregate.record",
+    "betty.datas.str",
+    "betty.prop",
+    "betty.props.setter",
+    "pytest_mock",
+}
+
 from pytest_mock import MockerFixture
 
 from betty.classtools.init import Init

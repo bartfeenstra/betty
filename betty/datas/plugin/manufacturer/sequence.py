@@ -4,6 +4,12 @@ Plugin manufacturer sequence data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.collections.sequence.list",
+    "betty.definition.cls",
+    "betty.plugin",
+}
+
 from typing import TYPE_CHECKING, final
 
 from betty.collection.sequence import MutableResolvableSequence

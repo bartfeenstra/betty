@@ -4,6 +4,8 @@ Render plain text to HTML.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.html", "betty.media_types"}
+
 from typing import TYPE_CHECKING, override
 
 from betty.html import plain_text_to_html

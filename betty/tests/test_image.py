@@ -1,3 +1,5 @@
+__lazy_modules__ = {"PIL", "betty.image"}
+
 from pathlib import Path
 
 import pytest

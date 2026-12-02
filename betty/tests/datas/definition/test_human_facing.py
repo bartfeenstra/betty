@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.definition.human_facing",
+    "betty.test_utils.locale.localizable",
+    "betty.typing",
+}
+
 from typing import override
 
 from betty.datas.definition.human_facing import (

@@ -4,6 +4,8 @@ The ``to_language_tag`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.locale"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.jinja.filter import JinjaFilter, JinjaFilterDefinition

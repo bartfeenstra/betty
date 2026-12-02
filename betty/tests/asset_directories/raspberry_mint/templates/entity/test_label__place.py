@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.date",
+    "betty.document",
+    "betty.entities.place",
+    "betty.entities.place_name",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.date import Date, DateRange

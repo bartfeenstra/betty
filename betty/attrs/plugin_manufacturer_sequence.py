@@ -4,6 +4,13 @@ Plugin manufacturer sequence attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.datas.plugin.manufacturer.sequence",
+    "betty.definition.cls",
+    "betty.plugin",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.attrs.owner import CollectionOwnerAttr

@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.freezers.init",
+    "betty.test_utils.entity",
+    "betty.typing",
+    "pytest",
+    "unittest.mock",
+}
+
 from typing import TYPE_CHECKING, Any, TypeGuard
 from unittest.mock import MagicMock
 

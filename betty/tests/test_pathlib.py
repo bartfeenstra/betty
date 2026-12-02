@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.pathlib", "pathlib"}
+
 from pathlib import Path
 
 from betty.pathlib import resolve_path

@@ -4,6 +4,8 @@ Settable attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.classtools.init", "betty.data"}
+
 from abc import abstractmethod
 from typing import TYPE_CHECKING
 

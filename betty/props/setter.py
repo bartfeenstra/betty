@@ -4,6 +4,8 @@ Attributes with custom setters.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.classtools.init", "inspect"}
+
 from inspect import signature
 from typing import TYPE_CHECKING, final, override
 

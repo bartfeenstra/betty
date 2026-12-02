@@ -4,6 +4,8 @@ Reusable collections.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc"}
+
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable
 

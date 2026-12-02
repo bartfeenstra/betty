@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.datas.aggregate.record",
+    "betty.datas.aggregate.record.mapping",
+    "betty.datas.str",
+    "betty.operator",
+}
+
 from betty.datas.aggregate.record import FieldDefinition
 from betty.datas.aggregate.record.mapping import TypedMappingDefinition
 from betty.datas.str import StrDefinition

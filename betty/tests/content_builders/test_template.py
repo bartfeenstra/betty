@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "asyncio",
+    "betty.content_builder",
+    "betty.content_builders.template",
+    "betty.document",
+    "betty.file",
+    "betty.job",
+    "betty.localizer",
+    "betty.project",
+    "pathlib",
+    "typing",
+}
+
 from asyncio import to_thread
 from pathlib import Path
 from typing import override

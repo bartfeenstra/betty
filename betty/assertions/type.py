@@ -4,6 +4,8 @@ Assertions to validate data's Python types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions", "betty.pipeline"}
+
 from collections.abc import Mapping, Sequence
 from functools import cache
 from types import NoneType

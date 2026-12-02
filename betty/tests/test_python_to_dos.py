@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.dirs", "pytest", "token", "tokenize"}
+
 from token import COMMENT
 from tokenize import tokenize
 

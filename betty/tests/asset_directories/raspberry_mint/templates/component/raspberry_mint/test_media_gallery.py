@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "PIL",
+    "betty.associations.to_one",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.media_type",
+    "betty.privacy",
+    "betty.test_utils.conftest",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from PIL import Image

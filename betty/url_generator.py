@@ -4,6 +4,8 @@ Provide a URL generation API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.importlib"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Any, TypeGuard
 

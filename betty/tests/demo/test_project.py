@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.demo.project", "betty.loaders.demo"}
+
 from typing import TYPE_CHECKING
 
 import pytest

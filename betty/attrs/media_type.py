@@ -4,6 +4,12 @@ Media type attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.datas.aggregate.record",
+    "betty.media_type",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.attrs.owner import OwnerAttr

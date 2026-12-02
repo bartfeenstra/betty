@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.asset_directories",
+    "betty.copyright_notices.wikipedia_contributors",
+    "betty.localizer",
+    "betty.project",
+    "betty.test_utils.conftest",
+    "betty.wiki.client",
+}
+
 from betty.asset_directories import wiki
 from betty.copyright_notices.wikipedia_contributors import WikipediaContributors
 from betty.localizer import default_localizer

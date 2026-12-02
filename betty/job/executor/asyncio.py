@@ -4,6 +4,8 @@ Job execution using async/await.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.job.scheduler", "contextlib"}
+
 from asyncio import CancelledError, Task, as_completed, get_running_loop
 from contextlib import suppress
 from typing import TYPE_CHECKING, final, override

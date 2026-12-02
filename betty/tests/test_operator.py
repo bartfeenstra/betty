@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.localizer",
+    "betty.typing",
+    "betty.user.location",
+    "collections.abc",
+}
+
 from collections.abc import Sequence
 from typing import override
 

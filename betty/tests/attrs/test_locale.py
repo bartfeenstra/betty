@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"babel", "betty.locale"}
+
 from babel import Locale
 
 from betty.attrs.locale import HasLocale, new_locale_attr

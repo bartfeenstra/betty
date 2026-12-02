@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.freezers.life_cycle"}
+
 from betty.freezers.life_cycle import FrozenOnBootstrap
 
 

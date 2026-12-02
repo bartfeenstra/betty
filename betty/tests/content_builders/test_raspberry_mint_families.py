@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_families",
+    "betty.document",
+    "betty.entities.person",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_families import Families

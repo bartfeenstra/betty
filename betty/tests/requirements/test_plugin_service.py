@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.definition",
+    "betty.definition.id",
+    "betty.machine_name",
+    "betty.requirements.service",
+    "betty.service",
+    "pytest",
+}
+
 from collections.abc import Sequence
 from typing import override
 

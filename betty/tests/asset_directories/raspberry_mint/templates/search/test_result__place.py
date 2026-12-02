@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.entities.place",
+    "betty.localizer",
+    "betty.test_utils.conftest",
+}
+
 from betty.entities.place import Place
 from betty.localizer import default_localizer
 from betty.test_utils.conftest import AssertJinja

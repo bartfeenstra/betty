@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.datas.plugin.definition.copyright_notice"}
+
 from betty.datas.plugin.definition.copyright_notice import (
     CopyrightNoticeDefinitionConfig,
 )

@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "babel",
+    "betty.content_builders.raspberry_mint_incomplete_translation_warning",
+    "betty.document",
+    "betty.localizer",
+    "betty.test_utils.conftest",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from babel import Locale

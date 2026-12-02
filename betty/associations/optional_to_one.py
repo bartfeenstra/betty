@@ -4,6 +4,8 @@ Optional to-one associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity"}
+
 from typing import TYPE_CHECKING, TypeGuard, final, override
 
 from betty.association import Associate, AssociateResolver, HasAssociations

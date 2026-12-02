@@ -4,6 +4,8 @@ Provide the HTML API, for generating HTML pages.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.string"}
+
 from abc import ABCMeta, abstractmethod
 from collections.abc import Mapping, MutableMapping, MutableSequence, Sequence
 from typing import (

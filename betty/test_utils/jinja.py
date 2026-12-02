@@ -4,6 +4,8 @@ Utilities for testing Jinja2 templates.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.file", "lxml.etree", "lxml.html"}
+
 from typing import TYPE_CHECKING
 
 from lxml.etree import ParserError

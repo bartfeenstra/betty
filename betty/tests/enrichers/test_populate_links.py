@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.enrichers.populate_links",
+    "betty.entities.link",
+    "betty.load",
+    "betty.localizer",
+    "betty.project",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.enrichers.populate_links import PopulateLinks

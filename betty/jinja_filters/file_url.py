@@ -4,6 +4,8 @@ The ``file-url`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jobs.generate_files"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from jinja2 import pass_context

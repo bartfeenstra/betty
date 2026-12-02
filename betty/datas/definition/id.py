@@ -4,6 +4,12 @@ Reusable data for plugin definitions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.porters.fields",
+    "betty.porters.keyed_mapping",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.attrs.machine_name import new_machine_name_attr

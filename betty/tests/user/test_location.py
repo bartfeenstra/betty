@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.link",
+    "betty.localizer",
+    "betty.operator",
+    "betty.user.location",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from betty.link import StaticLink

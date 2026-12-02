@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_media",
+    "betty.dirs",
+    "betty.document",
+    "betty.entities.file",
+    "betty.localizer",
+    "betty.media_type",
+    "betty.test_utils.conftest",
+}
+
 from betty.content_builders.raspberry_mint_media import Media
 from betty.dirs import builtin_asset_directory
 from betty.document import Document

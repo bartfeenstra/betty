@@ -4,6 +4,15 @@ Betty's default job scheduler.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.concurrent",
+    "betty.job",
+    "betty.user",
+    "collections",
+    "collections.abc",
+    "graphlib",
+}
+
 from collections import defaultdict
 from collections.abc import AsyncGenerator, Iterable
 from contextlib import asynccontextmanager

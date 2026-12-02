@@ -4,6 +4,14 @@ Multiple-item plugin services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.definition.ordered",
+    "betty.machine_name",
+    "betty.plugin",
+    "graphlib",
+}
+
 from abc import abstractmethod
 from asyncio import gather
 from graphlib import TopologicalSorter

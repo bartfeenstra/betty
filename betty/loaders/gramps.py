@@ -4,6 +4,18 @@ Integrate Betty with `Gramps <https://gramps-project.org>`_.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.collection.mapping",
+    "betty.definition.cls",
+    "betty.exception",
+    "betty.jobs.load_gramps_ancestry",
+    "betty.localizables.markup",
+    "betty.pathlib",
+    "betty.plugin",
+    "betty.plugin.factory",
+    "collections.abc",
+}
+
 from collections.abc import Mapping, MutableMapping
 from operator import not_
 from typing import TYPE_CHECKING, Self, final, override

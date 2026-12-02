@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "babel",
+    "betty.app",
+    "betty.commands.config",
+    "betty.portable.file",
+    "betty.serializers.json",
+    "betty.test_utils.console",
+    "pathlib",
+    "pytest_mock",
+}
+
 from pathlib import Path
 
 from babel import Locale

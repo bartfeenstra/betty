@@ -4,6 +4,12 @@ Optional data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.porters.data_proxy",
+    "betty.porters.optional",
+    "betty.sample",
+}
+
 from typing import final
 
 from betty.data import DataDefinition

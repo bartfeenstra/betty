@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.data", "betty.porters.data_proxy", "pytest_mock"}
+
 from pytest_mock import MockerFixture
 
 from betty.data import DataDefinition

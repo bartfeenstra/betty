@@ -4,6 +4,8 @@ Key-value mapping data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.mapping", "betty.data", "betty.porters.callback"}
+
 from collections.abc import Mapping, MutableMapping
 from typing import TYPE_CHECKING, Any, final, override
 

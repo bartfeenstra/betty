@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"re", "subprocess"}
+
 import re
 import sys
 from subprocess import CalledProcessError, check_call

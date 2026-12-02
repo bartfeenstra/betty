@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.media_types", "betty.typing"}
+
 from typing import ClassVar, override
 
 from betty.media_type import MediaType

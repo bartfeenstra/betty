@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"pytest"}
+
 from typing import Never, override
 
 import pytest

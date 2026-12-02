@@ -1,5 +1,16 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "betty",
+    "betty.commands.project",
+    "betty.definition.human_facing",
+    "betty.localizables.markup",
+    "betty.uis.console",
+    "importlib",
+    "platform",
+    "rich.table",
+}
+
 import platform
 import sys
 from importlib import metadata

@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.portable",
+    "betty.porters.fields",
+    "betty.porters.keyed_mapping",
+    "collections.abc",
+    "typing",
+}
+
 from collections.abc import Iterable, Mapping
 from typing import ClassVar
 

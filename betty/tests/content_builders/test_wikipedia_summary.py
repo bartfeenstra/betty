@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.content_builders.wikipedia_summary",
+    "betty.document",
+    "betty.entities.link",
+    "betty.test_utils.associations.has_links",
+    "betty.test_utils.conftest",
+    "betty.wiki.client",
+    "pytest_mock",
+}
+
 from pytest_mock import MockerFixture
 
 from betty.content_builders.wikipedia_summary import WikipediaSummary

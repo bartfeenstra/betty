@@ -4,6 +4,14 @@ Portable data assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.exception",
+    "betty.localizables.gettext",
+    "betty.portable",
+    "betty.typing",
+    "typing",
+}
+
 from typing import Any
 
 from betty.assertions.mapping import assert_mapping

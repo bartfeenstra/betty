@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.optional"}
+
 from betty.attrs.optional import OptionalAttr
 from betty.attrs.owner import OwnerAttr
 from betty.classtools.init import Init

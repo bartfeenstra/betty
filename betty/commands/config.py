@@ -1,5 +1,14 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.argparse",
+    "betty.assertions.locale",
+    "betty.locale",
+    "betty.portable.file",
+    "betty.user",
+}
+
 from asyncio import gather
 from typing import TYPE_CHECKING, Self, final, override
 

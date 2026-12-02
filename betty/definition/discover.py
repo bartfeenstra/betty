@@ -4,6 +4,18 @@ Discover definitions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.asyncio",
+    "betty.definition",
+    "betty.requirement",
+    "betty.service",
+    "betty.typing",
+    "collections.abc",
+    "contextlib",
+    "itertools",
+}
+
 from asyncio import gather
 from collections.abc import Callable, Iterable
 from contextlib import suppress

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entities.link", "betty.load", "betty.project"}
+
 from typing import TYPE_CHECKING
 
 from betty.enrichers.wiki import Wiki, WikiConfig

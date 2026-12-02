@@ -4,6 +4,11 @@ Human-facing definition data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.record.object",
+    "betty.definition.human_facing",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.attrs.localizable import new_countable_localizable_attr, new_localizable_attr

@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.source",
+    "betty.privacy",
+    "betty.test_utils.conftest",
+}
+
 from betty.entities.citation import Citation
 from betty.entities.source import Source
 from betty.privacy import Privacy

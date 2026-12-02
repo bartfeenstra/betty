@@ -4,6 +4,8 @@ Output progress to Rich.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.concurrent", "markupsafe"}
+
 from typing import TYPE_CHECKING, final, override
 
 from markupsafe import escape

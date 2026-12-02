@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.portable",
+    "betty.porters.omit_field",
+    "pytest_mock",
+}
+
 from pytest_mock import MockerFixture
 
 from betty.data import DataDefinition

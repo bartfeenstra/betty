@@ -4,6 +4,13 @@ File system path attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.path",
+    "betty.attrs.owner",
+    "betty.datas.aggregate.record",
+    "betty.datas.path",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.assertions.path import assert_path

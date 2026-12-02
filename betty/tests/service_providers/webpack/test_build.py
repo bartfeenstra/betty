@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.job",
+    "betty.npm",
+    "betty.pathlib",
+    "betty.project",
+    "betty.service",
+    "betty.test_utils.user.ui",
+    "collections.abc",
+    "pathlib",
+    "pytest",
+    "pytest_mock",
+}
+
 from collections.abc import Sequence
 from pathlib import Path
 from typing import override

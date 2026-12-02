@@ -7,6 +7,8 @@ value. Each pipeline may be (re)used as many times as needed.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc"}
+
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable
 from typing import Any, final, override

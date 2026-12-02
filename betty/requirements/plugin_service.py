@@ -4,6 +4,13 @@ Plugin service requirements.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition",
+    "betty.localizables.gettext",
+    "betty.plugin",
+    "betty.requirements.service",
+}
+
 from typing import TYPE_CHECKING, Any, Final, final
 
 from betty.definition import resolve_definition

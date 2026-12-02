@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.entities.file", "betty.test_utils.conftest"}
+
 from betty.entities.file import File
 from betty.test_utils.conftest import AssertJinja
 

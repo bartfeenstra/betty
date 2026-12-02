@@ -4,6 +4,8 @@ Multipe-types entity collections.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity", "betty.entity.collection.single", "collections"}
+
 from collections import defaultdict
 from typing import TYPE_CHECKING, Any, cast, override
 

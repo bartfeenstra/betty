@@ -4,6 +4,13 @@ Create new projects.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.localizables.gettext",
+    "betty.portable.file",
+    "betty.user",
+}
+
 from asyncio import gather
 from typing import TYPE_CHECKING
 

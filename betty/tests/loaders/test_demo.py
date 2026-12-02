@@ -1,5 +1,17 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.entities.source",
+    "betty.load",
+    "betty.loaders.demo",
+    "betty.project",
+    "betty.service_providers.spdx",
+}
+
 from typing import TYPE_CHECKING
 
 import pytest

@@ -4,6 +4,8 @@ File operations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio"}
+
 from asyncio import to_thread
 from typing import TYPE_CHECKING, overload
 

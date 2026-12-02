@@ -4,6 +4,8 @@ The function decoration API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc", "functools"}
+
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial

@@ -4,6 +4,8 @@ Plugin instance collection services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.cls", "betty.plugin", "betty.services.plugin"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.asyncio import ReAwaitable

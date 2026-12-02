@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.datas.aggregate.record.object",
+    "betty.datas.bool",
+    "betty.datas.str",
+    "betty.operator",
+}
+
 from dataclasses import dataclass
 
 from betty.data import Data

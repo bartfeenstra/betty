@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.color", "betty.exception", "betty.portable"}
+
 import pytest
 
 from betty.datas.color import ColorDefinition

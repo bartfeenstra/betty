@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.html"}
+
 import pytest
 
 from betty.html import newlines_to_paragraphs, plain_text_to_html

@@ -4,6 +4,8 @@ Jobs to generate favicons.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"PIL", "betty.file", "betty.jobs.generate_www_directory", "io"}
+
 from io import BytesIO
 from typing import TYPE_CHECKING, Final, final, override
 

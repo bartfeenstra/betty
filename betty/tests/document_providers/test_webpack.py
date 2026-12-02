@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.document_providers.webpack", "betty.project"}
+
 from betty.document_providers.webpack import Webpack
 from betty.project import Project
 

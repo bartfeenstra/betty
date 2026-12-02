@@ -4,6 +4,14 @@ The JSON serializer.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty",
+    "betty.json",
+    "betty.localizables.gettext",
+    "betty.typing",
+    "json",
+}
+
 import json
 from typing import TYPE_CHECKING, cast, final, override
 

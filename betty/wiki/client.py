@@ -4,6 +4,19 @@ Interact with the Wikipedia Query API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.file",
+    "betty.hashid",
+    "betty.localizables.gettext",
+    "betty.media_type",
+    "betty.operator",
+    "geopy",
+    "json",
+    "pathlib",
+    "urllib.parse",
+}
+
 from asyncio import to_thread
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass

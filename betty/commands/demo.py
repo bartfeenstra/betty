@@ -1,5 +1,13 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.demo",
+    "betty.demo.project",
+    "betty.job",
+    "betty.servers",
+}
+
 import asyncio
 from typing import TYPE_CHECKING, Self, final, override
 

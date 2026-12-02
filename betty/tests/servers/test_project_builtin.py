@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.functools",
+    "betty.project",
+    "betty.servers.project_builtin",
+    "pytest_mock",
+    "requests",
+}
+
 import pytest
 import requests
 from pytest_mock import MockerFixture

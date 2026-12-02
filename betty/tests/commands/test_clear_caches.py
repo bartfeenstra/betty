@@ -1,3 +1,21 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.commands.clear_caches",
+    "betty.file",
+    "betty.project",
+    "betty.service",
+    "betty.stores.file",
+    "betty.test_utils.conftest",
+    "betty.test_utils.console",
+    "betty.test_utils.user.ui",
+    "betty.user.ui",
+    "collections.abc",
+    "contextlib",
+    "json",
+    "pathlib",
+    "pytest_mock",
+}
+
 from collections.abc import AsyncGenerator, Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from json import dumps

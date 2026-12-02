@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"asyncio", "betty.servers"}
+
 import asyncio
 from typing import TYPE_CHECKING, Self, final, override
 

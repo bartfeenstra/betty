@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "babel.core",
+    "betty.jinja",
+    "betty.project",
+    "betty.test_utils.job",
+    "jinja2",
+}
+
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final, override

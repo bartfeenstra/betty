@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.type", "betty.exception", "typing"}
+
 from collections.abc import Mapping, Sequence
 from types import NoneType
 from typing import Any

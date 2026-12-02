@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.services.simple"}
 from betty.service import ServiceContainer, ServiceLevel
 from betty.services.simple import service
 

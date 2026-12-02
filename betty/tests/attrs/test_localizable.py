@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.locale", "betty.localizables.static", "betty.localizer"}
+
 from betty.attrs.localizable import new_countable_localizable_attr, new_localizable_attr
 from betty.classtools.init import Init
 from betty.locale import default_locale_tag

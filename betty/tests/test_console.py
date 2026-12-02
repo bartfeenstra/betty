@@ -1,3 +1,5 @@
+__lazy_modules__ = {"argparse", "betty.uis.no_op", "typing"}
+
 from argparse import Namespace
 from asyncio import CancelledError
 from typing import Any

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.definition.id", "betty.machine_name"}
+
 from typing import override
 
 from betty.definition import ResolvableDefinition, resolve_definition

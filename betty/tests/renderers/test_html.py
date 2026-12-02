@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.locale",
+    "betty.media_type",
+    "betty.renderers.html",
+    "collections.abc",
+}
+
 from collections.abc import Mapping, Sequence
 from typing import Any, TypeGuard, override
 

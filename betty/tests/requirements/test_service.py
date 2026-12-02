@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.requirements.service", "betty.service", "unittest.mock"}
+
 from unittest.mock import AsyncMock
 
 from betty.requirements.service import UnmetServiceRequirement

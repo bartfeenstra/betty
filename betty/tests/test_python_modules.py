@@ -1,3 +1,5 @@
+__lazy_modules__ = {"ast", "contextlib", "pathlib", "pytest"}
+
 from ast import Constant, Expr, iter_child_nodes, parse
 from contextlib import suppress
 from pathlib import Path

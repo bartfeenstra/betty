@@ -4,6 +4,33 @@ Provide rendering utilities using `Jinja2 <https://jinja.palletsprojects.com>`_.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty",
+    "betty.date",
+    "betty.file",
+    "betty.html.attributes",
+    "betty.importlib",
+    "betty.locale",
+    "betty.localizables.markup",
+    "betty.machine_name",
+    "betty.media_type",
+    "betty.media_types",
+    "betty.pathlib",
+    "betty.store",
+    "betty.string",
+    "betty.warnings",
+    "collections.abc",
+    "datetime",
+    "jinja2.async_utils",
+    "jinja2.nodes",
+    "jinja2.runtime",
+    "jinja2.utils",
+    "pathlib",
+    "shutil",
+    "warnings",
+}
+
 import datetime
 from asyncio import to_thread
 from collections.abc import Awaitable, Callable, Iterable, Mapping

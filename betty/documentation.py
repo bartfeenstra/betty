@@ -4,6 +4,17 @@ Provide the Documentation API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.dirs",
+    "betty.exception",
+    "betty.user",
+    "multiprocessing",
+    "shutil",
+    "sphinx.application",
+    "sphinx.ext.autodoc",
+}
+
 import multiprocessing
 from asyncio import to_thread
 from shutil import copytree

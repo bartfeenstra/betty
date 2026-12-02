@@ -4,6 +4,8 @@ Gettext translations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localized"}
+
 from typing import TYPE_CHECKING, Any, cast, overload, override
 
 from betty.freezers.frozen import Frozen

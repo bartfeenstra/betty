@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.porters.callback"}
+
 from betty.porters.callback import CallbackPorter
 
 

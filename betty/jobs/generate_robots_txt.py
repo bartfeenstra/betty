@@ -4,6 +4,8 @@ Jobs to generate robots.txt.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.file", "betty.jobs.generate_www_directory"}
+
 from typing import TYPE_CHECKING, Final, final, override
 
 from betty.file import write

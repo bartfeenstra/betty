@@ -4,6 +4,15 @@ Plugin assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.str",
+    "betty.exception",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.pipeline",
+    "betty.plugin",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions.str import assert_str

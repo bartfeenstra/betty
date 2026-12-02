@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "babel",
+    "betty.exception",
+    "betty.locale",
+    "betty.service",
+    "pathlib",
+}
+
 from pathlib import Path
 from typing import TYPE_CHECKING
 

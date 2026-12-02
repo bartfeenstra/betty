@@ -4,6 +4,13 @@ Service level requirements.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.functools.decor",
+    "betty.importlib",
+    "betty.requirement",
+    "betty.service",
+}
+
 from dataclasses import dataclass
 from typing import Any, TypeIs, final
 

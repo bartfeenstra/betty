@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.locale",
+    "betty.localizables.static",
+    "betty.localizer",
+    "betty.operator",
+    "betty.user.location",
+    "pytest",
+}
+
 import pytest
 
 from betty.exception import HumanFacingException, do_raise, reraise_with_locator

@@ -7,6 +7,8 @@ that needs it, so during testing temporary, isolated directories can be used.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"typing"}
+
 from pathlib import Path
 from typing import Final
 

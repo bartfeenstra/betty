@@ -4,6 +4,8 @@ Provide the Locale API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"babel.core", "contextlib"}
+
 from contextlib import suppress
 from functools import lru_cache
 from typing import TYPE_CHECKING, Final

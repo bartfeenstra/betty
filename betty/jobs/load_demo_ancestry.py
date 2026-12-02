@@ -4,6 +4,38 @@ Jobs to load demo ancestry data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.to_one",
+    "betty.date",
+    "betty.dirs",
+    "betty.entities.citation",
+    "betty.entities.enclosure",
+    "betty.entities.event",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.link",
+    "betty.entities.note",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.place",
+    "betty.entities.place_name",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.event_types.marriage",
+    "betty.genders.man",
+    "betty.genders.woman",
+    "betty.localizables.gettext",
+    "betty.media_types",
+    "betty.place_types.country",
+    "betty.place_types.municipality",
+    "betty.place_types.province",
+    "betty.place_types.village",
+    "betty.roles.subject",
+    "random",
+}
+
 from random import choice
 from typing import TYPE_CHECKING, final, override
 

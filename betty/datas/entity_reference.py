@@ -4,6 +4,8 @@ Entity references.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.id", "betty.entity"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.attrs.machine_name import new_machine_name_attr

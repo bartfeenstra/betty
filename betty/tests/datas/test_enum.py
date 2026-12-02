@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.enum"}
+
 from enum import Enum
 
 from betty.datas.enum import EnumDefinition

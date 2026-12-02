@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_media_gallery",
+    "betty.document",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.person",
+    "betty.localizer",
+    "betty.test_utils.conftest",
+}
+
 from betty.content_builders.raspberry_mint_media_gallery import MediaGallery
 from betty.document import Document
 from betty.entities.file import File

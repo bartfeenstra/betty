@@ -4,6 +4,14 @@ Discover definitions through Python package entry points.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition",
+    "betty.definition.cls",
+    "betty.discoverers.module",
+    "importlib",
+    "types",
+}
+
 from importlib import metadata
 from types import ModuleType
 from typing import TYPE_CHECKING, final

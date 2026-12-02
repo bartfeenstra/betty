@@ -4,6 +4,8 @@ Discover definitions within (sub)modules.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"inspect", "pathlib", "pkgutil"}
+
 from abc import ABCMeta, abstractmethod
 from inspect import getmembers
 from pathlib import Path

@@ -4,6 +4,8 @@ Single-type entity collections.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity"}
+
 from typing import TYPE_CHECKING, Any, override
 
 from betty.entity import Entity

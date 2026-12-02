@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.render",
+    "betty.content_builders.static",
+    "betty.document",
+    "betty.service_providers.raspberry_mint",
+    "betty.test_utils.conftest",
+}
+
 from betty.content_builder import ContentBuilderManufacturer
 from betty.content_builders.raspberry_mint_color_style import (
     ColorStyle,

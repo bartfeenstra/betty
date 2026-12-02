@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.definition.id",
+    "betty.service",
+    "betty.services.plugin.definition.collection.catalog",
+    "betty.typing",
+}
+
 from collections.abc import Iterable, Sequence
 from typing import Final, override
 

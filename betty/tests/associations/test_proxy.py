@@ -1,3 +1,15 @@
+__lazy_modules__ = {
+    "betty.associations.proxy",
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.entity",
+    "betty.test_utils.entity",
+    "betty.typing",
+    "collections.abc",
+    "pytest_mock",
+    "typing",
+}
+
 from collections.abc import Iterable
 from typing import Any, TypeGuard
 

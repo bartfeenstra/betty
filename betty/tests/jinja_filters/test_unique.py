@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.test_utils.conftest"}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.test_utils.conftest import AssertJinja

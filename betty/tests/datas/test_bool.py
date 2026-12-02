@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.bool", "betty.exception", "pytest"}
+
 import pytest
 
 from betty.datas.bool import BoolDefinition

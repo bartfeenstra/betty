@@ -4,6 +4,8 @@ The notes content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.associations.has_notes"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.associations.has_notes import HasNotes

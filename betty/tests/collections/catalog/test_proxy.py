@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.collections.catalog.dict", "betty.collections.catalog.proxy"}
+
 from betty.collections.catalog.dict import DictCatalog, FrozenDictCatalog
 from betty.collections.catalog.proxy import CatalogProxy, MutableCatalogProxy
 

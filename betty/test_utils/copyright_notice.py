@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.copyright_notice`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.copyright_notice", "betty.localizer", "betty.test_utils"}
+
 import pytest
 
 from betty.copyright_notice import CopyrightNotice

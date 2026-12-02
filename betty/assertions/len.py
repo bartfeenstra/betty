@@ -4,6 +4,13 @@ Length assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.localizables.gettext",
+    "betty.pipeline",
+    "collections.abc",
+}
+
 from collections.abc import Sized
 
 from betty.assertions import _HumanFacingValueError

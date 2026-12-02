@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.if_else", "betty.exception"}
+
 from typing import TYPE_CHECKING, Any
 
 import pytest

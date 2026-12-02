@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.definition.ordered", "betty.typing"}
+
 from betty.datas.definition.ordered import OrderedDefinitionConfig
 from betty.definition.ordered import OrderedDefinition
 from betty.typing import Unreachable

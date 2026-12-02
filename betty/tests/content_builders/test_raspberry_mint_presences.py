@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.document",
+    "betty.entities.presence",
+    "betty.roles.subject",
+    "betty.roles.witness",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_presences import (

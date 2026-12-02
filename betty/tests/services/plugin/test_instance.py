@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.plugin.factory",
+    "betty.requirements.service",
+    "betty.typing",
+}
+
 from typing import override
 
 import pytest

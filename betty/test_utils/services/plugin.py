@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.services.plugin`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"typing"}
+
 from typing import Any
 
 from betty.services.plugin import PluginServiceContainer

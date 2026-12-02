@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.entity",
+    "betty.jobs.generate_entity_type",
+    "betty.jobs.generate_entity_type_html",
+    "betty.jobs.generate_www_directory",
+    "betty.test_utils.conftest",
+    "betty.test_utils.jinja",
+    "betty.test_utils.job",
+}
+
 import pytest
 
 from betty.entities.event import Event

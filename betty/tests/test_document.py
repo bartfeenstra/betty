@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.source",
+    "betty.localizables.static",
+    "betty.media_type",
+    "betty.test_utils.entity",
+}
+
 from typing import TYPE_CHECKING, Any, Final
 
 import pytest

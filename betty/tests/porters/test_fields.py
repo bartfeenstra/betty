@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.datas.aggregate.record",
+    "betty.datas.str",
+    "betty.exception",
+    "betty.operator",
+    "betty.porters.fields",
+    "betty.tests.datas.aggregate.test_record",
+    "pytest",
+}
+
 import pytest
 
 from betty.datas.aggregate.record import FieldDefinition, RecordDefinition

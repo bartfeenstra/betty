@@ -4,6 +4,8 @@ Porters to conditionally port field data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.data", "betty.portable", "collections.abc", "inspect"}
+
 from collections.abc import Callable
 from inspect import signature
 from typing import TYPE_CHECKING, Any, final, override

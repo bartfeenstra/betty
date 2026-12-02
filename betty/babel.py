@@ -4,6 +4,8 @@ Babel integration.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "babel.messages.frontend", "contextlib", "io"}
+
 from asyncio import to_thread
 from contextlib import redirect_stderr
 from io import StringIO

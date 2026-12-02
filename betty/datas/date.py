@@ -4,6 +4,8 @@ Date data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.gettext", "betty.porters.date"}
+
 from typing import final
 
 from betty.data import DataDefinition

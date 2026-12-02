@@ -4,6 +4,8 @@ Gender definition data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.locale", "betty.localizables.static"}
+
 from typing import final, override
 
 from betty.datas.definition.human_facing import (

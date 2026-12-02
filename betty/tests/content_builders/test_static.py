@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.content_builders.static", "betty.document"}
+
 from betty.content_builders.static import Static
 from betty.document import Document
 

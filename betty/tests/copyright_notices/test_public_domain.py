@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.copyright_notice", "betty.copyright_notices.public_domain"}
+
 from typing import override
 
 import pytest

@@ -4,6 +4,12 @@ Documentation testing utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.cls",
+    "betty.importlib",
+    "betty.services.plugin.discovery",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.definition.cls import ClsDefinition

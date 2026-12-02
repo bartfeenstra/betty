@@ -1,5 +1,13 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "betty",
+    "betty.argparse",
+    "betty.assertions.locale",
+    "betty.asset",
+    "betty.plugin.error",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty import gettext

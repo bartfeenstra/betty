@@ -1,5 +1,17 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.deriver",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.project",
+    "betty.roles.subject",
+    "betty.test_utils.entity",
+    "collections.abc",
+    "contextlib",
+}
+
 from collections.abc import AsyncGenerator, Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from typing import TYPE_CHECKING, final, override

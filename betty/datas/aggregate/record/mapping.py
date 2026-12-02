@@ -4,6 +4,8 @@ Key-value mapping record data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc"}
+
 from collections.abc import Mapping
 from typing import Any, final
 

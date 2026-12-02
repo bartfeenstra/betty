@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.plugin.definition.gender",
+    "betty.test_utils.locale.localizable",
+}
+
 from betty.datas.plugin.definition.gender import GenderDefinitionConfig
 from betty.test_utils.locale.localizable import dummy_countable_localizable
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity.collection.single"}
+
 from typing import TYPE_CHECKING, override
 
 import pytest

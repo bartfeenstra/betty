@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.human_facing",
+    "betty.test_utils.locale.localizable",
+}
+
 from betty.definition.human_facing import (
     CountableHumanFacingDefinition,
     HumanFacingDefinition,

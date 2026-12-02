@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.render",
+    "betty.dirs",
+    "betty.project",
+    "betty.service_provider",
+    "betty.service_providers.raspberry_mint",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builder import ContentBuilderManufacturer

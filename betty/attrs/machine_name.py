@@ -4,6 +4,13 @@ Machine name attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.datas.aggregate.record",
+    "betty.localizables.gettext",
+    "betty.machine_name",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.attrs.owner import OwnerAttr

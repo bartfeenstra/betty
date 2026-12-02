@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.plugin.definition.place_type",
+    "betty.test_utils.locale.localizable",
+}
+
 from betty.datas.plugin.definition.place_type import PlaceTypeDefinitionConfig
 from betty.test_utils.locale.localizable import dummy_countable_localizable
 

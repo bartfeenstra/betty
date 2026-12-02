@@ -4,6 +4,16 @@ Test utilities for :py:mod:`betty.job.scheduler`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.job.executor.asyncio",
+    "betty.jobs.raise_exception",
+    "betty.jobs.sleep",
+    "betty.test_utils",
+    "betty.typing",
+    "collections.abc",
+}
+
 from asyncio import create_task, sleep
 from collections.abc import Callable, Iterator, MutableSequence
 from typing import TYPE_CHECKING, cast, override

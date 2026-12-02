@@ -4,6 +4,8 @@ The ``url`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jinja", "betty.media_type", "betty.media_types"}
+
 from typing import TYPE_CHECKING, Any, Self, final, override
 
 from jinja2 import pass_context

@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.copyright_notice",
+    "betty.jobs.load_demo_ancestry",
+    "betty.license",
+    "betty.project",
+    "betty.test_utils.job",
+    "pytest_mock",
+}
+
 import pytest
 from pytest_mock import MockerFixture
 

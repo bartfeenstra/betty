@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "betty.error",
+    "betty.exception",
+    "betty.portable.file",
+    "betty.serializers.json",
+    "betty.test_utils.data",
+    "json",
+    "pathlib",
+    "pytest",
+}
+
 from json import dumps, loads
 from pathlib import Path
 

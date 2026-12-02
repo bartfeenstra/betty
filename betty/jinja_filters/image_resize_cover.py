@@ -4,6 +4,23 @@ The ``image_resize_cover`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "PIL",
+    "PIL.Image",
+    "_asyncio",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.hashid",
+    "betty.image",
+    "betty.jinja",
+    "betty.media_types",
+    "io",
+    "pdf2image.pdf2image",
+    "shutil",
+    "urllib.parse",
+    "warnings",
+}
+
 import warnings
 from _asyncio import get_running_loop
 from io import BytesIO

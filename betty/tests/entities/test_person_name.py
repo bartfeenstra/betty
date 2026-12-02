@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.source",
+    "betty.entity",
+}
+
 from typing import TYPE_CHECKING, cast, override
 
 import pytest

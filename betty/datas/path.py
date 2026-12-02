@@ -4,6 +4,12 @@ File system path data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.path",
+    "betty.localizables.gettext",
+    "betty.porters.callback",
+}
+
 from pathlib import Path
 from typing import final
 

@@ -1,3 +1,19 @@
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.genders.non_binary",
+    "betty.localizer",
+    "betty.privacy",
+    "betty.roles.subject",
+    "betty.test_utils.conftest",
+}
+
 from betty.entities.citation import Citation
 from betty.entities.event import Event
 from betty.entities.person import Person

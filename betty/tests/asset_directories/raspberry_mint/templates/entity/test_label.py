@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entities.event"}
+
 from typing import TYPE_CHECKING
 
 from betty.entities.event import Event

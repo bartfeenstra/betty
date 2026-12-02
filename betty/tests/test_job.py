@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.progresses.no_op", "betty.typing"}
+
 from typing import TYPE_CHECKING, override
 
 from betty.job import Context, Job

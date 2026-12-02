@@ -4,6 +4,16 @@ The web server API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.exception",
+    "betty.functools",
+    "betty.user",
+    "http.client",
+    "urllib.parse",
+    "webbrowser",
+}
+
 import webbrowser
 from abc import ABCMeta, abstractmethod
 from asyncio import to_thread

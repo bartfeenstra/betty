@@ -1,3 +1,19 @@
+__lazy_modules__ = {
+    "argparse",
+    "betty.app",
+    "betty.commands.project",
+    "betty.console",
+    "betty.exception",
+    "betty.file",
+    "betty.project",
+    "betty.sys",
+    "betty.typing",
+    "contextlib",
+    "json",
+    "pathlib",
+    "pytest",
+}
+
 import json
 from argparse import ArgumentParser
 from contextlib import chdir

@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.entity.collection`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity", "betty.test_utils"}
+
 from typing import TYPE_CHECKING, Any
 
 import pytest

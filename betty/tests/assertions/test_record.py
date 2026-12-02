@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.record",
+    "betty.assertions.str",
+    "betty.exception",
+    "betty.operator",
+    "pytest",
+}
+
 from typing import TYPE_CHECKING, Any
 
 import pytest

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.classtools.init", "betty.prop", "betty.props.proxy"}
+
 from typing import TYPE_CHECKING
 
 from betty.classtools.init import Init

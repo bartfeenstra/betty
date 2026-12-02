@@ -4,6 +4,15 @@ The ancestry data loading API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.concurrent",
+    "betty.job",
+    "betty.job.executor.asyncio",
+    "betty.job.scheduler.default",
+    "functools",
+}
+
 from abc import ABCMeta, abstractmethod
 from asyncio import gather
 from functools import partial

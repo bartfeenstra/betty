@@ -4,6 +4,14 @@ Describe, access, and manipulate arbitrary data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.functools",
+    "betty.portable",
+    "betty.portable.error",
+    "betty.sample",
+    "types",
+}
+
 from types import NoneType
 from typing import TYPE_CHECKING, Any, Self, final
 

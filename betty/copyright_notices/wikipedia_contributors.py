@@ -4,6 +4,14 @@ The Wikipedia contributors copyright notice.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aiohttp",
+    "betty.locale",
+    "betty.locale.error",
+    "betty.localizables.static",
+    "contextlib",
+}
+
 from contextlib import suppress
 from typing import TYPE_CHECKING, Self, final, override
 

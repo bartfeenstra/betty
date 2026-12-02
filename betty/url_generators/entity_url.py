@@ -4,6 +4,8 @@ Generate URLs for entity references formatted as betty-entity:// URLs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"urllib.parse"}
+
 from typing import TYPE_CHECKING, Any, TypeGuard, final, override
 from urllib.parse import urlsplit
 

@@ -4,6 +4,8 @@ The ``webpack_entry_point_js`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jinja", "collections.abc"}
+
 from collections.abc import MutableSet
 from typing import TYPE_CHECKING, cast, final
 

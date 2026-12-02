@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.commands.docs",
+    "betty.console",
+    "betty.servers.no_op",
+    "betty.test_utils.console",
+    "pytest_mock",
+}
+
 from pytest_mock import MockerFixture
 
 from betty.app import App

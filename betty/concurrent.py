@@ -4,6 +4,8 @@ Provide utilities for concurrent programming.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.typing", "math", "threading"}
+
 import asyncio
 import threading
 import time

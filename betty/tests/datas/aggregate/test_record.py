@@ -1,3 +1,19 @@
+__lazy_modules__ = {
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.datas.bool",
+    "betty.datas.str",
+    "betty.operator",
+    "betty.portable",
+    "betty.portable.error",
+    "betty.porters.fields",
+    "betty.porters.porter_field",
+    "pytest",
+    "pytest_mock",
+    "typing",
+    "unittest.mock",
+}
+
 from dataclasses import dataclass
 from typing import Any
 from unittest.mock import Mock

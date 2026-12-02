@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.localizables.markup", "collections.abc"}
+
 from collections.abc import Sequence
 
 import pytest

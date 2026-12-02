@@ -7,6 +7,8 @@ to Betty.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.discoverers.entry_point", "betty.string"}
+
 from typing import TYPE_CHECKING, Any, Final, final
 
 from betty.definition import HasDefinition

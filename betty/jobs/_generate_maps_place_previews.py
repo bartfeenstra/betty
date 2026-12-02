@@ -4,6 +4,13 @@ Maps place previews jobs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.place",
+    "betty.file",
+    "betty.jobs.generate_entity",
+    "betty.media_types",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.entities.place import Place

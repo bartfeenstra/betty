@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.assertions.int",
+    "betty.localizer",
+    "betty.uis.console",
+    "contextlib",
+    "io",
+    "logging",
+}
+
 import logging
 from contextlib import redirect_stdout
 from io import StringIO

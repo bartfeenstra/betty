@@ -4,6 +4,14 @@ Reusable data for plugin definitions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.record.object",
+    "betty.definition",
+    "betty.definition.human_facing",
+    "betty.localizables.gettext",
+    "betty.plugin",
+}
+
 from typing import TYPE_CHECKING, Self, final
 
 from betty.datas.aggregate.record.object import ObjectDefinition

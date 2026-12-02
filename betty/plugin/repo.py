@@ -4,6 +4,14 @@ Plugin repositories.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.concurrent",
+    "betty.definition.discover",
+    "betty.definition.id",
+    "betty.plugin",
+    "betty.plugin.error",
+}
+
 from typing import TYPE_CHECKING, Final, final
 
 from betty.concurrent import ThreadSafeLock

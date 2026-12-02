@@ -1,5 +1,16 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.asset",
+    "betty.babel",
+    "betty.dirs",
+    "betty.file",
+    "betty.locale",
+    "betty.localized",
+    "betty.stores.file",
+    "betty.test_utils.gettext",
+}
+
 from typing import TYPE_CHECKING, Final, override
 
 import pytest

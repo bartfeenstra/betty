@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.discoverers.module",
+    "betty.service",
+    "betty.tests.discoverers.module_fixtures",
+    "betty.tests.discoverers.module_fixtures.module",
+}
+
 from betty.discoverers.module import (
     DefinitionDiscoverer,
     HasDefinitionDiscoverer,

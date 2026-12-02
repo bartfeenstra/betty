@@ -4,6 +4,13 @@ Jobs to generate public assets.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.jinja",
+    "betty.jobs.generate_www_directory",
+    "pathlib",
+}
+
 from asyncio import gather
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, final, override

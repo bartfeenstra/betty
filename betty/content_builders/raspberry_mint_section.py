@@ -4,6 +4,8 @@ The section content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio"}
+
 from asyncio import gather
 from typing import TYPE_CHECKING, Self, final, override
 

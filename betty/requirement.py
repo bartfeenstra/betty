@@ -4,6 +4,8 @@ Requirements checking.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.asyncio"}
+
 from asyncio import gather
 from typing import TYPE_CHECKING
 

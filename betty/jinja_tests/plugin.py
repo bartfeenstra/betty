@@ -4,6 +4,8 @@ The plugin test.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition", "betty.plugin"}
+
 from typing import TYPE_CHECKING, Any, final
 
 from betty.definition import HasDefinition

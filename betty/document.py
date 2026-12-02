@@ -6,6 +6,16 @@ A document is a singular file, such as an HTML page or a JSON file.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.localizer",
+    "betty.media_type",
+    "betty.media_types",
+    "collections",
+    "collections.abc",
+    "threading",
+}
+
 from collections import defaultdict
 from collections.abc import (
     Iterator,

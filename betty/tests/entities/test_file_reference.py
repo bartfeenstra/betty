@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.test_utils.associations.has_file_references",
+    "pathlib",
+}
+
 from pathlib import Path
 from typing import TYPE_CHECKING, override
 

@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.gramps",
+    "betty.jobs.load_gramps_ancestry",
+    "betty.test_utils.job",
+    "unittest.mock",
+}
+
 from unittest.mock import AsyncMock
 
 from betty.gramps import GrampsLoader

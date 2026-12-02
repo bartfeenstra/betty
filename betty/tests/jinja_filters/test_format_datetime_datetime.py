@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.test_utils.conftest", "datetime"}
+
 import datetime
 
 from betty.test_utils.conftest import AssertJinja

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.classtools.store"}
+
 from betty.classtools.store import StoreClassVar
 
 

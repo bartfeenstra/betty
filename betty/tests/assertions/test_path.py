@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.path", "pathlib"}
+
 from pathlib import Path
 
 from betty.assertions.path import assert_path

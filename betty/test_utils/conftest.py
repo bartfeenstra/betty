@@ -7,6 +7,20 @@ to start using these utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aioresponses",
+    "betty.app",
+    "betty.exception",
+    "betty.project",
+    "betty.stores.file",
+    "betty.typing",
+    "io",
+    "jinja2",
+    "json",
+    "re",
+    "tarfile",
+}
+
 __all__ = [
     "assert_jinja_file",
     "assert_jinja_str",

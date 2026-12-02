@@ -4,6 +4,20 @@ Project support for consoles.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.argparse",
+    "betty.assertions.path",
+    "betty.error",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.portable.file",
+    "betty.project",
+    "betty.user",
+    "contextlib",
+    "pathlib",
+}
+
 from asyncio import gather
 from contextlib import suppress
 from pathlib import Path

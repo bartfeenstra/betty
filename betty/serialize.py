@@ -4,6 +4,8 @@ The (de)serialization API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.markup"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, final
 

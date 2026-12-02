@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.stores.file", "collections.abc", "pathlib", "tempfile"}
+
 from collections.abc import AsyncGenerator, Iterator, Sequence
 from contextlib import asynccontextmanager
 from pathlib import Path

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.sys"}
+
 from contextlib import AbstractContextManager, contextmanager
 from typing import TYPE_CHECKING, Self, final, override
 

@@ -4,6 +4,19 @@ Provide an API to derive information from ancestries, and create new entities or
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.date",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.event_type",
+    "betty.localizables.gettext",
+    "betty.roles.subject",
+    "betty.user",
+    "collections",
+    "uuid",
+}
+
 from abc import ABCMeta, abstractmethod
 from collections import defaultdict
 from enum import Enum

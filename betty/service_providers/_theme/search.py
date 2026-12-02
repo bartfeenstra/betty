@@ -4,6 +4,14 @@ Provide search functionality.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.associations.has_notes",
+    "betty.file",
+    "betty.media_types",
+    "json",
+}
+
 import json
 from asyncio import gather
 from dataclasses import dataclass

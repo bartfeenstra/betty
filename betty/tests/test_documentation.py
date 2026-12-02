@@ -1,3 +1,17 @@
+__lazy_modules__ = {
+    "ast",
+    "betty.app",
+    "betty.console",
+    "betty.dirs",
+    "betty.localizer",
+    "collections.abc",
+    "pathlib",
+    "pytest",
+    "re",
+    "sphinx.errors",
+    "sphinx.util",
+}
+
 import ast
 import builtins
 import re

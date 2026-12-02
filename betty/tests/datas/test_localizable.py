@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.datas.localizable",
+    "betty.exception",
+    "betty.locale",
+    "betty.localizables.markup",
+    "betty.localizables.static",
+    "betty.localized",
+    "betty.localizer",
+    "betty.portable.error",
+    "betty.typing",
+    "pytest",
+}
+
 from typing import override
 
 import pytest

@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.document",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.privacy",
+    "betty.test_utils.conftest",
+}
+
 from betty.document import Document, EntityContexts
 from betty.entities.person import Person
 from betty.entities.person_name import PersonName

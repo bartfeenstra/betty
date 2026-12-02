@@ -4,6 +4,8 @@ Provide asynchronous programming utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.concurrent", "inspect"}
+
 from abc import ABCMeta, abstractmethod
 from inspect import isawaitable
 from typing import TYPE_CHECKING, Any, final, override

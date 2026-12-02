@@ -4,6 +4,8 @@ Provide `media type <https://en.wikipedia.org/wiki/Media_type>`_ handling utilit
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.pathlib", "email.message"}
+
 from email.message import EmailMessage
 from typing import TYPE_CHECKING, Final, Self, final, override
 

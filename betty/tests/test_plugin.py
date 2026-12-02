@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.discoverers.entry_point",
+    "betty.plugin",
+    "betty.test_utils.locale.localizable",
+    "betty.typing",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.discoverers.entry_point import EntryPointDiscoverer

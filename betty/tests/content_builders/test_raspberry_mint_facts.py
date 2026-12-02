@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_facts",
+    "betty.document",
+    "betty.entities.citation",
+    "betty.entities.source",
+    "betty.test_utils.associations.has_citations",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_facts import Facts

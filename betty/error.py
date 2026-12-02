@@ -4,6 +4,8 @@ Provide error handling utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.gettext", "betty.localizables.markup"}
+
 from typing import TYPE_CHECKING
 
 from betty.exception import HumanFacingException

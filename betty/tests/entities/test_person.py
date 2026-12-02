@@ -1,5 +1,18 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.to_one",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.presence",
+    "betty.entity",
+    "betty.event_types.birth",
+    "betty.genders.non_binary",
+    "betty.privacy",
+    "betty.roles.subject",
+}
+
 from typing import TYPE_CHECKING, cast, override
 
 import pytest

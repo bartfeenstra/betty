@@ -4,6 +4,8 @@ String data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.str", "betty.porters.callback"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.assertions.str import assert_str

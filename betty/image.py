@@ -4,6 +4,8 @@ Manipulate images.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"PIL", "PIL.Image", "betty.media_types", "betty.pathlib", "math"}
+
 import math
 from typing import TYPE_CHECKING
 

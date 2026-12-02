@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.int", "betty.exception", "pytest"}
+
 import pytest
 
 from betty.datas.int import IntDefinition

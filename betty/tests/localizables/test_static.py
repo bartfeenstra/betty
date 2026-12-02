@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.locale",
+    "betty.localizable",
+    "betty.localizables.static",
+    "betty.localizer",
+}
+
 import pytest
 from babel import Locale
 

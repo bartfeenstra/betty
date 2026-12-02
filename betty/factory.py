@@ -4,6 +4,15 @@ Object factories.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.asyncio",
+    "betty.data",
+    "betty.importlib",
+    "betty.service",
+    "collections.abc",
+    "inspect",
+}
+
 import inspect
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable, Coroutine

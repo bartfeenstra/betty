@@ -4,6 +4,14 @@ Job execution using thread pools.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.job.executor.asyncio",
+    "betty.job.scheduler",
+    "concurrent",
+    "contextlib",
+}
+
 import asyncio
 from asyncio import Task, gather, get_running_loop
 from concurrent import futures

@@ -4,6 +4,14 @@ The Wikipedia summary content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.has_links",
+    "betty.copyright_notice",
+    "betty.locale",
+    "betty.wiki",
+    "betty.wiki.client",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import wiki

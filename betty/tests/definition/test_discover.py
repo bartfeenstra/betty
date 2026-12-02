@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.discover", "betty.requirement", "betty.service"}
+
 from typing import TYPE_CHECKING, Never
 
 import pytest

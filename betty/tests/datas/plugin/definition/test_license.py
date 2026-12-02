@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.datas.plugin.definition.license"}
+
 from betty.datas.plugin.definition.license import LicenseDefinitionConfig
 
 

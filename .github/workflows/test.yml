@@ -69,6 +69,7 @@ jobs:
               betty dev-test-ruff
               betty dev-test-ty
               betty dev-test-slotscheck
+              betty dev-test-flake8-lazy
               betty dev-test-stylelint
               betty dev-test-tsc
               betty dev-test-eslint
