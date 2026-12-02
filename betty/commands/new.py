@@ -1,5 +1,27 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.assertions.locale",
+    "betty.assertions.path",
+    "betty.enrichers.deriver",
+    "betty.enrichers.privatizer",
+    "betty.enrichers.wiki",
+    "betty.load",
+    "betty.loaders.gramps",
+    "betty.locale",
+    "betty.localizables.static",
+    "betty.machine_name",
+    "betty.project",
+    "betty.project.new",
+    "betty.service_providers.maps",
+    "betty.service_providers.raspberry_mint",
+    "betty.service_providers.trees",
+    "betty.service_providers.webpack",
+    "betty.service_providers.wiki",
+    "betty.user.ui",
+}
+
 from asyncio import gather
 from typing import TYPE_CHECKING, Self, final, override
 

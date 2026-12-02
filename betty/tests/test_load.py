@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.load", "betty.project"}
+
 from betty.load import load
 from betty.project import Project
 

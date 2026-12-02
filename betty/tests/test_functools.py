@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.functools", "collections.abc"}
+
 from collections.abc import Hashable
 from typing import TYPE_CHECKING, Any, Literal
 

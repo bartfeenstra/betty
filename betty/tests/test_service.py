@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.functools", "betty.life_cycle", "betty.typing", "pytest"}
+
 from collections.abc import Callable
 from typing import override
 

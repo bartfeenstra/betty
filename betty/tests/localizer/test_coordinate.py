@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.localizer"}
+
 import pytest
 
 from betty.localizer import CoordinateFormatter

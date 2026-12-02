@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.html.attributes", "betty.test_utils.conftest", "markupsafe"}
+
 from markupsafe import Markup
 
 from betty.html.attributes import Attributes

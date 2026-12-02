@@ -1,5 +1,14 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.file",
+    "betty.jobs.generate_www_directory",
+    "betty.locale",
+    "betty.localizer",
+    "betty.service_providers.raspberry_mint",
+    "json",
+}
+
 import json
 from typing import TYPE_CHECKING, final, override
 

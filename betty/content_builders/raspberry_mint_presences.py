@@ -4,6 +4,13 @@ The presences content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.collections.sequence.list",
+    "betty.definition.id",
+    "betty.entities.event",
+    "betty.role",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import raspberry_mint

@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_file_referees",
+    "betty.document",
+    "betty.entities.file_reference",
+    "betty.test_utils.associations.has_file_references",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_file_referees import FileReferees

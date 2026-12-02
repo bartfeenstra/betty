@@ -1,5 +1,34 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.box",
+    "betty.content_builders.map",
+    "betty.content_builders.map_attribution",
+    "betty.content_builders.notes",
+    "betty.content_builders.raspberry_mint_citations",
+    "betty.content_builders.raspberry_mint_color_style",
+    "betty.content_builders.raspberry_mint_columns",
+    "betty.content_builders.raspberry_mint_enclosures",
+    "betty.content_builders.raspberry_mint_facts",
+    "betty.content_builders.raspberry_mint_families",
+    "betty.content_builders.raspberry_mint_file_referees",
+    "betty.content_builders.raspberry_mint_media",
+    "betty.content_builders.raspberry_mint_media_gallery",
+    "betty.content_builders.raspberry_mint_presences",
+    "betty.content_builders.raspberry_mint_section",
+    "betty.content_builders.raspberry_mint_see_also",
+    "betty.content_builders.raspberry_mint_timeline",
+    "betty.content_builders.tree",
+    "betty.content_builders.wikipedia_summary",
+    "betty.localizables.gettext",
+    "betty.localizables.static",
+    "betty.requirement",
+    "betty.roles.subject",
+    "betty.roles.witness",
+    "betty.service_providers.raspberry_mint",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.content_builder import (

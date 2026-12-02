@@ -1,3 +1,15 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.commands.generate",
+    "betty.file",
+    "betty.project",
+    "betty.test_utils.console",
+    "json",
+    "pathlib",
+    "pytest_mock",
+    "unittest.mock",
+}
+
 from json import dumps
 from pathlib import Path
 from unittest.mock import AsyncMock

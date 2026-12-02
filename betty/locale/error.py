@@ -4,6 +4,13 @@ Locale API errors.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "babel",
+    "betty.locale",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+}
+
 from typing import TYPE_CHECKING, Final, final
 
 from babel import Locale

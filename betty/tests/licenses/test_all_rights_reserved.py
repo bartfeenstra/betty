@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.license", "betty.licenses.all_rights_reserved"}
+
 from typing import override
 
 import pytest

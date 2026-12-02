@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.entities.link", "betty.test_utils.conftest"}
+
 from betty.associations.has_links import HasLinks
 from betty.entities.link import Link
 from betty.entity import EntityDefinition

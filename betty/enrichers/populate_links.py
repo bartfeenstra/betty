@@ -4,6 +4,8 @@ Expand an ancestry by deriving additional data from existing data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.entities.link", "betty.jobs.populate_link"}
+
 from asyncio import gather
 from typing import TYPE_CHECKING, Self, final, override
 

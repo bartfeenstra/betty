@@ -4,6 +4,8 @@ Localize dates.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"babel", "calendar", "contextlib", "datetime", "operator"}
+
 import calendar
 import datetime
 import operator

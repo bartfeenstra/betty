@@ -4,6 +4,8 @@ Jobs to generate a site's WWW directories.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio"}
+
 from asyncio import gather, to_thread
 from typing import TYPE_CHECKING, Final, final, override
 

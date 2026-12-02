@@ -4,6 +4,13 @@ Single-item plugin services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.plugin",
+    "betty.requirements.service",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.localizables.gettext import _

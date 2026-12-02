@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.job.scheduler",
+    "betty.jobs.raise_exception",
+    "betty.test_utils.job",
+    "pytest",
+}
+
 import pytest
 
 from betty.job.scheduler import Cancelled

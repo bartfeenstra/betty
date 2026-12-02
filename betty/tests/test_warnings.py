@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.warnings", "pytest"}
+
 import pytest
 
 from betty.warnings import BettyDeprecationWarning, deprecate, deprecated

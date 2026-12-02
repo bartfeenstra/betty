@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.document",
+    "betty.entities.source",
+    "betty.test_utils.conftest",
+}
+
 from betty.document import Document, EntityContexts
 from betty.entities.source import Source
 from betty.test_utils.conftest import AssertJinja

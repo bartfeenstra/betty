@@ -4,6 +4,13 @@ Simple services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.services.simple.asynchronous",
+    "betty.services.simple.synchronous",
+    "functools",
+    "inspect",
+}
+
 from functools import update_wrapper
 from inspect import iscoroutinefunction
 from typing import TYPE_CHECKING, overload

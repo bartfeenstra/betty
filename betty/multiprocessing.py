@@ -4,6 +4,8 @@ Multiprocessing functionality.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"signal"}
+
 from concurrent import futures
 from multiprocessing import get_context
 from signal import SIG_IGN, SIGINT, signal

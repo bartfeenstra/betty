@@ -4,6 +4,8 @@ Enumerated data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.enum", "betty.porters.callback", "enum"}
+
 from enum import Enum
 from typing import TYPE_CHECKING, final
 

@@ -4,6 +4,8 @@ The built-in server.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.servers"}
+
 from asyncio import to_thread
 from typing import Self, final, override
 

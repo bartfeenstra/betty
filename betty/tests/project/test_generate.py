@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.entities.person",
+    "betty.project",
+    "betty.project.generate",
+    "betty.test_utils.conftest",
+    "betty.test_utils.jinja",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from betty.entities.person import Person

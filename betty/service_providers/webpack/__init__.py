@@ -4,6 +4,13 @@ Integrate Betty with `Webpack <https://webpack.js.org/>`_.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.jobs._generate_webpack_assets",
+    "betty.service_providers.webpack",
+    "betty.service_providers.webpack.build",
+}
+
 from asyncio import gather
 from typing import TYPE_CHECKING, Self, final, override
 

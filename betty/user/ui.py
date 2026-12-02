@@ -4,6 +4,8 @@ User interfaces.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.user.logging"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Final, final, overload
 

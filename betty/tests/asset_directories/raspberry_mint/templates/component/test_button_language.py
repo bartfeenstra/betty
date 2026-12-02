@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.html.attributes", "betty.test_utils.conftest"}
+
 from betty.html.attributes import Attributes
 from betty.test_utils.conftest import AssertJinja
 

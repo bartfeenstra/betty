@@ -4,6 +4,29 @@ Provide the Generation API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.concurrent",
+    "betty.entities.file",
+    "betty.entity",
+    "betty.job",
+    "betty.job.executor.threading",
+    "betty.job.scheduler.default",
+    "betty.jobs.generate_entity",
+    "betty.jobs.generate_entity_html",
+    "betty.jobs.generate_entity_type",
+    "betty.jobs.generate_entity_type_html",
+    "betty.jobs.generate_favicon",
+    "betty.jobs.generate_files",
+    "betty.jobs.generate_public_assets",
+    "betty.jobs.generate_robots_txt",
+    "betty.jobs.generate_sitemap",
+    "betty.jobs.generate_www_directory",
+    "contextlib",
+    "math",
+    "shutil",
+}
+
 import shutil
 from abc import ABCMeta, abstractmethod
 from asyncio import gather, to_thread

@@ -4,6 +4,15 @@ Serve the demonstration site.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.demo",
+    "betty.demo.project",
+    "betty.job",
+    "betty.localizables.gettext",
+    "betty.servers",
+    "contextlib",
+}
+
 from contextlib import AsyncExitStack
 from typing import TYPE_CHECKING, final, override
 

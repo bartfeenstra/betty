@@ -2,6 +2,30 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aiohttp_client_cache.backends.filesystem",
+    "aiohttp_client_cache.session",
+    "asyncio",
+    "betty",
+    "betty.asyncio",
+    "betty.gettext",
+    "betty.life_cycle",
+    "betty.locale",
+    "betty.localizer",
+    "betty.multiprocessing",
+    "betty.portable.file",
+    "betty.serializers.json",
+    "betty.service",
+    "betty.stores.file",
+    "betty.stores.no_op",
+    "betty.typing",
+    "betty.uis.console",
+    "betty.uis.no_op",
+    "betty.user.ui",
+    "shutil",
+    "tempfile",
+}
+
 from asyncio import to_thread
 from contextlib import AsyncExitStack, asynccontextmanager
 from os import environ

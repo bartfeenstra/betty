@@ -4,6 +4,8 @@ The ``build_content`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.content_builder", "betty.jinja", "markupsafe"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from jinja2 import pass_context

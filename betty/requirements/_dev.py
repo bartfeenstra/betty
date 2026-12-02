@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.about", "betty.requirement", "betty.service"}
+
 from betty.about import is_dev, version
 from betty.functools.decor import Arg0Transformer
 from betty.requirement import UnmetRequirement

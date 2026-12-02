@@ -4,6 +4,16 @@ Configuration file management.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.assertions.file",
+    "betty.exception",
+    "betty.file",
+    "betty.pathlib",
+    "betty.serialize",
+    "contextlib",
+}
+
 from asyncio import to_thread
 from contextlib import chdir
 from typing import TYPE_CHECKING

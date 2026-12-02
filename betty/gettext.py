@@ -4,6 +4,23 @@ Manage translations of built-in translatable strings.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty",
+    "betty.babel",
+    "betty.concurrent",
+    "betty.file",
+    "betty.hashid",
+    "betty.job",
+    "betty.locale",
+    "betty.localized",
+    "betty.pathlib",
+    "betty.user",
+    "contextlib",
+    "gettext",
+    "io",
+}
+
 from abc import ABCMeta, abstractmethod
 from asyncio import gather, to_thread
 from contextlib import redirect_stdout

@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"betty", "betty.job"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty import gettext

@@ -4,6 +4,15 @@ Key-value record data assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.assertions.mapping",
+    "betty.exception",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.operator",
+}
+
 from dataclasses import KW_ONLY, dataclass
 from typing import TYPE_CHECKING, Any, final
 

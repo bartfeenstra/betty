@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.uis.no_op",
+    "betty.user",
+    "betty.user.ui",
+    "logging",
+    "pytest",
+    "unittest.mock",
+}
+
 import logging
 from unittest.mock import Mock
 

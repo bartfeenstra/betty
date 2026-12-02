@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.typing"}
+
 from collections.abc import Sequence
 from typing import override
 

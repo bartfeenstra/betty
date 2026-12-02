@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.assertions.str",
+    "betty.porters.callback",
+    "betty.porters.optional",
+}
+
 from betty.assertions.str import assert_str
 from betty.porters.callback import CallbackPorter
 from betty.porters.optional import OptionalPorter

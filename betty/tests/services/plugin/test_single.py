@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.machine_name",
+    "betty.requirements.service",
+    "betty.typing",
+    "pytest",
+}
+
 from typing import override
 
 import pytest

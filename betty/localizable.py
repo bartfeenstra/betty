@@ -4,6 +4,8 @@ The localizable API allows objects to be localized at the point of use.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localized", "betty.localizer", "decimal", "warnings"}
+
 import decimal
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, override

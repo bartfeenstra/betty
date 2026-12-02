@@ -4,6 +4,13 @@ Load demonstrative ancestry content.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.copyright_notices.streetmix",
+    "betty.jobs.load_demo_ancestry",
+    "betty.license",
+    "betty.licenses.spdx",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.copyright_notices.streetmix import Streetmix

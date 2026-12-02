@@ -4,6 +4,21 @@ Plugin definition configurations attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.collection.catalog",
+    "betty.collections.catalog.dict",
+    "betty.datas.aggregate.collection.catalog",
+    "betty.datas.aggregate.record",
+    "betty.datas.aggregate.record.object",
+    "betty.datas.plugin.definition",
+    "betty.definition.id",
+    "betty.machine_name",
+    "betty.plugin",
+    "betty.porters.omit_field",
+    "operator",
+}
+
 from operator import not_
 from typing import TYPE_CHECKING
 

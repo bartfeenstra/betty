@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.media_types", "betty.url_generators.passthrough", "typing"}
+
 from typing import Any
 
 import pytest

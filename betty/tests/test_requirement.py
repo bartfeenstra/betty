@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.requirement", "betty.service"}
+
 from betty.requirement import UnmetRequirement, check
 from betty.service import ServiceLevel
 

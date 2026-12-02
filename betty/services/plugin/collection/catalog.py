@@ -4,6 +4,15 @@ Multiple-item plugin services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.collection.catalog",
+    "betty.collections.catalog.dict",
+    "betty.definition.id",
+    "betty.machine_name",
+    "betty.plugin",
+    "betty.services.plugin",
+}
+
 from typing import final, override
 
 from betty.collection.catalog import Catalog

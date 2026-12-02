@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.asset", "pathlib", "tempfile"}
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 

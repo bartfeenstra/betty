@@ -4,6 +4,8 @@ The geographic coordinate formatter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"geopy", "geopy.format"}
+
 from typing import final
 
 from geopy import units

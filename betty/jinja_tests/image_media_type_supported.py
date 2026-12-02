@@ -4,6 +4,8 @@ The image media type supported test.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.image"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.image import is_supported_media_type

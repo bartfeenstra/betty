@@ -4,6 +4,8 @@ The place enclosures content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entities.place"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import raspberry_mint

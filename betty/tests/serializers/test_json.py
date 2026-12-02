@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.serialize", "betty.serializers.json"}
+
 from typing import override
 
 import pytest

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.path", "betty.dirs"}
+
 from betty.datas.path import PathDefinition
 from betty.dirs import builtin_asset_directory
 

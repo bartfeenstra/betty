@@ -4,6 +4,8 @@ Jobs to generate HTML pages for entity types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition", "betty.jobs.generate_entity_type", "pathlib"}
+
 from pathlib import Path
 from typing import TYPE_CHECKING, final, override
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.enum", "betty.exception", "typing"}
+
 from enum import Enum
 from typing import Any
 

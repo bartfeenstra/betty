@@ -4,6 +4,8 @@ Class variables that store data on their owners.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.operator"}
+
 from typing import final
 
 from betty.classtools.class_var import ClassVar

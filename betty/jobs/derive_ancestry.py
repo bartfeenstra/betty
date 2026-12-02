@@ -4,6 +4,8 @@ Ancestry derivation jobs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.deriver"}
+
 from typing import TYPE_CHECKING, Final, final, override
 
 from betty.deriver import Deriver as DeriverApi

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.collections.sequence.adapter"}
+
 from betty.attrs.plugin_manufacturer_sequence import (
     new_plugin_manufacturer_sequence_attr,
 )

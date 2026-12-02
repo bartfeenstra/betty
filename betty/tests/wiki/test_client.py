@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aiohttp",
+    "betty.media_types",
+    "betty.test_utils.user.ui",
+    "urllib.parse",
+}
+
 from json import dumps
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote

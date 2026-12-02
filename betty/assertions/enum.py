@@ -4,6 +4,15 @@ Enum data assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.pipeline",
+    "enum",
+    "typing",
+}
+
 from enum import Enum
 from typing import Any
 

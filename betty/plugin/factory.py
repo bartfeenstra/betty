@@ -4,6 +4,14 @@ Plugin factories.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.cls",
+    "betty.definition.id",
+    "betty.localizables.markup",
+    "betty.sample",
+    "betty.services.plugin.discovery",
+}
+
 from typing import TYPE_CHECKING, Final, Self, final, override
 
 from typing_extensions import disjoint_base, sentinel

@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.entities.enclosure",
+    "betty.entities.place",
+    "betty.localizer",
+    "betty.place_types.country",
+    "betty.test_utils.conftest",
+}
+
 from betty.entities.enclosure import Enclosure
 from betty.entities.place import Place
 from betty.localizer import default_localizer

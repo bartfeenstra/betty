@@ -1,3 +1,9 @@
+__lazy_modules__ = {
+    "betty.attrs.default",
+    "betty.datas.aggregate.record",
+    "betty.datas.str",
+}
+
 from collections.abc import Iterable, MutableSequence
 from typing import override
 

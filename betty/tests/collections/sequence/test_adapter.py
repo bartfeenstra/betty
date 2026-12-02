@@ -1,3 +1,5 @@
+__lazy_modules__ = {"pytest"}
+
 from typing import Any, override
 
 import pytest

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.attrs.path"}
+
 from betty.attrs.path import new_path_attr
 
 

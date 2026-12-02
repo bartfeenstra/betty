@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.aggregate.collection.list", "betty.datas.str"}
+
 from betty.datas.aggregate.collection.list import ListDefinition
 from betty.datas.str import StrDefinition
 

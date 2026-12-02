@@ -4,6 +4,8 @@ Provide the Render API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.html", "betty.media_type"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, final
 

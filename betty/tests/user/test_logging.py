@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.test_utils.user.ui", "betty.user.logging"}
+
 import logging
 from typing import override
 

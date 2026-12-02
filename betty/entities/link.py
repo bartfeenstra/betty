@@ -4,6 +4,8 @@ The Link API allows data to reference external resources.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.attrs.privacy", "betty.privacy.resolve"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.associations.has_links import HasLinks

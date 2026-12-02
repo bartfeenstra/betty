@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.document",
+    "betty.entities.citation",
+    "betty.entities.source",
+    "betty.privacy",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.document import Document, EntityContexts

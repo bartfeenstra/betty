@@ -4,6 +4,14 @@ Entity associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.classtools.class_var",
+    "betty.data",
+    "betty.importlib",
+    "inspect",
+    "pkgutil",
+}
+
 from abc import abstractmethod
 from inspect import signature
 from pkgutil import resolve_name

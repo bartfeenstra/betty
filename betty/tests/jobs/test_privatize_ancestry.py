@@ -1,5 +1,21 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.enrichers.privatizer",
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.load",
+    "betty.privacy",
+    "betty.project",
+    "betty.roles.subject",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.enrichers.privatizer import Privatizer

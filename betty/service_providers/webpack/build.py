@@ -4,6 +4,21 @@ Perform Webpack builds.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty",
+    "betty.document",
+    "betty.file",
+    "betty.hashid",
+    "betty.jinja",
+    "betty.json",
+    "betty.pathlib",
+    "betty.service",
+    "json",
+    "pathlib",
+    "shutil",
+}
+
 from abc import abstractmethod
 from asyncio import gather, to_thread
 from json import dumps, loads

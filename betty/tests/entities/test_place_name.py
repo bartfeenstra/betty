@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.date", "betty.entities.place_name"}
+
 from betty.date import Date
 from betty.entities.place_name import PlaceName
 

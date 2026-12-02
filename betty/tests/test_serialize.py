@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.media_type", "betty.portable", "pytest"}
+
 from typing import override
 
 import pytest

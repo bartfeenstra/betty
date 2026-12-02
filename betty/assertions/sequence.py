@@ -4,6 +4,14 @@ Sequence data assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.type",
+    "betty.exception",
+    "betty.operator",
+    "betty.pipeline",
+    "collections.abc",
+}
+
 from collections.abc import Callable, Sequence
 from typing import Any, overload
 

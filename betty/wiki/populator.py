@@ -4,6 +4,29 @@ Populate ancestries with information from Wikipedia and Wikimedia.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.associations.has_file_references",
+    "betty.associations.has_links",
+    "betty.concurrent",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.link",
+    "betty.entities.place",
+    "betty.functools",
+    "betty.hashid",
+    "betty.locale",
+    "betty.locale.error",
+    "betty.localizables.gettext",
+    "betty.localizables.static",
+    "betty.machine_name",
+    "betty.media_types",
+    "betty.user",
+    "betty.wiki",
+    "betty.wiki.client",
+    "collections",
+}
+
 from asyncio import gather
 from collections import defaultdict
 from typing import TYPE_CHECKING

@@ -4,6 +4,13 @@ Localizers provide a wide range of localization utilities through a single entry
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.concurrent",
+    "betty.gettext",
+    "betty.localized",
+    "betty.localizer.coordinate",
+}
+
 from typing import TYPE_CHECKING, Final, final
 
 from betty.concurrent import Ledger, ThreadSafeLock

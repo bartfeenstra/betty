@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_entity_card",
+    "betty.datas.entity_reference",
+    "betty.document",
+    "betty.entities.person",
+    "betty.test_utils.conftest",
+}
+
 from betty.content_builders.raspberry_mint_entity_card import EntityCard
 from betty.datas.entity_reference import EntityReference
 from betty.document import Document

@@ -4,6 +4,8 @@ Provide a subprocess API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.localizables.gettext", "betty.user"}
+
 import os
 import subprocess
 from asyncio import create_subprocess_exec, create_subprocess_shell

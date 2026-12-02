@@ -1,5 +1,14 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.argparse",
+    "betty.commands.project",
+    "betty.user",
+    "contextlib",
+    "shutil",
+}
+
 import shutil
 from asyncio import gather, to_thread
 from contextlib import suppress

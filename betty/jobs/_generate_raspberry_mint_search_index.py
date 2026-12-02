@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.jobs.generate_www_directory",
+    "betty.service_providers._theme.search",
+}
+
 from typing import TYPE_CHECKING, Final, final, override
 
 from betty.job import Job

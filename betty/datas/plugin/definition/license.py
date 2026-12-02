@@ -4,6 +4,8 @@ License definition data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.freezers.init"}
+
 from typing import TYPE_CHECKING, Any, final, override
 
 from betty.attrs.localizable import new_localizable_attr

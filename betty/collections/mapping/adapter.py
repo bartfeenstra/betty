@@ -4,6 +4,8 @@ Adapters between Betty and Python mappings.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc", "contextlib", "itertools"}
+
 from collections.abc import Iterable, Iterator, Mapping, MutableMapping, Sequence
 from contextlib import suppress
 from itertools import chain

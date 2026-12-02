@@ -1,5 +1,16 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.static",
+    "betty.entity",
+    "betty.exception",
+    "betty.project",
+    "betty.project.generate",
+    "betty.test_utils.entity",
+    "pytest",
+}
+
 from typing import TYPE_CHECKING
 
 import pytest

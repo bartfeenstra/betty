@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.data`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.data", "betty.importlib", "betty.localizer", "typing"}
+
 from typing import Any
 
 import pytest

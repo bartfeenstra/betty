@@ -4,6 +4,15 @@ Locale data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty",
+    "betty.assertions.locale",
+    "betty.locale",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.porters.callback",
+}
+
 from typing import TYPE_CHECKING, final
 
 from babel import Locale

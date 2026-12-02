@@ -4,6 +4,8 @@ Data types to describe events.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizables.markup", "betty.roles.subject"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.associations.has_citations import HasCitations

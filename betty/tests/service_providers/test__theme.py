@@ -1,5 +1,24 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.place",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.project",
+    "betty.roles.subject",
+    "betty.service_providers._theme",
+    "betty.test_utils.associations.has_file_references",
+    "pathlib",
+}
+
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 

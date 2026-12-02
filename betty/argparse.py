@@ -4,6 +4,13 @@ Argparse utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "argparse",
+    "betty.exception",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+}
+
 from argparse import ArgumentParser, ArgumentTypeError
 from typing import TYPE_CHECKING
 

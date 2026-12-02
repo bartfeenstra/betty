@@ -4,6 +4,8 @@ Complex/markup localizables.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localized", "textwrap"}
+
 from abc import ABCMeta, abstractmethod
 from textwrap import indent
 from typing import TYPE_CHECKING, Any, ClassVar, Final, final, override

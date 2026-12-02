@@ -4,6 +4,15 @@ Jobs to privatize ancestries.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.privacy",
+    "betty.entities.person",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.user",
+    "collections",
+}
+
 from collections import defaultdict
 from typing import TYPE_CHECKING, Final, final, override
 

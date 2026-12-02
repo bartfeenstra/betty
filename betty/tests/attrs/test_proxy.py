@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.attrs.proxy",
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.typing",
+    "pytest_mock",
+}
+
 from typing import Any
 
 from pytest_mock import MockerFixture

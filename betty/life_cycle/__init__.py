@@ -4,6 +4,8 @@ Life cycle and resource management.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc", "warnings"}
+
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING, Any, Protocol, Self, final
 from warnings import warn

@@ -4,6 +4,8 @@ Catalogs backed by mappings.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"contextlib"}
+
 from contextlib import suppress
 from typing import TYPE_CHECKING, Any, final, override
 

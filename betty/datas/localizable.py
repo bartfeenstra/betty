@@ -4,6 +4,14 @@ Localizable data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.importlib",
+    "betty.locale",
+    "betty.localizables.gettext",
+    "betty.localized",
+    "betty.portable.error",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.assertions.if_else import assert_if_else

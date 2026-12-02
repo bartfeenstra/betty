@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.renderers.plain_text"}
+
 from betty.renderers.plain_text import PlainText
 
 

@@ -4,6 +4,12 @@ Jobs to populate entities using Wikimedia data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.link",
+    "betty.jobs.populate_link",
+    "betty.service_providers.wiki",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.entities.link import Link

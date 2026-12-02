@@ -4,6 +4,8 @@ The ``localize`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jinja"}
+
 from typing import TYPE_CHECKING, final
 
 from jinja2 import pass_context

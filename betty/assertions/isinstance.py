@@ -4,6 +4,8 @@ Instance check assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions"}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions import _HumanFacingValueError

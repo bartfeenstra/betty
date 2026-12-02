@@ -4,6 +4,8 @@ Plugin definition collection services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.plugin", "betty.services.plugin"}
+
 from typing import final, override
 
 from betty.definition import ResolvableDefinition, resolve_definition

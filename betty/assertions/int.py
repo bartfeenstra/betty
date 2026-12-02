@@ -4,6 +4,8 @@ Integral number assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.number", "betty.assertions.type"}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions.number import _assert_number

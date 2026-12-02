@@ -4,6 +4,8 @@ Porters for records using their fields.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.record", "betty.operator"}
+
 from typing import TYPE_CHECKING, Any, final, override
 
 from betty.assertions.record import Field, assert_record

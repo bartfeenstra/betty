@@ -6,6 +6,8 @@ Portable data can easily be persistent or transmitted across and between systems
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.collections.mapping.dict", "betty.typing", "typing"}
+
 from abc import ABCMeta, abstractmethod
 from typing import Any, Final, TypeGuard
 

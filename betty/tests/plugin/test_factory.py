@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.exception", "betty.plugin.factory", "betty.service"}
+
 from typing import TYPE_CHECKING, Any, Self, final, override
 
 import pytest

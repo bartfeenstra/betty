@@ -4,6 +4,8 @@ Pytest configuration.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.warnings", "collections.abc", "unittest.mock", "warnings"}
+
 from collections.abc import Callable
 from enum import IntEnum
 from inspect import signature

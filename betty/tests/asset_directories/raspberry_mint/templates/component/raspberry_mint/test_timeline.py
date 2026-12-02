@@ -1,3 +1,15 @@
+__lazy_modules__ = {
+    "betty.date",
+    "betty.document",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.privacy",
+    "betty.roles.attendee",
+    "betty.roles.subject",
+    "betty.test_utils.conftest",
+}
+
 from betty.date import Date
 from betty.document import Document, EntityContexts
 from betty.entities.event import Event

@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_timeline",
+    "betty.date",
+    "betty.document",
+    "betty.entities.enclosure",
+    "betty.entities.event",
+    "betty.entities.presence",
+    "betty.roles.subject",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_timeline import Timeline

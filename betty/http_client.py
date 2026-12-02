@@ -4,6 +4,8 @@ The HTTP client API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"aiohttp", "betty.concurrent", "betty.user"}
+
 from typing import TYPE_CHECKING, Final, Self, final
 
 from aiohttp import ClientError

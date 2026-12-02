@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "asyncio",
+    "collections.abc",
+    "pytest_mock",
+    "threading",
+    "unittest.mock",
+}
+
 import asyncio
 import threading
 import time

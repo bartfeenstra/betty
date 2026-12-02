@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.definition.cls"}
+
 from betty.definition.cls import ClsDefinition, OptionalClsDefinition
 
 

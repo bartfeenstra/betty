@@ -1,3 +1,5 @@
+__lazy_modules__ = {"aiohttp", "betty.http_rate_limits", "yarl"}
+
 import pytest
 from aiohttp import ClientRequest
 from yarl import URL

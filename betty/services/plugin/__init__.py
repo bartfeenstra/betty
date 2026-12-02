@@ -4,6 +4,18 @@ Service plugin management.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.classtools.class_var",
+    "betty.definition",
+    "betty.functools",
+    "betty.plugin",
+    "betty.requirements.plugin_service",
+    "betty.typing",
+    "functools",
+    "itertools",
+}
+
 from abc import abstractmethod
 from asyncio import gather
 from collections.abc import Callable, MutableSequence

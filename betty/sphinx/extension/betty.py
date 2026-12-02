@@ -4,6 +4,30 @@ The Betty Sphinx extension.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.app",
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.definition.cls",
+    "betty.definition.human_facing",
+    "betty.definition.ordered",
+    "betty.factory",
+    "betty.functools",
+    "betty.localizer",
+    "betty.machine_name",
+    "betty.project",
+    "betty.services.plugin.discovery",
+    "collections.abc",
+    "docutils",
+    "functools",
+    "pkgutil",
+    "sphinx.util.parsing",
+    "textwrap",
+    "threading",
+    "winuvloop",
+}
+
 from asyncio import gather
 from collections.abc import Callable, Iterable, Mapping, MutableSequence, Sequence
 from functools import cmp_to_key

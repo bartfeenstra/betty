@@ -4,6 +4,8 @@ The ``format_datetime_datetime`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"babel.dates", "betty.jinja"}
+
 from typing import TYPE_CHECKING, final
 
 from babel.dates import format_date

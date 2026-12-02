@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.render",
+    "betty.document",
+    "betty.project",
+}
+
 from betty.content_builder import ContentBuilderManufacturer
 from betty.content_builders.box import Box, BoxConfig
 from betty.content_builders.render import Render, RenderConfig

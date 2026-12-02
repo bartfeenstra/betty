@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.progresses.rich", "pytest_mock", "unittest.mock"}
+
 from unittest.mock import ANY
 
 from pytest_mock import MockerFixture

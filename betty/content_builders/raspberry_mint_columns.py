@@ -4,6 +4,8 @@ The columns content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.content_builders.render", "collections.abc"}
+
 from asyncio import gather
 from collections.abc import Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Self, final, override

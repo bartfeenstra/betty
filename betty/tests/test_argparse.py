@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "argparse",
+    "betty.argparse",
+    "betty.exception",
+    "betty.localizer",
+    "pytest",
+}
+
 from argparse import ArgumentParser, ArgumentTypeError
 
 import pytest

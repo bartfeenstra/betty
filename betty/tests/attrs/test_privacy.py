@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.test_utils.privacy"}
+
 import pytest
 
 from betty.privacy import Privacy

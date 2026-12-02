@@ -4,6 +4,8 @@ Single plugin instance services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.cls", "betty.plugin", "ty_extensions"}
+
 from typing import final, override
 
 from ty_extensions import Intersection

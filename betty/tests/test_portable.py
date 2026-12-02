@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.portable", "collections.abc", "typing"}
+
 import builtins
 import sys
 from collections.abc import Callable

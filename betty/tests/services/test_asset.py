@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.asset_directories", "betty.services.asset"}
+
 from betty.asset_directories import builtin
 from betty.services.asset import HasAssets
 

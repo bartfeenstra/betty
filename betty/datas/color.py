@@ -4,6 +4,16 @@ Color data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty",
+    "betty.assertions.str",
+    "betty.exception",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.porters.callback",
+    "betty.sample",
+}
+
 import re
 from typing import TYPE_CHECKING, Final, final
 

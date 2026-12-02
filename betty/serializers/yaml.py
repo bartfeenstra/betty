@@ -4,6 +4,14 @@ The YAML serializer.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty",
+    "betty.assertions.portable",
+    "betty.localizables.gettext",
+    "betty.typing",
+    "yaml",
+}
+
 from typing import TYPE_CHECKING, final, override
 
 import yaml

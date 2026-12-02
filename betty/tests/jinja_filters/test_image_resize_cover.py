@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "PIL",
+    "betty.job",
+    "betty.media_types",
+    "betty.test_utils.conftest",
+    "collections.abc",
+    "pathlib",
+    "puremagic",
+    "typing",
+}
+
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Final

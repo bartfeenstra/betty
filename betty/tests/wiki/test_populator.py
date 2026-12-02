@@ -1,5 +1,24 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "babel",
+    "betty.copyright_notices.wikipedia_contributors",
+    "betty.entities.link",
+    "betty.entities.place",
+    "betty.entities.source",
+    "betty.entity.collection.pool",
+    "betty.localizer",
+    "betty.media_type",
+    "betty.media_types",
+    "betty.test_utils.entity",
+    "betty.uis.no_op",
+    "betty.wiki.client",
+    "betty.wiki.populator",
+    "geopy",
+    "pathlib",
+    "unittest.mock",
+}
+
 from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, call

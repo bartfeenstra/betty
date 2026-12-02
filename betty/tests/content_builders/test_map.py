@@ -1,3 +1,15 @@
+__lazy_modules__ = {
+    "betty.content_builders.map",
+    "betty.document",
+    "betty.entities.presence",
+    "betty.entity",
+    "betty.roles.subject",
+    "betty.test_utils.conftest",
+    "collections.abc",
+    "geopy",
+    "typing",
+}
+
 from collections.abc import Iterator, Set
 from typing import cast
 

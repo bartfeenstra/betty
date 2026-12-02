@@ -4,6 +4,17 @@ Console user interfaces.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.progresses.no_op",
+    "betty.progresses.rich",
+    "betty.rich",
+    "logging",
+    "rich.console",
+    "rich.markup",
+    "rich.progress",
+    "rich.prompt",
+}
+
 import logging
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Final, TextIO, cast, final, overload, override

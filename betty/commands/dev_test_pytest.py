@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"betty.dirs", "subprocess"}
+
 from os import environ
 from subprocess import CalledProcessError, check_call
 from typing import TYPE_CHECKING, final, override

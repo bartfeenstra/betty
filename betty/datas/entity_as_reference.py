@@ -4,6 +4,8 @@ Data definitions for entities as entity references.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity", "betty.porters.entity_as_reference"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.data import DataDefinition

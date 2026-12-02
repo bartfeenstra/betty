@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.locale", "betty.locale"}
+
 from betty.datas.locale import LocaleDefinition
 from betty.locale import default_locale, default_locale_tag
 

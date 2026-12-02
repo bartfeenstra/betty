@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "babel",
+    "betty.localizables.static",
+    "betty.localized",
+    "betty.localizer",
+}
+
 from babel import Locale
 
 from betty.localizables.static import StaticTranslations

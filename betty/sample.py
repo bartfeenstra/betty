@@ -4,6 +4,8 @@ Samples are used to generate documentation about various parts of Betty.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"itertools"}
+
 from enum import IntEnum, auto
 from itertools import chain
 from typing import TYPE_CHECKING, Final, final

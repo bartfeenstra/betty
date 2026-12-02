@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.roles.subject",
+}
+
 from typing import TYPE_CHECKING, override
 
 import pytest

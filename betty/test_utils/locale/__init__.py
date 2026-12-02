@@ -4,6 +4,14 @@ Test utilities for :py:mod:`betty.locale`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.pathlib",
+    "betty.test_utils",
+    "difflib",
+    "pathlib",
+    "tempfile",
+}
+
 import difflib
 from pathlib import Path
 from tempfile import TemporaryDirectory

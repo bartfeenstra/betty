@@ -4,6 +4,8 @@ Generate a demonstration site.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.load", "betty.project", "contextlib", "shutil"}
+
 from asyncio import to_thread
 from contextlib import suppress
 from shutil import rmtree

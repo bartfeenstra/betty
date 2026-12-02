@@ -1,5 +1,16 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty",
+    "betty.app",
+    "betty.demo.generate",
+    "betty.demo.project",
+    "betty.job",
+    "betty.user",
+    "tempfile",
+}
+
 from asyncio import to_thread
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, final, override

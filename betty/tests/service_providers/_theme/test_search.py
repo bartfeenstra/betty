@@ -1,3 +1,20 @@
+__lazy_modules__ = {
+    "betty.entities.file",
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.entities.place",
+    "betty.entities.place_name",
+    "betty.job",
+    "betty.localizables.static",
+    "betty.localizer",
+    "betty.privacy",
+    "betty.project",
+    "betty.service_providers._theme.search",
+    "betty.service_providers.raspberry_mint",
+    "betty.test_utils.conftest",
+    "collections.abc",
+}
+
 from collections.abc import AsyncIterator
 from pathlib import Path
 

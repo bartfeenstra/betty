@@ -4,6 +4,8 @@ File path assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.path", "betty.error"}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions.path import assert_path

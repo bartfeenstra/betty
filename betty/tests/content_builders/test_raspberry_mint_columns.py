@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.content_builders.render",
+    "betty.document",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.collections.mapping.dict import FrozenDict

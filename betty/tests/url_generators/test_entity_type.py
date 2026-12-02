@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.locale",
+    "betty.media_types",
+    "betty.url_generators.entity_type",
+    "betty.url_generators.path",
+    "typing",
+}
+
 from typing import Any
 
 import pytest

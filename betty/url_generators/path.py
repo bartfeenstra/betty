@@ -4,6 +4,8 @@ Generate URLs for URL paths.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.locale", "urllib.parse"}
+
 from typing import TYPE_CHECKING, Any, Final, Self, TypeGuard, final, override
 from urllib.parse import urlencode
 

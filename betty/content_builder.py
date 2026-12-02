@@ -4,6 +4,8 @@ The content builder API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"markupsafe"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, final
 

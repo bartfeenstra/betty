@@ -1,5 +1,17 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.note",
+    "betty.entity",
+    "betty.media_types",
+    "betty.privacy",
+    "betty.test_utils.associations.has_file_references",
+    "pathlib",
+    "tempfile",
+}
+
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import TYPE_CHECKING, cast, override

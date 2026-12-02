@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.asset_directories",
+    "betty.project",
+    "betty.test_utils.conftest",
+    "collections.abc",
+    "jinja2",
+}
+
 from collections.abc import AsyncGenerator
 
 import pytest

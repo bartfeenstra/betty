@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.service_provider",
+    "betty.service_providers.raspberry_mint",
+    "collections.abc",
+}
+
 from collections.abc import Iterable
 from typing import override
 

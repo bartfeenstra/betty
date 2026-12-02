@@ -4,6 +4,21 @@ Provide the Raspberry Mint theme.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.collection.mapping",
+    "betty.content_builders.render",
+    "betty.dirs",
+    "betty.entity",
+    "betty.exception",
+    "betty.jobs._generate_raspberry_mint_search_index",
+    "betty.jobs.generate_logo",
+    "betty.localizables.markup",
+    "betty.operator",
+    "collections",
+    "collections.abc",
+}
+
 from asyncio import gather
 from collections import defaultdict
 from collections.abc import Iterable, Sequence

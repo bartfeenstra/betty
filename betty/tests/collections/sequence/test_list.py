@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.collections.sequence.list"}
+
 from betty.collections.sequence.list import List
 
 

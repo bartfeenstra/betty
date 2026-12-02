@@ -4,6 +4,14 @@ Object attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.classtools.class_var",
+    "betty.classtools.init",
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "typing",
+}
+
 from typing import Any, Final, Never
 
 from betty.classtools.class_var import ClassVars

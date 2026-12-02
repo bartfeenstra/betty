@@ -4,6 +4,14 @@ The incomplete translation warning content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.concurrent",
+    "betty.dirs",
+    "betty.file",
+    "betty.locale",
+    "polib",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from polib import pofile

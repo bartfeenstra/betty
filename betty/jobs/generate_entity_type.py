@@ -4,6 +4,13 @@ Jobs to generate artifacts for entity types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.definition",
+    "betty.jobs.generate_www_directory",
+    "pathlib",
+}
+
 from asyncio import gather, to_thread
 from pathlib import Path
 from typing import TYPE_CHECKING, final, override

@@ -4,6 +4,12 @@ Ordered definition data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.datas.aggregate.record.object",
+    "betty.definition.id",
+    "betty.definition.ordered",
+}
+
 from operator import not_
 from typing import TYPE_CHECKING, Any
 

@@ -4,6 +4,8 @@ Entity type URL generators.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition", "betty.string"}
+
 from typing import TYPE_CHECKING, Any, TypeGuard, final, override
 
 from betty.definition import resolve_definition

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.typing", "typing"}
+
 from typing import Any
 
 import pytest

@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entity",
+    "betty.test_utils.entity",
+    "betty.test_utils.locale.localizable",
+}
+
 from betty.entity import Entity, EntityDefinition, resolve
 from betty.test_utils.entity import DummyEntityOne
 from betty.test_utils.locale.localizable import dummy_countable_localizable

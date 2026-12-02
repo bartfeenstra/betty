@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.localizables.static", "betty.test_utils.conftest"}
+
 from betty.localizables.static import StaticTranslations
 from betty.test_utils.conftest import AssertJinja
 

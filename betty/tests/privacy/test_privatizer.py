@@ -1,5 +1,23 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.date",
+    "betty.entities.citation",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.event_types.marriage",
+    "betty.privacy.privatizer",
+    "betty.project",
+    "betty.roles.subject",
+    "betty.test_utils.user.ui",
+    "datetime",
+}
+
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 

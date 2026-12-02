@@ -4,6 +4,18 @@ A web server using Python's HTTP server.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.localizables.gettext",
+    "betty.user",
+    "contextlib",
+    "io",
+    "pathlib",
+    "shutil",
+    "tempfile",
+    "threading",
+}
+
 import contextlib
 import threading
 from asyncio import to_thread

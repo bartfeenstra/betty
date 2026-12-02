@@ -4,6 +4,8 @@ Integer data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.int", "betty.porters.callback"}
+
 from typing import TYPE_CHECKING, final
 
 from betty.assertions.int import assert_int

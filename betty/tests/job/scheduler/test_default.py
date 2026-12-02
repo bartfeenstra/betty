@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.job",
+    "betty.job.scheduler.default",
+    "betty.jobs.no_op",
+    "betty.uis.no_op",
+}
+
 from typing import TYPE_CHECKING, override
 
 import pytest

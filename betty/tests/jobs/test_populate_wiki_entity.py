@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.entities.link",
+    "betty.jobs.populate_link",
+    "betty.jobs.populate_wiki_entity",
+    "betty.localizer",
+    "betty.project",
+    "betty.service_providers.wiki",
+    "betty.test_utils.conftest",
+    "betty.test_utils.entity",
+    "betty.test_utils.job",
+    "pytest_mock",
+}
+
 from pytest_mock import MockerFixture
 
 from betty.entities.link import Link

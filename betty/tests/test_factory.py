@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.service", "betty.typing"}
+
 from typing import Any, Self, override
 
 import pytest

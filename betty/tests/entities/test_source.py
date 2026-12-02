@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entities.source", "betty.entity", "betty.privacy"}
+
 from typing import TYPE_CHECKING, cast, override
 
 import pytest

@@ -4,6 +4,13 @@ File system path assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.if_else",
+    "betty.assertions.isinstance",
+    "betty.assertions.str",
+    "pathlib",
+}
+
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 

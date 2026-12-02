@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.locale.error"}
+
 from betty.locale.error import InvalidLocale, UnknownLocale
 
 

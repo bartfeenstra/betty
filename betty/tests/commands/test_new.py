@@ -1,3 +1,20 @@
+__lazy_modules__ = {
+    "babel",
+    "betty.commands.new",
+    "betty.data",
+    "betty.loaders.gramps",
+    "betty.locale",
+    "betty.localizer",
+    "betty.plugin.factory",
+    "betty.portable.file",
+    "betty.project",
+    "betty.serializers.json",
+    "betty.test_utils.conftest",
+    "betty.test_utils.console",
+    "betty.test_utils.user.ui",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from babel import Locale

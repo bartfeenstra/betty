@@ -4,6 +4,13 @@ Conditional assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.localizable",
+    "betty.localizables.markup",
+    "betty.pipeline",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions import _HumanFacingValueError

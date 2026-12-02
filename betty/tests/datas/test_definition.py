@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.definition"}
+
 from betty.datas.definition import DefinitionConfigDefinition
 
 

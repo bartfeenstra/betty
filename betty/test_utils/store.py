@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.store`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.store", "betty.test_utils", "pytest"}
+
 from typing import TYPE_CHECKING
 
 import pytest

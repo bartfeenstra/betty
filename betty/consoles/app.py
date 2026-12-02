@@ -4,6 +4,8 @@ Betty's primary application console.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty", "betty.app", "pathlib", "winuvloop"}
+
 import sys
 from asyncio import gather
 from pathlib import Path

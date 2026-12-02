@@ -1,3 +1,19 @@
+__lazy_modules__ = {
+    "aiohttp",
+    "aioresponses",
+    "betty.definition.discover",
+    "betty.license",
+    "betty.licenses.spdx",
+    "betty.service",
+    "betty.stores.file",
+    "betty.test_utils.conftest",
+    "betty.test_utils.user.ui",
+    "io",
+    "json",
+    "pathlib",
+    "tarfile",
+}
+
 import tarfile
 from io import BytesIO
 from json import dumps

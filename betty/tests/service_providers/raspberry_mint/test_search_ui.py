@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.entities.person",
+    "betty.entities.person_name",
+    "betty.project",
+    "betty.project.generate",
+    "betty.server",
+    "betty.servers",
+    "betty.service_providers.raspberry_mint",
+    "collections.abc",
+    "playwright.async_api",
+    "typing",
+}
+
 from collections.abc import AsyncIterator
 from typing import Final
 

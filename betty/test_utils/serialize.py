@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.serialize`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.serialize", "betty.test_utils"}
+
 from typing import TYPE_CHECKING
 
 import pytest

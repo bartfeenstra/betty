@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_see_also",
+    "betty.document",
+    "betty.entities.link",
+    "betty.entities.person",
+    "betty.test_utils.conftest",
+}
+
 from betty.content_builders.raspberry_mint_see_also import SeeAlso
 from betty.document import Document
 from betty.entities.link import Link

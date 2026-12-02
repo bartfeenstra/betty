@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.ordered", "betty.machine_name"}
+
 from betty.definition.ordered import OrderedDefinition
 from betty.machine_name import MachineName
 

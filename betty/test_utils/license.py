@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.license`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.license", "betty.localizer", "betty.test_utils"}
+
 import pytest
 
 from betty.license import License

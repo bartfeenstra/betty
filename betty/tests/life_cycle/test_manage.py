@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.life_cycle", "betty.life_cycle.manage"}
+
 import pytest
 
 from betty.life_cycle import (

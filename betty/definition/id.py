@@ -4,6 +4,8 @@ Definitions with IDs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.machine_name", "typing"}
+
 from typing import Any, Final
 
 from betty.definition import Definition, ResolvableDefinition, resolve_definition

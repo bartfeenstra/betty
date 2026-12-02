@@ -4,6 +4,8 @@ Tools to cooperatively initialize objects.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"functools"}
+
 from functools import wraps
 from typing import Any, Literal, final, override
 

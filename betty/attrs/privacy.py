@@ -4,6 +4,12 @@ Privacy attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.datas.enum",
+    "betty.localizables.gettext",
+}
+
 from typing import Any, Literal, final
 
 from betty.attrs.owner import OwnerAttr

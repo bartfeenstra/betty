@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.to_one",
+    "betty.entities.file",
+    "betty.entities.file_reference",
+    "betty.test_utils.associations.has_file_references",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from betty.associations.to_one import Placeholder

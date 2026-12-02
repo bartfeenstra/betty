@@ -4,6 +4,8 @@ Data types describing persons.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.functools"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.associations.has_citations import HasCitations

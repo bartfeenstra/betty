@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "betty.entity",
+    "betty.jobs.generate_entity",
+    "betty.jobs.generate_entity_html",
+    "betty.jobs.generate_entity_type",
+    "betty.jobs.generate_www_directory",
+    "betty.project",
+    "betty.test_utils.jinja",
+    "betty.test_utils.job",
+}
+
 import pytest
 
 from betty.entities.citation import Citation

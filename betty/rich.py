@@ -4,6 +4,8 @@ Rich integration.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"rich.style"}
+
 from rich.style import Style
 from rich.theme import Theme as RichTheme
 

@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.file",
+    "betty.exception",
+    "pathlib",
+    "pytest",
+    "tempfile",
+}
+
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 

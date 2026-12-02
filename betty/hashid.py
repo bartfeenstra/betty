@@ -6,6 +6,8 @@ This module MUST NOT be used for security purposes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.file", "hashlib"}
+
 from asyncio import to_thread
 from hashlib import md5
 from os import stat

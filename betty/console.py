@@ -4,6 +4,19 @@ The console API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "argparse",
+    "asyncio",
+    "betty",
+    "betty.exception",
+    "betty.sys",
+    "betty.user",
+    "betty.user.logging",
+    "betty.user.ui",
+    "functools",
+    "rich_argparse",
+}
+
 from abc import ABCMeta, abstractmethod
 from argparse import (
     SUPPRESS,

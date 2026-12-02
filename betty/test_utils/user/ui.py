@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.user.ui`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.progresses.no_op", "collections", "logging"}
+
 import logging
 import sys
 from collections import defaultdict

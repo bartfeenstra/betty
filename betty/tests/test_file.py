@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.file", "pathlib"}
+
 from pathlib import Path
 
 from betty.file import read, write

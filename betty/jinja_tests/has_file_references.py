@@ -4,6 +4,8 @@ The has file references test.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.associations.has_file_references"}
+
 from typing import Any, final
 
 from betty.associations.has_file_references import (

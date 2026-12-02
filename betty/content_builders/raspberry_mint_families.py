@@ -4,6 +4,8 @@ The families content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entities.person", "betty.service_providers._theme"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import raspberry_mint

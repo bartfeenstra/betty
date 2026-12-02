@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.importlib",
+    "betty.plugin.error",
+    "betty.plugin.repo",
+    "betty.service",
+    "betty.string",
+    "betty.test_utils.plugin",
+    "importlib.metadata",
+}
+
 from importlib.metadata import EntryPoint, EntryPoints
 from typing import TYPE_CHECKING
 

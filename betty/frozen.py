@@ -6,6 +6,8 @@ This API provides tools to build cooperative and conditional (im)mutability.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.importlib"}
+
 from abc import ABCMeta, abstractmethod
 from enum import Enum
 from pathlib import Path

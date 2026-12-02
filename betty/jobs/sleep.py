@@ -4,6 +4,8 @@ Jobs that sleep.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio"}
+
 import asyncio
 from typing import TYPE_CHECKING, Final, final, override
 

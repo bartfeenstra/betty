@@ -4,6 +4,8 @@ Plugin discovery services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition.id", "importlib"}
+
 from importlib import metadata
 from typing import TYPE_CHECKING, Any, override
 

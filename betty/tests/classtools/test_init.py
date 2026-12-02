@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.importlib", "pytest"}
+
 from typing import Any, override
 
 import pytest

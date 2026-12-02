@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.datas.str", "betty.exception", "pytest"}
+
 import pytest
 
 from betty.datas.str import StrDefinition

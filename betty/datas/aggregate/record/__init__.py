@@ -4,6 +4,8 @@ Record data types.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.operator", "betty.portable.error"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Any, Final, Protocol, Self, final
 

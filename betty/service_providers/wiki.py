@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.copyright_notices.wikipedia_contributors",
+    "betty.wiki",
+    "betty.wiki.client",
+}
+
 from asyncio import gather
 from typing import Self, final, override
 

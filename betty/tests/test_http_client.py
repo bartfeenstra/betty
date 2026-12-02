@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "aiohttp",
+    "asyncio",
+    "betty.test_utils.user.ui",
+    "betty.user",
+    "collections.abc",
+    "typing",
+    "unittest.mock",
+    "yarl",
+}
+
 import time
 from asyncio import gather
 from collections.abc import AsyncIterator, Awaitable, Callable, Sequence

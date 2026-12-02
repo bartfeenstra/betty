@@ -6,6 +6,18 @@ The contents of this file should eventually be stabilized and moved to more spec
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.date",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.functools",
+    "betty.roles.subject",
+    "collections",
+}
+
 from collections import defaultdict
 from typing import TYPE_CHECKING, cast
 

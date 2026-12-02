@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.data",
+    "betty.datas.aggregate.collection.mapping",
+    "betty.datas.str",
+    "betty.portable.error",
+    "collections.abc",
+}
+
 from collections.abc import Mapping
 
 import pytest

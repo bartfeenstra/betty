@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.string"}
+
 import pytest
 
 from betty.string import (

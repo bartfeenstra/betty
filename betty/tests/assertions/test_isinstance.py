@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.isinstance", "betty.exception", "pytest"}
+
 import pytest
 
 from betty.assertions.isinstance import assert_isinstance

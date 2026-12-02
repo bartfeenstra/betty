@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jobs.populate_wiki_entity"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.attrs.owner import OwnerAttr

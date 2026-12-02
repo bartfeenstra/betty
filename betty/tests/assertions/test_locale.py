@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.assertions.locale", "betty.exception", "typing"}
+
 from typing import Any
 
 import pytest

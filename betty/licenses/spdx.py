@@ -4,6 +4,24 @@ SPDX licenses.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aiohttp",
+    "asyncio",
+    "betty.exception",
+    "betty.file",
+    "betty.freezers.init",
+    "betty.license",
+    "betty.localizables.gettext",
+    "betty.machine_name",
+    "betty.project",
+    "betty.service_providers.spdx",
+    "betty.user",
+    "collections.abc",
+    "io",
+    "json",
+    "tarfile",
+}
+
 import re
 import tarfile
 from asyncio import gather, to_thread

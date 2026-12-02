@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.project",
+    "betty.project.generate",
+    "betty.service_provider",
+    "betty.service_providers.maps",
+    "betty.test_utils.conftest",
+    "collections.abc",
+}
+
 from collections.abc import Iterable
 from typing import override
 

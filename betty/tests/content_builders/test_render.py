@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.document",
+    "betty.localizer",
+    "betty.render",
+    "betty.renderers.plain_text",
+}
+
 import pytest
 
 from betty.content_builders.render import Render, RenderConfig

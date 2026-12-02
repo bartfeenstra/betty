@@ -1,3 +1,16 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.commands.serve",
+    "betty.console",
+    "betty.file",
+    "betty.project",
+    "betty.servers.no_op",
+    "betty.test_utils.console",
+    "json",
+    "pathlib",
+    "pytest_mock",
+}
+
 from json import dumps
 from pathlib import Path
 

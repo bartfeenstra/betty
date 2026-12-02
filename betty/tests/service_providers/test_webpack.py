@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.file",
+    "betty.project",
+    "betty.project.generate",
+    "betty.service_providers.webpack",
+    "betty.test_utils.conftest",
+    "pathlib",
+    "pytest_mock",
+}
+
 from pathlib import Path
 
 from pytest_mock import MockerFixture

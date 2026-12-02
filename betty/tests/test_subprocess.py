@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "asyncio.subprocess",
+    "betty.file",
+    "betty.subprocess",
+    "betty.test_utils.user.ui",
+    "betty.user",
+    "pathlib",
+    "shutil",
+}
+
 from asyncio.subprocess import Process
 from pathlib import Path
 from shutil import which

@@ -1,5 +1,7 @@
 from __future__ import annotations  # noqa: D100
 
+__lazy_modules__ = {"pathlib", "subprocess", "tempfile"}
+
 import sys
 from pathlib import Path
 from subprocess import CalledProcessError, check_call, check_output

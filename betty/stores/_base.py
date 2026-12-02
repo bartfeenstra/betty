@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.concurrent", "datetime", "functools"}
+
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime

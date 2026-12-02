@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.localizables.static",
+    "betty.localized",
+    "betty.localizer",
+    "pytest",
+}
+
 from typing import override
 
 import pytest

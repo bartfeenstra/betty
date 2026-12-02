@@ -4,6 +4,8 @@ Test utilities for :py:mod:`betty.console`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty", "betty.importlib", "betty.uis.no_op", "contextlib", "io"}
+
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from io import StringIO

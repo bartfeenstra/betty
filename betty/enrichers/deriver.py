@@ -4,6 +4,8 @@ Expand an ancestry by deriving additional data from existing data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jobs.derive_ancestry"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.factory import Manufacturable

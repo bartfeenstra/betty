@@ -6,6 +6,8 @@ This module is internal.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty", "betty.localizables.gettext", "betty.localizables.markup"}
+
 import sys
 from typing import TYPE_CHECKING, final
 

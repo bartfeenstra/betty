@@ -4,6 +4,8 @@ Provide utilities for running jobs concurrently.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.progresses.no_op", "betty.stores.memory", "datetime", "uuid"}
+
 from abc import ABCMeta, abstractmethod
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Final, final

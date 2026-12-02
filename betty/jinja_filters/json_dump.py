@@ -4,6 +4,8 @@ The ``json_dump`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"json"}
+
 import json as stdjson
 from typing import Any, final
 

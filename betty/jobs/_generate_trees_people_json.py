@@ -1,5 +1,14 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio",
+    "betty.entities.person",
+    "betty.file",
+    "betty.jobs.generate_www_directory",
+    "betty.media_types",
+    "json",
+}
+
 import json
 from asyncio import gather
 from typing import TYPE_CHECKING, final, override

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.localizer", "betty.portable", "betty.typing"}
+
 from typing import override
 
 from betty.datas.aggregate.record.object import ObjectDefinition

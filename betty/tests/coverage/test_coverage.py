@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"_ast", "ast", "betty.dirs", "collections.abc", "importlib"}
+
 from _ast import Constant, Expr
 from ast import iter_child_nodes, parse
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -109,6 +111,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     "betty/commands/dev_profile_demo.py": MissingReason.DEVELOPMENT,
     "betty/commands/dev_test_build_package.py": MissingReason.DEVELOPMENT,
     "betty/commands/dev_test_eslint.py": MissingReason.DEVELOPMENT,
+    "betty/commands/dev_test_flake8_lazy.py": MissingReason.DEVELOPMENT,
     "betty/commands/dev_test_pytest.py": MissingReason.DEVELOPMENT,
     "betty/commands/dev_test_ruff.py": MissingReason.DEVELOPMENT,
     "betty/commands/dev_test_slotscheck.py": MissingReason.DEVELOPMENT,

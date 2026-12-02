@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.association", "betty.collections.to_many", "pytest"}
+
 import pytest
 
 from betty.association import UnresolvedAssociate

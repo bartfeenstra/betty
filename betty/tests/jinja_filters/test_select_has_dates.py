@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.test_utils.conftest", "collections.abc"}
+
 from collections.abc import MutableMapping
 from typing import Any, override
 

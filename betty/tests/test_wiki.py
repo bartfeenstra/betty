@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.link",
+    "betty.localizables.static",
+    "betty.localizer",
+    "betty.wiki",
+}
+
 from typing import TYPE_CHECKING, Final
 
 import pytest

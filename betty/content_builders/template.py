@@ -4,6 +4,8 @@ Tools to build content plugins that render templates.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"collections.abc"}
+
 from abc import abstractmethod
 from collections.abc import Iterable, Mapping, MutableSequence
 from typing import TYPE_CHECKING, Any, final, override

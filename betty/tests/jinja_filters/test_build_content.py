@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.content_builder",
+    "betty.plugin.factory",
+    "betty.test_utils.conftest",
+    "collections.abc",
+}
+
 from collections.abc import Iterable
 
 import pytest

@@ -4,6 +4,8 @@ Data types for people's presences at events.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.privacy.resolve"}
+
 from typing import TYPE_CHECKING, final, override
 
 from betty.associations.to_one import ToOne, ToOneAssociate

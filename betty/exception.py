@@ -4,6 +4,12 @@ Provide exception handling utilities.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.localizables.markup",
+    "betty.localizer",
+    "betty.user.location",
+}
+
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Never, override
 

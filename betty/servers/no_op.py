@@ -4,6 +4,8 @@ Servers that do nothing.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.test_utils.user.ui"}
+
 from typing import Any, final, override
 
 from betty.server import Server

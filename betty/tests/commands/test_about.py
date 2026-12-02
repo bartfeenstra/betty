@@ -1,3 +1,14 @@
+__lazy_modules__ = {
+    "betty.commands.about",
+    "betty.file",
+    "betty.project",
+    "betty.test_utils.conftest",
+    "betty.test_utils.console",
+    "betty.uis.console",
+    "json",
+    "pathlib",
+}
+
 from json import dumps
 from pathlib import Path
 

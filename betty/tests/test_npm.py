@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.npm",
+    "betty.uis.no_op",
+    "pathlib",
+    "pytest",
+    "pytest_mock",
+    "subprocess",
+}
+
 from pathlib import Path
 from subprocess import CalledProcessError
 

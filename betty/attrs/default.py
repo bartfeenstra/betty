@@ -4,6 +4,14 @@ Attributes with default values.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.classtools.init",
+    "betty.data",
+    "betty.datas.aggregate.record",
+    "betty.porters.omit_field",
+    "inspect",
+}
+
 from inspect import signature
 from typing import TYPE_CHECKING, final, override
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.date", "betty.porters.date"}
+
 from betty.date import Date, DateRange
 from betty.porters.date import AnyDatePorter
 

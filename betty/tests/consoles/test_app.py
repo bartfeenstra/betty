@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "asyncio",
+    "betty.consoles.app",
+    "betty.test_utils.conftest",
+    "pytest_mock",
+}
+
 from asyncio import to_thread
 
 import pytest

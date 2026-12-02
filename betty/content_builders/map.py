@@ -4,6 +4,12 @@ The map content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.place",
+}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import maps

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.html.attributes", "inspect"}
+
 from inspect import getmembers
 
 from betty.html.attributes import Attributes, _Attribute, _AttributesKwargs

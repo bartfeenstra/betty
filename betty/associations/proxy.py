@@ -4,6 +4,8 @@ Proxy associations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.data", "betty.entity"}
+
 from typing import TYPE_CHECKING, Any, TypeGuard, override
 
 from betty.association import Associate, AssociateResolver, Association, HasAssociations

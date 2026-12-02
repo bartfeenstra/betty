@@ -4,6 +4,8 @@ Keyed plugin definitions services.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.plugin"}
+
 from typing import final
 
 from betty.definition import ResolvableDefinition

@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "aioresponses",
+    "betty.app",
+    "betty.copyright_notice",
+    "betty.copyright_notices.wikipedia_contributors",
+    "betty.localizer",
+    "json",
+}
+
 from json import dumps
 from typing import override
 

@@ -4,6 +4,8 @@ Provide the HTML API, for generating HTML pages.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"markupsafe"}
+
 import re
 
 from markupsafe import escape

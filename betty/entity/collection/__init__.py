@@ -4,6 +4,8 @@ Entity collections.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.entity", "betty.functools"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Any
 

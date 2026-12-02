@@ -1,3 +1,10 @@
+__lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_enclosures",
+    "betty.document",
+    "betty.entities.enclosure",
+    "betty.test_utils.conftest",
+}
+
 import pytest
 
 from betty.content_builders.raspberry_mint_enclosures import Enclosures

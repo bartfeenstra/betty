@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.entities.event", "betty.test_utils.conftest"}
+
 from betty.entities.event import Event
 from betty.test_utils.conftest import AssertJinja
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.collections.mapping.dict"}
+
 from betty.collections.mapping.dict import Dict, FrozenDict
 
 

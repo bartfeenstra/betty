@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.privacy.resolve"}
+
 from typing import TYPE_CHECKING
 
 import pytest

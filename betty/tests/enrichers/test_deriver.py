@@ -1,5 +1,20 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.date",
+    "betty.enrichers.deriver",
+    "betty.entities.event",
+    "betty.entities.person",
+    "betty.entities.presence",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.event_types.residence",
+    "betty.load",
+    "betty.project",
+    "betty.roles.subject",
+    "betty.test_utils.entity",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.date import Date, DateRange

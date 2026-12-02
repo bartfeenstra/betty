@@ -4,6 +4,12 @@ Localizable attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.owner",
+    "betty.datas.aggregate.record",
+    "betty.datas.localizable",
+}
+
 from typing import TYPE_CHECKING
 
 from betty.attrs.owner import OwnerAttr

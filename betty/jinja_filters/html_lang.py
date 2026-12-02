@@ -4,6 +4,8 @@ The ``html_lang`` Jinja filter.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.jinja", "betty.locale", "betty.localized", "markupsafe"}
+
 from typing import TYPE_CHECKING, Final, final
 
 from jinja2 import pass_context

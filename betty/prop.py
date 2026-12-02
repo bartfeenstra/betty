@@ -4,6 +4,8 @@ The property API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.classtools.class_var"}
+
 from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Any, Final, Never, Self, final, overload
 

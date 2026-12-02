@@ -4,6 +4,8 @@ The citations content plugin.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.associations.has_citations"}
+
 from typing import TYPE_CHECKING, Self, final, override
 
 from betty.asset_directories import raspberry_mint

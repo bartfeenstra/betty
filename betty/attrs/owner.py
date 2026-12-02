@@ -4,6 +4,12 @@ Attributes that store data in owner instance attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.classtools.init",
+    "betty.datas.aggregate.collection",
+    "collections.abc",
+}
+
 from collections.abc import Callable, Collection, Iterable
 from typing import TYPE_CHECKING, Any, Final, final, override
 

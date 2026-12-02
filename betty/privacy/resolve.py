@@ -4,6 +4,8 @@ Resolve privacies.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.privacy"}
+
 from typing import TYPE_CHECKING
 
 from betty.privacy import Privacy

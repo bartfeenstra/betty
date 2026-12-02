@@ -1,5 +1,37 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "asyncio.subprocess",
+    "betty.copyright_notices.public_domain",
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.file",
+    "betty.entities.note",
+    "betty.entities.person",
+    "betty.entities.place",
+    "betty.entities.source",
+    "betty.entity.collection.pool",
+    "betty.event_types.birth",
+    "betty.event_types.death",
+    "betty.genders.non_binary",
+    "betty.genders.woman",
+    "betty.gramps",
+    "betty.licenses.public_domain",
+    "betty.localizer",
+    "betty.media_type",
+    "betty.place_types.city",
+    "betty.project",
+    "betty.roles.subject",
+    "betty.subprocess",
+    "betty.test_utils.user.ui",
+    "betty.typing",
+    "betty.user",
+    "gzip",
+    "pathlib",
+    "tarfile",
+    "unittest.mock",
+}
+
 import gzip
 import tarfile
 from asyncio.subprocess import Process

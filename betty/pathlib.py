@@ -4,6 +4,8 @@ File path tools.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"pathlib"}
+
 from os import PathLike
 from pathlib import Path
 

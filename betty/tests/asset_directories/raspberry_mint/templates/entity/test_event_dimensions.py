@@ -1,3 +1,15 @@
+__lazy_modules__ = {
+    "betty.date",
+    "betty.document",
+    "betty.entities.citation",
+    "betty.entities.event",
+    "betty.entities.place",
+    "betty.entities.place_name",
+    "betty.entities.source",
+    "betty.event_types.birth",
+    "betty.test_utils.conftest",
+}
+
 from betty.date import Date
 from betty.document import Document, EntityContexts
 from betty.entities.citation import Citation

@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.content_builders.tree",
+    "betty.document",
+    "betty.entities.person",
+    "betty.entity",
+    "betty.test_utils.conftest",
+    "collections.abc",
+}
+
 from collections.abc import Set
 
 import pytest

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.portable", "betty.porters.proxy", "pytest_mock"}
+
 from pytest_mock import MockerFixture
 
 from betty.portable import Porter

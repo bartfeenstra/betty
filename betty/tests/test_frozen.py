@@ -1,3 +1,5 @@
+__lazy_modules__ = {"pytest_mock"}
+
 from typing import Any, override
 
 import pytest

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.localizer"}
+
 from typing import TYPE_CHECKING, cast
 
 import pytest

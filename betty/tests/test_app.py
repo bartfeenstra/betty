@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"babel", "betty.test_utils.user.ui", "json"}
+
 from json import dumps
 from typing import TYPE_CHECKING
 

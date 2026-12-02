@@ -1,3 +1,12 @@
+__lazy_modules__ = {
+    "betty.jobs.generate_sitemap",
+    "betty.jobs.generate_www_directory",
+    "betty.project",
+    "betty.test_utils.job",
+    "lxml",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from lxml import etree

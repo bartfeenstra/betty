@@ -1,3 +1,11 @@
+__lazy_modules__ = {
+    "betty.media_type",
+    "betty.url_generators.localized_path_url",
+    "betty.url_generators.path",
+    "collections.abc",
+    "typing",
+}
+
 from collections.abc import Sequence
 from typing import Any, Final
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.freezers.init", "betty.frozen", "pytest", "typing"}
+
 from typing import override
 
 import pytest

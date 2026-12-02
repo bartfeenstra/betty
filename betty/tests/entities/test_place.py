@@ -1,5 +1,16 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.associations.to_one",
+    "betty.entities.enclosure",
+    "betty.entities.event",
+    "betty.entities.place",
+    "betty.entities.place_name",
+    "betty.entity",
+    "betty.place_types.hamlet",
+    "geopy",
+}
+
 from typing import TYPE_CHECKING, cast, override
 
 import pytest

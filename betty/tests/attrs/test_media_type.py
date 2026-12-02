@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.attrs.media_type",
+    "betty.classtools.init",
+    "betty.media_type",
+}
+
 from betty.attrs.media_type import HasMediaType, new_media_type_attr
 from betty.classtools.init import Init
 from betty.media_type import MediaType, MediaTypeDefinition

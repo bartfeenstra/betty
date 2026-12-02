@@ -4,6 +4,18 @@ Integrate the user API with Python's :py:mod:`logging`.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "_asyncio",
+    "_queue",
+    "asyncio",
+    "betty.functools",
+    "collections.abc",
+    "contextlib",
+    "functools",
+    "queue",
+    "threading",
+}
+
 import contextlib
 import logging
 import threading

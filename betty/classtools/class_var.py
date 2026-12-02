@@ -4,6 +4,8 @@ The class variable API.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.importlib", "inspect"}
+
 from inspect import getmembers
 from typing import Any, Final, Self, final
 

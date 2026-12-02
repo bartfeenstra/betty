@@ -4,6 +4,8 @@ Jobs to publish :py:class:`betty.entities.file.File`'s files.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"asyncio", "betty.jobs.generate_entity", "shutil", "urllib.parse"}
+
 from asyncio import gather, to_thread
 from shutil import copyfile
 from typing import TYPE_CHECKING, Final, final, override

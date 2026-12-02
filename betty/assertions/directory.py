@@ -4,6 +4,13 @@ Directory path assertions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions",
+    "betty.assertions.path",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+}
+
 from typing import TYPE_CHECKING, Any
 
 from betty.assertions import _HumanFacingValueError

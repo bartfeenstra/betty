@@ -4,6 +4,13 @@ Optional attributes.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.classtools.init",
+    "betty.datas.aggregate.record",
+    "betty.datas.optional",
+    "betty.porters.omit_field",
+}
+
 from abc import abstractmethod
 from typing import final, override
 

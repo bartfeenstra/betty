@@ -4,6 +4,12 @@ Jobs to generate sitemaps.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.file",
+    "betty.jobs.generate_www_directory",
+    "betty.media_types",
+}
+
 from typing import TYPE_CHECKING, Final, final, override
 
 from betty.file import write

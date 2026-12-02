@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.data",
+    "betty.portable.error",
+    "betty.porters.callback",
+    "betty.sample",
+    "pytest",
+}
+
 import pytest
 
 from betty.data import Data, DataDefinition, resolve_data_definition

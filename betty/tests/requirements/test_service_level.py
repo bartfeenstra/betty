@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.requirement", "betty.requirements.service_level", "pytest"}
+
 import pytest
 
 from betty.requirement import UnmetRequirement

@@ -1,3 +1,13 @@
+__lazy_modules__ = {
+    "betty.app",
+    "betty.localizer",
+    "betty.portable.file",
+    "betty.project",
+    "betty.project.new",
+    "betty.serializers.json",
+    "pathlib",
+}
+
 from pathlib import Path
 
 from betty.app import App

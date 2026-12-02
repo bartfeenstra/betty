@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.job.scheduler"}
+
 from betty.job.scheduler import (
     CyclicDependencyError,
     DuplicateJobError,

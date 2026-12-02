@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.definition", "betty.test_utils.plugin"}
+
 from betty.definition import (
     Definition,
     DefinitionClassVar,

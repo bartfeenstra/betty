@@ -4,6 +4,15 @@ Jobs to populate links.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "aiohttp",
+    "asyncio",
+    "betty.localizables.static",
+    "betty.media_type",
+    "collections",
+    "lxml.html",
+}
+
 from asyncio import gather
 from collections import defaultdict
 from dataclasses import dataclass

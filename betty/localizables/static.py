@@ -4,6 +4,17 @@ Static translations.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.assertions.len",
+    "betty.collections.mapping.dict",
+    "betty.exception",
+    "betty.locale",
+    "betty.localizables.gettext",
+    "betty.localizables.markup",
+    "betty.localized",
+    "betty.operator",
+}
+
 from typing import TYPE_CHECKING, Final, Self, final, override
 
 from betty.assertions.len import assert_len

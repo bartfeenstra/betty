@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.html.js"}
+
 from betty.html.js import JsResourceDefinition
 
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.collections.catalog.mapping", "betty.pipeline"}
+
 from betty.collections.catalog.mapping import MappingCatalog, MutableMappingCatalog
 from betty.pipeline import pipe
 

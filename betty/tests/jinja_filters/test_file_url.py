@@ -1,3 +1,5 @@
+__lazy_modules__ = {"betty.entities.file", "betty.test_utils.conftest"}
+
 import pytest
 
 from betty.entities.file import File

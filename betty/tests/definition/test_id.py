@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "betty.definition.id",
+    "betty.machine_name",
+    "betty.test_utils.plugin",
+}
+
 from betty.definition.id import IdentifiableDefinition, resolve_id
 from betty.machine_name import MachineName
 from betty.test_utils.plugin import DummyPluginOne
