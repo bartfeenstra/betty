@@ -646,6 +646,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         str(path): MissingReason.INTERNAL
         for path in (Path("betty") / "test_utils").rglob("**/*.py")
     },
+    "betty/types.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/url.py": {
         "HasUrl": MissingReason.ABSTRACT_CLS,
     },

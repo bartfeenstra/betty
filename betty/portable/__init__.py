@@ -14,15 +14,14 @@ from typing import Any, Final, TypeGuard
 from typing_extensions import sentinel
 
 from betty.collections.mapping.dict import FrozenDict
-from betty.typing import (
+from betty.inspect import is_runtime_checkable_mapping, is_runtime_checkable_sequence
+from betty.types import (
     RuntimeCheckableImmutableMapping,
     RuntimeCheckableImmutableSequence,
     RuntimeCheckableMutableMapping,
     RuntimeCheckableMutableSequence,
-    Unreachable,
-    is_runtime_checkable_mapping,
-    is_runtime_checkable_sequence,
 )
+from betty.typing import Unreachable
 
 NoPortableData = sentinel("NoPortableData")
 
