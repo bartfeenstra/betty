@@ -38,9 +38,7 @@ class Wrapped[**P, ReturnT]:
         /,
     ):
         self.__wrapped__ = wrapped
-        self._wrapped = wrapper(
-            wrapped,  # ty: ignore[invalid-argument-type]
-        )
+        self._wrapped = wrapper(wrapped)
         self._wrapper = wrapper
 
     def __get__[T](
