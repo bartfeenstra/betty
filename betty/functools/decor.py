@@ -18,13 +18,19 @@ type WrapperType[
     WrapperReturnT,
     **WrappedP,
     WrappedReturnT,
-] = Callable[[Callable[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]]
+] = Callable[
+    [WrappedType[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]
+]
 
-type WrappedType[**P, ReturnT] = DunderGet[Any, ReturnT] | Callable[P, ReturnT]
+# @todo What if we cannot determine the signature until call-time, and we need to put a type hint on the owner for self/cls?
+type WrappedType[**P, ReturnT] = (
+    DunderGet[Any, Callable[P, ReturnT]] | Callable[P, ReturnT]
+)
 
 
+# @todo Replace this with wrapt?
 @final
-class Wrapped[**P, ReturnT]:
+class Wrap[**P, ReturnT]:
     """
     Apply a wrapper to a callable.
     """
@@ -88,7 +94,7 @@ class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
     @overload
     def __call__[**P, ReturnT](
         self, wrapped: WrappedType[Concatenate[TransformedArg0T, P], ReturnT], /
-    ) -> Wrapped[Concatenate[WrappedArg0T, P], ReturnT]:
+    ) -> Wrap[Concatenate[WrappedArg0T, P], ReturnT]:
         pass
 
     @final
@@ -100,7 +106,7 @@ class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
             return self
         if self._is_arg(arg_or_wrapped):
             return self._transform(arg_or_wrapped)
-        return Wrapped(self._wrapper, arg_or_wrapped)
+        return Wrap(self._wrapper, arg_or_wrapped)
 
 
 @final

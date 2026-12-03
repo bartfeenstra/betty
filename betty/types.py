@@ -49,6 +49,7 @@ type RuntimeCheckableMapping[KeyT, ValueT] = (
 )
 
 
+# @todo
 @runtime_checkable
 class DunderGet[OwnerT, GetT](Protocol):
     """
