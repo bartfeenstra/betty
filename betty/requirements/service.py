@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, TypeIs, final
 
-from betty.classtools.class_var.frozen import FrozenClassVar
+from betty.classtools.class_property import ClassProperty
 from betty.functools.decor import Arg0Transformer, Arg1Inserter
 from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
@@ -25,7 +25,7 @@ def _is_service_level(arg: Any, /) -> TypeIs[ServiceLevel]:
     return isinstance(arg, ServiceLevel)
 
 
-@FrozenClassVar
+@ClassProperty
 def require_service_level[OwnerT: ServiceLevel](
     owner: type[OwnerT], /
 ) -> Arg0Transformer[ServiceLevel, OwnerT]:
@@ -82,11 +82,11 @@ def require_service[OwnerT: ServiceManager](
     """
     Get a requirement on a service manager.
     """
-    return Arg1Inserter(ServiceManagerTransformer(owner), _is_service_level)
+    return Arg1Inserter(ServiceManagerInserter(owner), _is_service_level)
 
 
 @final
-class ServiceManagerTransformer[GetServiceT]:
+class ServiceManagerInserter[GetServiceT]:
     """
     Check that a service is available.
     """
@@ -104,7 +104,7 @@ class ServiceManagerTransformer[GetServiceT]:
         The required service manager.
         """
 
-    async def __call__(self, services_: ServiceLevel, /) -> GetServiceT:
+    def __call__(self, services_: ServiceLevel, /) -> GetServiceT:
         """
         Get the service.
         """

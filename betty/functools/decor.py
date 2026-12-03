@@ -96,7 +96,7 @@ class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
     @final
     def __call__(self, arg_or_wrapped=None, *args, **kwargs):
         """
-        Transform the argument.
+        Wrap a callable, or just return the transformed argument.
         """
         if arg_or_wrapped is None:
             return self
@@ -152,7 +152,7 @@ class Arg1Inserter[Arg0T, Arg1T]:
     @final
     def __call__(self, arg_or_wrapped=None, *args, **kwargs):
         """
-        Wrap a callable, or chec.
+        Wrap a callable, or just return the inserted argument.
         """
         if arg_or_wrapped is None:
             return self
