@@ -4,7 +4,7 @@ __lazy_modules__ = {"betty.about", "betty.requirement", "betty.service"}
 
 from typing import TYPE_CHECKING, Any
 
-import wrapt
+from wrapt import decorator
 
 from betty.about import is_dev, version
 from betty.requirement import UnmetRequirement
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 
-@wrapt.decorator
+@decorator
 def require_dev[ServiceLevelT: ServiceLevel](
     wrapped: Any, _instance: Any, args: Sequence[Any], kwargs: Mapping[str, Any], /
 ) -> ServiceLevelT:

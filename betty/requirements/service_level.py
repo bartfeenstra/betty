@@ -5,19 +5,28 @@ Service level requirements.
 from __future__ import annotations
 
 __lazy_modules__ = {
-    "betty.functools.decor",
     "betty.importlib",
     "betty.requirement",
     "betty.service",
+    "dataclasses",
+    "wrapt",
 }
 
 from dataclasses import dataclass
-from typing import Any, TypeIs, final
+from typing import Any, final
 
-from betty.functools.decor import Arg0Transformer
+from wrapt import FunctionWrapper, decorator
+
 from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
+
+
+@final
+class RequirementWrapper(FunctionWrapper[Any, Any]):
+    """
+    A decorator proxy that can also check requirements directly.
+    """
 
 
 @final
@@ -25,8 +34,7 @@ class _ServiceLevelRequirementGetter:
     def __get__[ServiceLevelT: ServiceLevel](
         self, instance: None, owner: type[ServiceLevelT]
     ):
-        transformer = ServiceLevelTransformer(owner)
-        return Arg0Transformer(transformer, transformer.is_arg)
+        return ServiceLevelTransformer(owner)
 
 
 @final
@@ -38,6 +46,7 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
 
     services: type[ServiceLevelT]
 
+    @decorator(proxy=RequirementWrapper)
     def __call__(self, services_: ServiceLevel, /) -> ServiceLevelT:
         """
         Transform the service level.
@@ -48,9 +57,3 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
         raise UnmetRequirement(
             f"This requires a(n) {fully_qualified_name(self.services)}, but a(n) {fully_qualified_name(services)} was given."
         )
-
-    def is_arg(self, arg: Any) -> TypeIs[ServiceLevel]:
-        """
-        Check that an argument is a service level.
-        """
-        return isinstance(arg, ServiceLevel)

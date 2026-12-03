@@ -5,9 +5,7 @@ __lazy_modules__ = {"betty.requirement", "betty.requirements.service_level", "py
 import pytest
 
 from betty.requirement import UnmetRequirement
-from betty.requirements.service_level import (
-    ServiceLevelTransformer,
-)
+from betty.requirements.service_level import ServiceLevelTransformer
 from betty.service import ServiceLevel
 
 
@@ -42,8 +40,3 @@ class TestServiceLevelTransformer:
         sut = ServiceLevelTransformer(_ServiceLevel)
         services = _ServiceLevel()
         assert sut(_DownstreamServiceLevel(upstream=services)) is services
-
-    def test_is_arg(self) -> None:
-        sut = ServiceLevelTransformer(_ServiceLevel)
-        assert sut.is_arg(ServiceLevel())
-        assert not sut.is_arg(object())
