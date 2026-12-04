@@ -2,18 +2,27 @@ from __future__ import annotations
 
 __lazy_modules__ = {"betty.about", "betty.requirement", "betty.service"}
 
+from typing import TYPE_CHECKING, Any
+
+from wrapt import decorator
+
 from betty.about import is_dev, version
-from betty.functools.decor import Arg0Transformer
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
 
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
 
-@Arg0Transformer
+
+@decorator
 def require_dev[ServiceLevelT: ServiceLevel](
-    services: ServiceLevelT, /
+    wrapped: Any, _instance: Any, args: Sequence[Any], kwargs: Mapping[str, Any], /
 ) -> ServiceLevelT:
+    """
+    Require a Betty development installation.
+    """
     if is_dev:
-        return services
+        return wrapped(*args, **kwargs)
     raise UnmetRequirement(
         f"This requires a Betty development installation, but Betty {version} is installed."
     )
