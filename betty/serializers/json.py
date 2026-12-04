@@ -6,9 +6,9 @@ from __future__ import annotations
 
 __lazy_modules__ = {
     "betty",
+    "betty.inspect",
     "betty.json",
     "betty.localizables.gettext",
-    "betty.typing",
     "json",
 }
 

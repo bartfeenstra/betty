@@ -4,6 +4,8 @@ Type definitions.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"typing"}
+
 import builtins
 import sys
 from typing import Final

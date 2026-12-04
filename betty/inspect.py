@@ -4,6 +4,8 @@ Runtime inspection of Python data.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"betty.types", "typing"}
+
 from typing import Any, TypeIs
 
 from betty.types import (

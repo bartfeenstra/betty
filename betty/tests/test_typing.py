@@ -1,4 +1,4 @@
-__lazy_modules__ = {"betty.typing", "typing"}
+__lazy_modules__ = {"betty.typing"}
 
 from betty.typing import Unreachable
 

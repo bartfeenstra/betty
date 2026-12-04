@@ -7,8 +7,8 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty",
     "betty.assertions.portable",
+    "betty.inspect",
     "betty.localizables.gettext",
-    "betty.typing",
     "yaml",
 }
 
