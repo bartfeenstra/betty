@@ -8,16 +8,21 @@ from wrapt import decorator
 
 from betty.about import is_dev, version
 from betty.requirement import UnmetRequirement
-from betty.service import ServiceLevel
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+    from betty.service import ServiceLevelCallable
+
 
 @decorator
-def require_dev[ServiceLevelT: ServiceLevel](
-    wrapped: Any, _instance: Any, args: Sequence[Any], kwargs: Mapping[str, Any], /
-) -> ServiceLevelT:
+def require_dev[ReturnT](
+    wrapped: ServiceLevelCallable[Any, Any, ReturnT],
+    _instance: Any,
+    args: Sequence[Any],
+    kwargs: Mapping[str, Any],
+    /,
+) -> ReturnT:
     """
     Require a Betty development installation.
     """
