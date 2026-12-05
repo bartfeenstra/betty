@@ -8,9 +8,10 @@ __lazy_modules__ = {"typing"}
 
 import builtins
 import sys
-from typing import Final
+from typing import Final, Protocol, runtime_checkable
 
 from betty.collections.mapping.dict import FrozenDict
+from betty.typing import Unreachable
 
 # The following types, type aliases, and functions work over concrete Python types that are:
 # - runtime-checkable
@@ -48,3 +49,16 @@ type RuntimeCheckableMapping[KeyT, ValueT] = (
     RuntimeCheckableImmutableMapping[KeyT, ValueT]
     | RuntimeCheckableMutableMapping[KeyT, ValueT]
 )
+
+
+# @todo
+@runtime_checkable
+class DunderGet[OwnerT, GetT](Protocol):
+    """
+    A descriptor object that implements ``__get__()``.
+    """
+
+    def __get__(
+        self, instance: OwnerT | None, owner: type[OwnerT] | None = None, /
+    ) -> GetT:
+        raise Unreachable
