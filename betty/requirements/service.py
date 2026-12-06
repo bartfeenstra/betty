@@ -4,15 +4,16 @@ Service requirements.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, final
 
 from betty.requirement import UnmetRequirement
+from betty.wrapt import Arg0Transformer
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from betty.localizer import AnyLocalizable
-    from betty.service import ServiceManager
+    from betty.service import ServiceLevel, ServiceManager
     from betty.user.location import Locator
 
 
@@ -33,3 +34,11 @@ class UnmetServiceRequirement(UnmetRequirement):
         """
         The service for which the error was raised.
         """
+
+
+@final
+class ServiceLevelRequirementGetter:
+    def __get__[ServiceLevelT: ServiceLevel](
+        self, instance: None, owner: type[ServiceLevelT]
+    ):
+        return Arg0Transformer()
