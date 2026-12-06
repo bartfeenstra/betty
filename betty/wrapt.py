@@ -1,79 +1,83 @@
+"""
+Decorators.
+"""
+
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, final, overload
+from abc import ABCMeta, abstractmethod
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from inspect import signature
+from typing import TYPE_CHECKING, Any, Concatenate, final, overload, override
 
 from wrapt import with_signature
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Mapping
     from inspect import Signature
 
     from betty.functools import Arg0Callable
     from betty.pipeline import Pipe
 
 
-# @todo
-def _arg0_pipe_signature[ReturnT](
-    wrapped: Arg0Callable[Any, Any, ReturnT], /
-) -> Signature:
-    raise NotImplementedError
-
-
-# @todo - Add Arg0Inspector/Arg0Viewer/Arg0Observer for things like require_dev() (actually, can't we use @contextmanager to make it a decorator?)
-# @todo - Add an Arg0*** base class for anything that acts on the first argument (and that one alone).
-# @todo
-# @todo Also, think pipeline terminology:
-# @todo - "Arg0Vent" for inspector/viewer/observer
-# @todo - "Arg0Pipe" for transformer
-# @todo - "Arg1Inlet" for inserter?
-# @todo
-# @todo Should any of this move to the pipeline API?
-# @todo It's as if arg0 is the pipeline and the other args and kwargs are just traveling with.
-# @todo
-# @todo
-@final
-class Arg0Pipe[WrappedArg0T, PipedArg0T]:
-    """
-    A decorator that pipes (transforms) the first positional argument.
-    """
-
-    __slots__ = ("_arg_type", "_pipe")
-
-    def __init__(
-        self,
-        pipe: Pipe[WrappedArg0T, PipedArg0T],
-        arg_type: type[WrappedArg0T] = object,
-        /,
-    ):
-        self._arg_type = arg_type
-        self._pipe = pipe
+# @todo Do we even need subclasses? Because we can just do Vent(pipe) for things like require_dev().
+# @todo Ah, yes, our future Arg1Inserter/Arg1Inlet. So, we'll need:
+# @todo - Arg0Pipeline (base class)
+# @todo - Arg0Pipe (for anything that does not change the signature)
+# @todo - Arg1Inlet (for those that add an argument at position 1)
+# @todo - Arg0Vent (for require_dev(). We need to wrap Vent() internally, so that the pipe can still be called directly if no decoration is used
+@dataclass(frozen=True, slots=True)
+class _Arg0Pipeline[WrappedArg0T, PipedArg0T, WrappedT, WrapperT](metaclass=ABCMeta):
+    pipe: Pipe[WrappedArg0T, PipedArg0T]
+    arg_type: type[WrappedArg0T]
 
     @overload
     async def __call__(self, arg: WrappedArg0T, /) -> PipedArg0T:
         pass
 
     @overload
-    def __call__[**P, ReturnT](
-        self, wrapped: Arg0Callable[WrappedArg0T, P, ReturnT], /
-    ) -> Arg0Callable[PipedArg0T, P, ReturnT]:
+    def __call__[**P, ReturnT](self, wrapped: WrappedT, /) -> WrapperT:
         pass
 
+    @final
     def __call__(self, arg_or_wrapped, /):
-        """
-        Return the transformed argument when called with ``WrappedArg0T``, or decorate a callable when called with a callable.
-        """
-        if isinstance(arg_or_wrapped, self._arg_type):
-            return self._pipe(arg_or_wrapped)
+        if isinstance(arg_or_wrapped, self.arg_type):
+            return self.pipe(arg_or_wrapped)
         return self._decorate(arg_or_wrapped)
 
+    @abstractmethod
+    def _decorate(self, wrapped: WrappedT, /) -> WrapperT:
+        pass
+
+
+def _arg0_pipe_signature[ReturnT](
+    wrapped: Arg0Callable[Any, Any, ReturnT], /
+) -> Signature:
+    # @todo
+    return signature(wrapped)
+
+
+class Arg0Pipe[WrappedArg0T, PipedArg0T, **P, ReturnT](
+    _Arg0Pipeline[
+        WrappedArg0T,
+        PipedArg0T,
+        Callable[Concatenate[WrappedArg0T, P], ReturnT],
+        Callable[Concatenate[PipedArg0T, P], ReturnT],
+    ]
+):
+    """
+    A decorator that pipes (transforms) the first positional argument.
+    """
+
+    @final
+    @override
     @with_signature(factory=_arg0_pipe_signature)
-    def _decorate[**P, ReturnT](
+    def _decorate(
         self,
-        wrapped: Arg0Callable[WrappedArg0T, Any, ReturnT],
+        wrapped: Callable[Concatenate[WrappedArg0T, P], ReturnT],
         _instance: Any,
         args: Sequence[Any],
         kwargs: Mapping[str, Any],
         /,
-    ) -> Arg0Callable[PipedArg0T, P, ReturnT]:
-        # @todo
-        raise NotImplementedError
+    ) -> ReturnT:
+        return wrapped(self.pipe(args[0]), *args[1:], **kwargs)

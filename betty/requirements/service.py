@@ -38,6 +38,10 @@ class UnmetServiceRequirement(UnmetRequirement):
 
 @final
 class ServiceLevelRequirementGetter:
+    """
+    A class/instance attribute to get a requirement on a service level.
+    """
+
     def __get__[ServiceLevelT: ServiceLevel](
         self, instance: None, owner: type[ServiceLevelT]
     ):

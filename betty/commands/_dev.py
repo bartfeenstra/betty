@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Self, final, override
 from betty.app import App
 from betty.console import Command, CommandExit, CommandExitCode
 from betty.factory import Manufacturable
-from betty.requirements._dev import require_dev
+from betty.requirements.dev import require_dev
 from betty.sys import ExitCode
 
 if TYPE_CHECKING:

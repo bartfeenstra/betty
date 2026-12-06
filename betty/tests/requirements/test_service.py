@@ -5,7 +5,10 @@ from unittest.mock import AsyncMock
 import pytest
 
 from betty.requirement import UnmetRequirement
-from betty.requirements.service import UnmetServiceRequirement
+from betty.requirements.service import (
+    ServiceLevelRequirementGetter,
+    UnmetServiceRequirement,
+)
 from betty.service import ServiceLevel, ServiceManager
 
 
@@ -23,26 +26,26 @@ class _DownstreamServiceLevel(ServiceLevel):
     pass
 
 
-class TestServiceLevelTransformer:
+class TestServiceLevelRequirementGetter:
     def test_services(self) -> None:
-        assert ServiceLevelRequirement(_ServiceLevel).services is _ServiceLevel
+        assert ServiceLevelRequirementGetter(_ServiceLevel).services is _ServiceLevel
 
     async def test___call____unmet(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelRequirementGetter(_ServiceLevel)
         with pytest.raises(UnmetRequirement):
             sut(ServiceLevel())
 
     async def test___call____met(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelRequirementGetter(_ServiceLevel)
         services = _ServiceLevel()
         assert sut(services) is services
 
     async def test___call____chained_unmet(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelRequirementGetter(_ServiceLevel)
         with pytest.raises(UnmetRequirement):
             sut(_DownstreamServiceLevel(upstream=ServiceLevel()))
 
     async def test___call____chained_met(self) -> None:
-        sut = ServiceLevelRequirement(_ServiceLevel)
+        sut = ServiceLevelRequirementGetter(_ServiceLevel)
         services = _ServiceLevel()
         assert sut(_DownstreamServiceLevel(upstream=services)) is services
