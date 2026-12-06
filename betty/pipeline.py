@@ -11,6 +11,7 @@ __lazy_modules__ = {"collections.abc"}
 
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any, final, override
 
 type Pipe[InputT, OutputT] = Callable[[InputT], OutputT]
@@ -57,35 +58,31 @@ class Pipeline[InputT, OutputT](metaclass=ABCMeta):
 
 
 @final
+@dataclass(frozen=True, slots=True)
 class Inlet[InputT, OutputT](Pipeline[InputT, OutputT]):
     """
     Convert a pipeline from the given pipe.
     """
 
-    __slots__ = ("_into",)
-
-    def __init__(self, into: Pipe[InputT, OutputT], /):
-        self._into = into
+    into: Pipe[InputT, OutputT]
 
     @override
     def __call__(self, value: InputT, /) -> OutputT:
-        return self._into(value)
+        return self.into(value)
 
 
 @final
+@dataclass(frozen=True, slots=True)
 class Vent[ValueT](Pipeline[ValueT, ValueT]):
     """
     Create a new pipeline that does nothing, but only vents into the given pipe.
     """
 
-    __slots__ = ("_into",)
-
-    def __init__(self, into: Pipe[ValueT, Any], /):
-        self._into = into
+    into: Pipe[ValueT, Any]
 
     @override
     def __call__(self, value: ValueT, /) -> ValueT:
-        self._into(value)
+        self.into(value)
         return value
 
 
