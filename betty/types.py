@@ -56,7 +56,7 @@ class Arg0Callable[Arg0T, **P, ReturnT](Protocol):
     A callable with a given first argument.
     """
 
-    async def __call__(  # noqa: D102
+    def __call__(  # noqa: D102
         self, arg0: Arg0T, *args: P.args, **kwargs: P.kwargs
     ) -> ReturnT:
         pass

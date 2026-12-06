@@ -32,7 +32,7 @@ class _PipelineWrap[InputT, OutputT, WrappedT, WrapperT](metaclass=ABCMeta):
     input_type: type[InputT]
 
     @overload
-    async def __call__(self, input_: InputT, /) -> OutputT:
+    def __call__(self, input_: InputT, /) -> OutputT:
         pass
 
     @overload
@@ -75,7 +75,7 @@ class PipeWrap[InputT, OutputT, **P, ReturnT](
     @with_signature(factory=_pipe_wrap_signature)
     def _wrap(
         self,
-        wrapped: Arg0Callable[InputT, P, ReturnT],
+        wrapped: Arg0Callable[OutputT, P, ReturnT],
         _instance: Any,
         args: Sequence[Any],
         kwargs: Mapping[str, Any],
@@ -88,7 +88,7 @@ class PipeWrap[InputT, OutputT, **P, ReturnT](
 class VentWrap[ValueT, **P, ReturnT](
     _PipelineWrap[
         ValueT,
-        ValueT,
+        Any,
         Arg0Callable[ValueT, P, ReturnT],
         Arg0Callable[ValueT, P, ReturnT],
     ]
