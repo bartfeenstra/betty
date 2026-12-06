@@ -25,6 +25,11 @@ def _is_arg(_arg: Any, /) -> TypeIs[Any]:
 # @todo - Add Arg0Inspector/Arg0Viewer/Arg0Observer for things like require_dev()
 # @todo - Add an Arg0*** base class for anything that acts on the first argument (and that one alone).
 # @todo
+# @todo Also, think pipeline terminology:
+# @todo - "vent" for inspector/viewer/observer
+# @todo - "pipe" for transformer
+# @todo - what for inserter?
+# @todo
 # @todo
 @final
 class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
