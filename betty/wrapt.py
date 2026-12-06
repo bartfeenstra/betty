@@ -26,6 +26,10 @@ def _is_arg(_arg: Any, /) -> TypeIs[Any]:
     return True
 
 
+# @todo - Add Arg0Inspector/Arg0Viewer/Arg0Observer for things like require_dev()
+# @todo - Add an Arg0*** base class for anything that acts on the first argument (and that one alone).
+# @todo
+# @todo
 @final
 class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
     """
