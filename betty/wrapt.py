@@ -1,7 +1,3 @@
-"""
-Use requirements as decorators.
-"""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, TypeIs, final, overload
@@ -16,7 +12,7 @@ if TYPE_CHECKING:
 
 
 # @todo
-def _wrapped_signature[ReturnT](
+def _arg0_transformer_signature[ReturnT](
     wrapped: Arg0Callable[Any, Any, ReturnT], /
 ) -> Signature:
     raise NotImplementedError
@@ -41,6 +37,7 @@ class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
     def __init__(
         self,
         transform: Callable[[WrappedArg0T], TransformedArg0T],
+        # @todo Can we reduce this to a type, and internally always use isinstance()?
         is_arg: Callable[[Any], TypeIs[WrappedArg0T]] = _is_arg,
         /,
     ):
@@ -65,7 +62,7 @@ class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
             return self._transform(arg_or_wrapped)
         return self._decorate(arg_or_wrapped)
 
-    @with_signature(factory=_wrapped_signature)
+    @with_signature(factory=_arg0_transformer_signature)
     def _decorate[**P, ReturnT](
         self,
         wrapped: Arg0Callable[WrappedArg0T, Any, ReturnT],
