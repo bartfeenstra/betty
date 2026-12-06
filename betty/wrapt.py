@@ -19,7 +19,7 @@ def _arg0_pipe_signature[ReturnT](
     raise NotImplementedError
 
 
-# @todo - Add Arg0Inspector/Arg0Viewer/Arg0Observer for things like require_dev()
+# @todo - Add Arg0Inspector/Arg0Viewer/Arg0Observer for things like require_dev() (actually, can't we use @contextmanager to make it a decorator?)
 # @todo - Add an Arg0*** base class for anything that acts on the first argument (and that one alone).
 # @todo
 # @todo Also, think pipeline terminology:
