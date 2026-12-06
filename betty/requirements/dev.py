@@ -1,19 +1,27 @@
+"""
+Requirements used when developing Betty itself.
+"""
+
 from __future__ import annotations
 
 __lazy_modules__ = {"betty.about", "betty.requirement", "betty.service"}
 
+
 from betty.about import is_dev, version
-from betty.functools.decor import Arg0Transformer
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
+from betty.wrapt import VentWrap
 
 
-@Arg0Transformer
-def require_dev[ServiceLevelT: ServiceLevel](
-    services: ServiceLevelT, /
-) -> ServiceLevelT:
+def _require_dev(_arg: ServiceLevel, /) -> bool:
     if is_dev:
-        return services
+        return True
     raise UnmetRequirement(
         f"This requires a Betty development installation, but Betty {version} is installed."
     )
+
+
+require_dev = VentWrap(_require_dev, ServiceLevel)
+"""
+Require a Betty development installation.
+"""

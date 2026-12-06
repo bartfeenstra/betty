@@ -16,15 +16,19 @@ from typing_extensions import disjoint_base
 from betty.freezers.life_cycle import FrozenOnBootstrap
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.prop import HasProps, Prop
+from betty.types import Arg0Callable
 
 type ServiceFactory[OwnerT: ServiceContainer, FactoryServiceT] = Callable[
     [OwnerT], FactoryServiceT
 ]
-type ServiceOrFactory[
-    OwnerT: ServiceContainer,
-    ServiceT,
-    FactoryServiceT,
-] = Service[ServiceT] | ServiceFactory[OwnerT, FactoryServiceT]
+type ServiceOrFactory[OwnerT: ServiceContainer, ServiceT, FactoryServiceT] = (
+    Service[ServiceT] | ServiceFactory[OwnerT, FactoryServiceT]
+)
+
+
+type ServiceLevelCallable[ServiceLevelT: ServiceLevel, **P, ReturnT] = Arg0Callable[
+    ServiceLevelT, P, ReturnT
+]
 
 
 @final

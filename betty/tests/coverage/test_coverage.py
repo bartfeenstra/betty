@@ -220,7 +220,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
         "ManufacturerError": MissingReason.ABSTRACT_CLS,
         "UnsupportedManufacturer": MissingReason.ABSTRACT_CLS,
     },
-    "betty/functools/__init__.py": {
+    "betty/functools.py": {
         "Result": {
             "result": MissingReason.COVERED_ELSEWHERE,
         }
