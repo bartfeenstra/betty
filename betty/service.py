@@ -14,9 +14,9 @@ from typing import Any, Final, Self, final, override
 from typing_extensions import disjoint_base
 
 from betty.freezers.life_cycle import FrozenOnBootstrap
-from betty.functools import Arg0Callable
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.prop import HasProps, Prop
+from betty.types import Arg0Callable
 
 type ServiceFactory[OwnerT: ServiceContainer, FactoryServiceT] = Callable[
     [OwnerT], FactoryServiceT

@@ -10,7 +10,7 @@ __lazy_modules__ = {"betty.about", "betty.requirement", "betty.service"}
 from betty.about import is_dev, version
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
-from betty.wrapt import Arg0Pipe
+from betty.wrapt import VentWrap
 
 
 def _require_dev(_arg: ServiceLevel, /) -> bool:
@@ -21,8 +21,7 @@ def _require_dev(_arg: ServiceLevel, /) -> bool:
     )
 
 
-# @todo Arg0Vent
-require_dev = Arg0Pipe(_require_dev, ServiceLevel)
+require_dev = VentWrap(_require_dev, ServiceLevel)
 """
 Require a Betty development installation.
 """
