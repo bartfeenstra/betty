@@ -43,10 +43,10 @@ class _PipelineWrap[InputT, OutputT, WrappedT, WrapperT](metaclass=ABCMeta):
     def __call__(self, input_or_wrapped, /):
         if isinstance(input_or_wrapped, self.input_type):
             return self.pipe(input_or_wrapped)
-        return self._decorate(input_or_wrapped)
+        return self._wrap(input_or_wrapped)
 
     @abstractmethod
-    def _decorate(self, wrapped: WrappedT, /) -> WrapperT:
+    def _wrap(self, wrapped: WrappedT, /) -> WrapperT:
         pass
 
 
@@ -73,7 +73,7 @@ class PipeWrap[InputT, OutputT, **P, ReturnT](
     @final
     @override
     @with_signature(factory=_pipe_wrap_signature)
-    def _decorate(
+    def _wrap(
         self,
         wrapped: Arg0Callable[InputT, P, ReturnT],
         _instance: Any,
@@ -100,7 +100,7 @@ class VentWrap[ValueT, **P, ReturnT](
     @final
     @override
     @decorator
-    def _decorate(
+    def _wrap(
         self,
         wrapped: Arg0Callable[ValueT, P, ReturnT],
         _instance: Any,
