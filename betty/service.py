@@ -9,11 +9,12 @@ __lazy_modules__ = {"collections.abc"}
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Any, Final, Protocol, Self, final, override
+from typing import Any, Final, Self, final, override
 
 from typing_extensions import disjoint_base
 
 from betty.freezers.life_cycle import FrozenOnBootstrap
+from betty.functools import Arg0Callable
 from betty.life_cycle.manage import ManagedLifeCycle
 from betty.prop import HasProps, Prop
 
@@ -25,16 +26,9 @@ type ServiceOrFactory[OwnerT: ServiceContainer, ServiceT, FactoryServiceT] = (
 )
 
 
-@final
-class ServiceLevelCallable[ServiceLevelT: ServiceLevel, **P, ReturnT](Protocol):
-    """
-    A callable that takes a service level as its first positional argument.
-    """
-
-    async def __call__(  # noqa: D102
-        self, services: ServiceLevelT, /, *args: P.args, **kwargs: P.kwargs
-    ) -> ReturnT:
-        pass
+type ServiceLevelCallable[ServiceLevelT: ServiceLevel, **P, ReturnT] = Arg0Callable[
+    ServiceLevelT, P, ReturnT
+]
 
 
 @final

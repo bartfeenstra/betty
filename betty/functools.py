@@ -11,7 +11,7 @@ import threading
 from asyncio import sleep
 from itertools import chain
 from time import time
-from typing import TYPE_CHECKING, Never, final, overload
+from typing import TYPE_CHECKING, Never, Protocol, final, overload
 
 from typing_extensions import sentinel
 
@@ -221,3 +221,15 @@ def raise_(exception: Exception, /) -> Never:
     This is helpful in situations where statements are not allowed, such as in lambdas.
     """
     raise exception
+
+
+@final
+class Arg0Callable[Arg0T, **P, ReturnT](Protocol):
+    """
+    A callable with a given first argument.
+    """
+
+    async def __call__(  # noqa: D102
+        self, arg0: Arg0T, *args: P.args, **kwargs: P.kwargs
+    ) -> ReturnT:
+        pass
