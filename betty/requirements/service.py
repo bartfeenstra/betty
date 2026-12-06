@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Final, final
 
 from betty.requirement import UnmetRequirement
-from betty.wrapt import Arg0Transformer
+from betty.wrapt import Arg0Pipe
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -41,4 +41,4 @@ class ServiceLevelRequirementGetter:
     def __get__[ServiceLevelT: ServiceLevel](
         self, instance: None, owner: type[ServiceLevelT]
     ):
-        return Arg0Transformer()
+        return Arg0Pipe()
