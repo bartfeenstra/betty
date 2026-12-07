@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.functools", "betty.servers.demo", "requests"}
+__lazy_modules__ = {"betty.functools", "requests"}
 
 from typing import TYPE_CHECKING
 
@@ -10,6 +10,7 @@ from requests import Response
 
 from betty.functools import Do
 from betty.servers.demo import DemoServer
+from betty.test.coverage import covers
 from betty.tests.conftest import Duration
 
 if TYPE_CHECKING:
@@ -21,7 +22,8 @@ if TYPE_CHECKING:
 @pytest.mark.usefixtures("demo_project_aioresponses")
 class TestDemoServer:
     @pytest.mark.duration(Duration.MINUTES)
-    async def test(
+    @covers(DemoServer.stop)
+    async def test_start(
         self, mocker: MockerFixture, new_isolated_app: NewIsolatedApp
     ) -> None:
         m_generate_with_cleanup = mocker.patch(
