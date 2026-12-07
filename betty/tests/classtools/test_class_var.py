@@ -62,3 +62,9 @@ class TestClassVar:
             _OwnerWithClassVar.my_first_class_var.ownership.fully_qualified_name
             == "betty.tests.classtools.test_class_var:_OwnerWithClassVar.my_first_class_var"
         )
+
+    def test___repr____without_owner(self) -> None:
+        assert repr(ClassVar())
+
+    def test___repr____with_owner(self) -> None:
+        assert repr(_OwnerWithClassVar.my_first_class_var)

@@ -10,19 +10,19 @@ from betty.test_utils.machine_name import invalid_machine_names, valid_machine_n
 
 
 class TestMachineName:
-    def test___init____without_value(self) -> None:
+    def test___new____without_value(self) -> None:
         sut = MachineName()
         assert len(sut) == 36
         assert not sut.persistent
 
     @pytest.mark.parametrize("machine_name", valid_machine_names)
-    def test___init____with_valid_value(self, machine_name: str) -> None:
+    def test___new____with_valid_value(self, machine_name: str) -> None:
         sut = MachineName(machine_name)
         assert sut == machine_name
         assert sut.persistent
 
     @pytest.mark.parametrize("machine_name", invalid_machine_names)
-    def test___init____with_invalid_value(self, machine_name: str) -> None:
+    def test___new____with_invalid_value(self, machine_name: str) -> None:
         with pytest.raises(InvalidMachineName):
             MachineName(machine_name)
 

@@ -947,22 +947,12 @@ class _ModuleClassCoverageTester:
 
         yield f"Failed to find the test class {self._test_module_name}.{expected_test_class_name} for the source class {self._src_module_name}.{self._src_class.__name__}."
 
-    _exclude_dunder_methods: Final[Sequence[str]] = (
-        "__annotate_func__",
-        "__init__",
-        "__new__",
-        "__repr__",
-        "__weakref__",
-    )
-
     def _is_member(self, name: str, member: object) -> bool:
+        if name in ("__new__", "__init__"):
+            return False
         if isfunction(member):
             # Include dunder methods such as __eq__.
-            if (
-                name.startswith("__")
-                and name.endswith("__")
-                and name not in self._exclude_dunder_methods
-            ):
+            if name.startswith("__") and name.endswith("__"):
                 return True
             # Skip private members.
             return not name.startswith("_")
