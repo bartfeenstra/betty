@@ -42,7 +42,11 @@ class ClassVar[OwnerT]:
         self.__ownership = ClassVarOwnership(owner, name, self)
 
     def __repr__(self) -> str:
-        return f"<{fully_qualified_name(type(self))} @ {self.ownership.fully_qualified_name}>"
+        try:
+            owner = self.ownership.fully_qualified_name
+        except AttributeError:
+            owner = "<unowned>"
+        return f"<{fully_qualified_name(type(self))} @ {owner}>"
 
     @final
     @property
