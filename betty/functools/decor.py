@@ -9,39 +9,28 @@ __lazy_modules__ = {"collections.abc", "functools"}
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
-from typing import (
-    Any,
-    Concatenate,
-    Protocol,
-    Self,
-    TypeIs,
-    final,
-    overload,
-    runtime_checkable,
-)
+from typing import Any, Concatenate, Self, TypeIs, final, overload
+
+from betty.types import DunderGet
 
 type WrapperType[
     **WrapperP,
     WrapperReturnT,
     **WrappedP,
     WrappedReturnT,
-] = Callable[[Callable[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]]
+] = Callable[
+    [WrappedType[WrappedP, WrappedReturnT]], Callable[WrapperP, WrapperReturnT]
+]
 
+# @todo What if we cannot determine the signature until call-time, and we need to put a type hint on the owner for self/cls?
 type WrappedType[**P, ReturnT] = (
-    _WrappedDescriptorType[P, ReturnT] | Callable[P, ReturnT]
+    DunderGet[Any, Callable[P, ReturnT]] | Callable[P, ReturnT]
 )
 
 
-@runtime_checkable
-class _WrappedDescriptorType[**P, ReturnT](Protocol):
-    def __get__[T](
-        self, instance: T | None, owner: type[T] | None = None, /
-    ) -> Callable[P, ReturnT]:
-        pass  # pragma: nocover
-
-
+# @todo Replace this with wrapt?
 @final
-class Wrapped[**P, ReturnT]:
+class Wrap[**P, ReturnT]:
     """
     Apply a wrapper to a callable.
     """
@@ -55,15 +44,13 @@ class Wrapped[**P, ReturnT]:
         /,
     ):
         self.__wrapped__ = wrapped
-        self._wrapped = wrapper(
-            wrapped,  # ty: ignore[invalid-argument-type]
-        )
+        self._wrapped = wrapper(wrapped)
         self._wrapper = wrapper
 
     def __get__[T](
         self, instance: T | None, owner: type[T] | None = None
     ) -> Callable[P, ReturnT]:
-        if isinstance(self.__wrapped__, _WrappedDescriptorType):
+        if isinstance(self.__wrapped__, DunderGet):
             return self._wrapper(self.__wrapped__.__get__(instance, owner))
         return self
 
@@ -79,7 +66,7 @@ def _is_any(_arg: Any, /) -> TypeIs[Any]:
 
 
 @final
-class Arg0Transformer[ArgOutT, ArgInT]:
+class Arg0Transformer[WrappedArg0T, TransformedArg0T]:
     """
     A wrapper that transforms the first positional argument.
     """
@@ -88,16 +75,16 @@ class Arg0Transformer[ArgOutT, ArgInT]:
 
     def __init__(
         self,
-        transform: Callable[[ArgInT], ArgOutT],
-        is_arg: Callable[[Any], TypeIs[ArgInT]] = _is_any,
+        transform: Callable[[WrappedArg0T], TransformedArg0T],
+        is_arg: Callable[[Any], TypeIs[WrappedArg0T]] = _is_any,
         /,
     ):
+        self._wrapper = partial(_Arg0Transformer, transform)
         self._is_arg = is_arg
         self._transform = transform
-        self._wrapper = partial(_Arg0Transformer, transform)
 
     @overload
-    async def __call__(self, arg: ArgInT, /) -> ArgOutT:
+    async def __call__(self, arg: WrappedArg0T, /) -> TransformedArg0T:
         pass
 
     @overload
@@ -106,27 +93,29 @@ class Arg0Transformer[ArgOutT, ArgInT]:
 
     @overload
     def __call__[**P, ReturnT](
-        self, wrapped: WrappedType[Concatenate[ArgOutT, P], ReturnT], /
-    ) -> Wrapped[Concatenate[ArgInT, P], ReturnT]:
+        self, wrapped: WrappedType[Concatenate[TransformedArg0T, P], ReturnT], /
+    ) -> Wrap[Concatenate[WrappedArg0T, P], ReturnT]:
         pass
 
     @final
     def __call__(self, arg_or_wrapped=None, *args, **kwargs):
         """
-        Transform the argument.
+        Wrap a callable, or just return the transformed argument.
         """
         if arg_or_wrapped is None:
             return self
         if self._is_arg(arg_or_wrapped):
             return self._transform(arg_or_wrapped)
-        return Wrapped(self._wrapper, arg_or_wrapped)
+        return Wrap(self._wrapper, arg_or_wrapped)
 
 
 @final
 @dataclass(frozen=True, slots=True)
-class _Arg0Transformer[ArgOutT, ArgInT, **P, ReturnT]:
-    transform: Callable[[ArgInT], ArgOutT]
-    wrapped: Callable[Concatenate[ArgOutT, P], ReturnT]
+class _Arg0Transformer[WrappedArg0T, TransformedArg0T, **P, ReturnT]:
+    transform: Callable[[WrappedArg0T], TransformedArg0T]
+    wrapped: Callable[Concatenate[TransformedArg0T, P], ReturnT]
 
-    def __call__(self, arg: ArgInT, /, *args: P.args, **kwargs: P.kwargs) -> ReturnT:
+    def __call__(
+        self, arg: WrappedArg0T, /, *args: P.args, **kwargs: P.kwargs
+    ) -> ReturnT:
         return self.wrapped(self.transform(arg), *args, **kwargs)

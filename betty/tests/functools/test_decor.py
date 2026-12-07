@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeIs
 
 import pytest
 
-from betty.functools.decor import Arg0Transformer, Wrapped
+from betty.functools.decor import Arg0Transformer, Wrap
 from betty.pipeline import pipe
 from betty.typing import Unreachable
 
@@ -35,7 +35,7 @@ class TestWrapped:
             def f(cls, value: int, /) -> int:
                 raise Unreachable
 
-        f = Wrapped(_wrap, _Descriptor())
+        f = Wrap(_wrap, _Descriptor())
         with pytest.raises(TypeError):
             f(3)
 
@@ -43,11 +43,11 @@ class TestWrapped:
         def _f(value: int, /) -> int:
             return value**2
 
-        f = Wrapped(_wrap, _f)
+        f = Wrap(_wrap, _f)
         assert f(3) == (9, 9)
 
     def test___call____with_lambda(self) -> None:
-        f = Wrapped(_wrap, lambda value: value**2)
+        f = Wrap(_wrap, lambda value: value ** 2)
         assert f(3) == (9, 9)
 
     def test___call____with_callable_instance(self) -> None:
@@ -55,12 +55,12 @@ class TestWrapped:
             def __call__(self, value: int, /) -> int:
                 return value**2
 
-        f = Wrapped(_wrap, F())
+        f = Wrap(_wrap, F())
         assert f(3) == (9, 9)
 
     def test___get____with_lambda(self) -> None:
         class Cls:
-            f = Wrapped(_wrap, lambda value: value**2)
+            f = Wrap(_wrap, lambda value: value ** 2)
 
         assert Cls.f(3) == (9, 9)
 
@@ -70,7 +70,7 @@ class TestWrapped:
             def _f(value: int, /) -> int:
                 return value**2
 
-            f = Wrapped(_wrap, _f)
+            f = Wrap(_wrap, _f)
 
         assert Cls.f(3) == (9, 9)
 
@@ -80,7 +80,7 @@ class TestWrapped:
             def _f(cls, value: int, /) -> int:
                 return value**2
 
-            f = Wrapped(_wrap, _f)
+            f = Wrap(_wrap, _f)
 
         assert Cls.f(3) == (9, 9)
 
@@ -89,7 +89,7 @@ class TestWrapped:
             def _f(self, value: int, /) -> int:
                 return value**2
 
-            f = Wrapped(_wrap, _f)
+            f = Wrap(_wrap, _f)
 
         assert Cls().f(3) == (9, 9)
 
@@ -99,7 +99,7 @@ class TestWrapped:
                 return value**2
 
         class Cls:
-            f = Wrapped(_wrap, F())
+            f = Wrap(_wrap, F())
 
         assert Cls.f(3) == (9, 9)
 
