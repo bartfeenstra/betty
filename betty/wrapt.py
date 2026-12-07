@@ -20,12 +20,7 @@ if TYPE_CHECKING:
     from betty.pipeline import Pipe
 
 
-# @todo Should this be a Pipeline?
-# @todo Should we merge all of this into the pipeline API?
-# @todo
-# @todo We want to keep this as separate classes, though, because of the input type discriminator/isinstance() check.
-# @todo Regular pipelines never need anything like that and because it is only 99.9999999% safe, let's not require it
-# @todo in the base API.
+# @todo Once this works, merge it into the pipeline API.
 @dataclass(frozen=True, slots=True)
 class _PipelineWrap[InputT, OutputT, WrappedT, WrapperT](metaclass=ABCMeta):
     pipe: Pipe[InputT, OutputT]
@@ -62,8 +57,8 @@ class PipeWrap[InputT, OutputT, **P, ReturnT](
     _PipelineWrap[
         InputT,
         OutputT,
-        Arg0Callable[InputT, P, ReturnT],
         Arg0Callable[OutputT, P, ReturnT],
+        Arg0Callable[InputT, P, ReturnT],
     ]
 ):
     """
