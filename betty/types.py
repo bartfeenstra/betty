@@ -8,7 +8,7 @@ __lazy_modules__ = {"typing"}
 
 import builtins
 import sys
-from typing import Final
+from typing import Final, Protocol, final
 
 from betty.collections.mapping.dict import FrozenDict
 
@@ -48,3 +48,15 @@ type RuntimeCheckableMapping[KeyT, ValueT] = (
     RuntimeCheckableImmutableMapping[KeyT, ValueT]
     | RuntimeCheckableMutableMapping[KeyT, ValueT]
 )
+
+
+@final
+class Arg0Callable[Arg0T, **P, ReturnT](Protocol):
+    """
+    A callable with a given first argument.
+    """
+
+    def __call__(  # noqa: D102
+        self, arg0: Arg0T, *args: P.args, **kwargs: P.kwargs
+    ) -> ReturnT:
+        pass
