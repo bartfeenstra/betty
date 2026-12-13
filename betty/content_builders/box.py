@@ -34,6 +34,7 @@ from betty.sample import Sample, Size
 if TYPE_CHECKING:
     from betty.document import Document
     from betty.jinja import Environment
+    from betty.service import ServiceLevel
 
 
 class _BoxConfig(Init):
@@ -134,17 +135,17 @@ class Box(_BoxConfig, Template, DataManufacturable[BoxConfig]):
         return BoxConfig
 
     @override
-    @Project.require
+    # @todo Extract these as service mix-ins.
+    @Project.jinja.require
     @classmethod
-    async def new(cls, project: Project, data: BoxConfig, /) -> Self:
-        content, jinja = await gather(
-            gather(
-                *map(
-                    project.factory.new,
-                    map(ContentBuilderManufacturer.resolve, data.content),
-                )
-            ),
-            project.jinja,
+    async def new(
+        cls, services: ServiceLevel, jinja: Environment, data: BoxConfig, /
+    ) -> Self:
+        content = gather(
+            *map(
+                services.factory.new,
+                map(ContentBuilderManufacturer.resolve, data.content),
+            )
         )
         return cls(
             *content,

@@ -23,10 +23,7 @@ if TYPE_CHECKING:
 
     from betty.definition import ResolvableDefinition
     from betty.service import ServiceLevel
-    from betty.services.plugin import (
-        PluginServiceContainer,
-        PluginServiceManager,
-    )
+    from betty.services.plugin import PluginServiceContainer, PluginServiceManager
 
 
 @final
@@ -71,9 +68,7 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
                 service_plugins = list(
                     map(
                         self.service.resolve_init_plugin_id,
-                        self.service.get_plugins(
-                            services,  # ty: ignore[invalid-argument-type]
-                        ),
+                        self.service.get_plugins(services),
                     )
                 )
                 for plugin in self.plugins:
@@ -88,12 +83,8 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
                                 service=self.service.ownership.fully_qualified_name,
                             ),
                         )
-                return self.service.get(
-                    services,  # ty: ignore[invalid-argument-type]
-                )
+                return self.service.get(services)
         raise UnmetServiceRequirement(
             self.service,
-            _(
-                "Cannot locate the {service} service on any available service level."
-            ).format(service=self.service.ownership.fully_qualified_name),
+            f"Cannot locate the {self.service.ownership.name} service on any available service level.",
         )

@@ -56,9 +56,7 @@ from betty.localizer import LocalizerRepository
 from betty.media_type import MediaTypeDefinition
 from betty.multiprocessing import ProcessPoolExecutor
 from betty.portable.file import assert_load_file
-from betty.requirements.service_level import (
-    _ServiceLevelRequirementGetter,
-)
+from betty.requirements.service import require_service_level
 from betty.sample import Sample, Size
 from betty.serialize import SerializerDefinition
 from betty.serializers.json import Json
@@ -102,7 +100,7 @@ class App(HasAssets, HasPluginDiscovery):
          - :py:class:`betty.app.AppConfig`
     """
 
-    require: Final[_ServiceLevelRequirementGetter] = _ServiceLevelRequirementGetter()
+    require = require_service_level
 
     media_types = PluginDefinitionsService(MediaTypeDefinition)
     rate_limits = PluginDefinitionsService(RateLimitDefinition)

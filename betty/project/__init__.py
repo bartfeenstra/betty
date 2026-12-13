@@ -137,7 +137,7 @@ from betty.porters.keyed_mapping import KeyedMappingPorter
 from betty.porters.omit_field import OmitFieldPorter
 from betty.privacy.privatizer import Privatizer
 from betty.render import RenderDispatcher, RendererDefinition
-from betty.requirements.service_level import _ServiceLevelRequirementGetter
+from betty.requirements.service import require_service_level
 from betty.role import RoleDefinition
 from betty.sample import Sample, Size
 from betty.server import ServerDefinition
@@ -666,7 +666,7 @@ class Project(_ProjectConfig, HasAssets, HasPluginDiscovery, Data[ObjectDefiniti
          - :py:class:`betty.project.ProjectConfig`
     """
 
-    require: Final[_ServiceLevelRequirementGetter] = _ServiceLevelRequirementGetter()
+    require = require_service_level
 
     copyright_notice = PluginInstanceService(CopyrightNoticeDefinition)
     css_resources = PluginDefinitionsService(CssResourceDefinition)
