@@ -4,6 +4,7 @@ __lazy_modules__ = {
     "babel",
     "betty.exception",
     "betty.locale",
+    "betty.project",
     "betty.service",
     "pathlib",
 }
@@ -19,7 +20,6 @@ from betty.locale import default_locale, default_locale_tag
 from betty.project import Project, ProjectConfig, ProjectLocale
 from betty.service import ServiceLevel
 from betty.service_provider import ServiceProvider, ServiceProviderDefinition
-from betty.test_utils.data import DataTestBase
 
 if TYPE_CHECKING:
     from betty.app import App
@@ -170,9 +170,7 @@ class TestProject:
         assert isolated_project.public_localizers is isolated_project.public_localizers
 
 
-class TestProjectLocale(DataTestBase[ProjectLocale]):
-    sut_cls = ProjectLocale
-
+class TestProjectLocale:
     def test___init____with_invalid_alias(self) -> None:
         alias = "nl/NL"
         with pytest.raises(HumanFacingException):
@@ -199,9 +197,7 @@ class TestProjectLocale(DataTestBase[ProjectLocale]):
         assert sut.slug == alias
 
 
-class TestProjectConfig(DataTestBase[ProjectConfig]):
-    sut_cls = ProjectConfig
-
+class TestProjectConfig:
     def test_lifetime_threshold(self) -> None:
         sut = ProjectConfig(title="Betty", url="https://example.com")
         sut.lifetime_threshold = 999

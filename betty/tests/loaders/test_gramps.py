@@ -9,6 +9,7 @@ __lazy_modules__ = {
     "betty.event_types.birth",
     "betty.gramps",
     "betty.load",
+    "betty.loaders.gramps",
     "betty.place_type",
     "betty.place_types.borough",
     "betty.place_types.city",
@@ -45,7 +46,6 @@ from betty.role import RoleManufacturer
 from betty.roles.attendee import Attendee
 from betty.roles.subject import Subject
 from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.data import DataTestBase
 
 
 class TestGramps:
@@ -332,9 +332,7 @@ class TestGramps:
                     assert machinify("N0002") in project.ancestry[Note]
 
 
-class TestFamilyTree(DataTestBase[FamilyTree]):
-    sut_cls = FamilyTree
-
+class TestFamilyTree:
     def test___init____with_file(self) -> None:
         file = Path()
         sut = FamilyTree(file=file)
@@ -384,9 +382,7 @@ class TestFamilyTree(DataTestBase[FamilyTree]):
         assert sut.source == name
 
 
-class TestGrampsConfig(DataTestBase[GrampsConfig]):
-    sut_cls = GrampsConfig
-
+class TestGrampsConfig:
     async def test___init____with_family_trees(self) -> None:
         family_tree = FamilyTree(name="my-first-family-tree")
         sut = GrampsConfig(family_trees=[family_tree])

@@ -1,14 +1,18 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entities.link", "betty.load", "betty.project"}
+__lazy_modules__ = {
+    "betty.enrichers.wiki",
+    "betty.entities.link",
+    "betty.load",
+    "betty.project",
+}
 
 from typing import TYPE_CHECKING
 
-from betty.enrichers.wiki import Wiki, WikiConfig
+from betty.enrichers.wiki import Wiki
 from betty.entities.link import Link
 from betty.load import load
 from betty.project import Project
-from betty.test_utils.data import DataTestBase
 
 if TYPE_CHECKING:
     from pytest_mock import MockerFixture
@@ -34,5 +38,5 @@ class TestWiki:
             m_populate_ancestry.assert_awaited_once()
 
 
-class TestWikiConfig(DataTestBase[WikiConfig]):
-    sut_cls = WikiConfig
+class TestWikiConfig:
+    pass

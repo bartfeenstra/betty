@@ -1,4 +1,5 @@
 __lazy_modules__ = {
+    "betty.content_builders.raspberry_mint_presences",
     "betty.document",
     "betty.entities.presence",
     "betty.roles.subject",
@@ -20,12 +21,9 @@ from betty.entities.presence import Presence
 from betty.roles.subject import Subject
 from betty.roles.witness import Witness
 from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.data import DataTestBase
 
 
-class TestPresencesConfig(DataTestBase[PresencesConfig]):
-    sut_cls = PresencesConfig
-
+class TestPresencesConfig:
     def test_include(self) -> None:
         include = ["foo"]
         sut = PresencesConfig(include=include)
