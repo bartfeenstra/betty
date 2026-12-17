@@ -4,12 +4,12 @@ The class variable API.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.importlib", "inspect"}
+__lazy_modules__ = {"betty.fqn", "inspect"}
 
 from inspect import getmembers
 from typing import Any, Final, Self, final
 
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 
 
 @final
@@ -25,7 +25,7 @@ class ClassVarOwnership[OwnerT, ClassVarT: ClassVar]:
         """
         The name of the attribute on the owner the class var is assigned to.
         """
-        self.fully_qualified_name: Final[str] = f"{fully_qualified_name(owner)}.{name}"
+        self.fully_qualified_name: Final[str] = f"{fqn(owner)}.{name}"
         """
         The fully qualified class var name.
         """
@@ -46,7 +46,7 @@ class ClassVar[OwnerT]:
             owner = self.ownership.fully_qualified_name
         except AttributeError:
             owner = "<unowned>"
-        return f"<{fully_qualified_name(type(self))} @ {owner}>"
+        return f"<{fqn(type(self))} @ {owner}>"
 
     @final
     @property

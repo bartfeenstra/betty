@@ -7,7 +7,7 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.asyncio",
     "betty.data",
-    "betty.importlib",
+    "betty.fqn",
     "betty.service",
     "collections.abc",
     "inspect",
@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Any, Self, final
 
 from betty.asyncio import resolve_await
 from betty.data import Data
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 from betty.service import ServiceLevel
 
 if TYPE_CHECKING:
@@ -106,7 +106,7 @@ class Factory:
         args = self._args(manufacturer)
         if args is None:
             raise UnsupportedManufacturer(
-                f'{manufacturer!r} must not have any required arguments, except optionally a first argument typed on {fully_qualified_name(ServiceLevel)} and/or named "services".'
+                f'{manufacturer!r} must not have any required arguments, except optionally a first argument typed on {fqn(ServiceLevel)} and/or named "services".'
             )
         try:
             return await resolve_await(manufacturer(*args))

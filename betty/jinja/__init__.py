@@ -9,8 +9,8 @@ __lazy_modules__ = {
     "betty",
     "betty.date",
     "betty.file",
+    "betty.fqn",
     "betty.html.attributes",
-    "betty.importlib",
     "betty.locale",
     "betty.localizables.markup",
     "betty.machine_name",
@@ -56,8 +56,8 @@ from jinja2.utils import missing
 from betty import about
 from betty.date import Date
 from betty.file import read, write
+from betty.fqn import fqn
 from betty.html.attributes import Attributes
-from betty.importlib import fully_qualified_name
 from betty.locale import default_locale
 from betty.localizables.markup import JoinAnd, JoinOr
 from betty.machine_name import MachineName
@@ -339,11 +339,11 @@ class _ObjectProxy:
             return getattr(self.__wrapped__, attr)
         if attr in self._deprecated:
             warn(
-                f"{fully_qualified_name(self.__wrapped__)}.{attr} is not a defined data attribute, and should not be accessed in templates.",
+                f"{fqn(self.__wrapped__)}.{attr} is not a defined data attribute, and should not be accessed in templates.",
                 DeprecationWarning,
                 stacklevel=2,
             )
             return getattr(self.__wrapped__, attr)
         raise UndefinedError(
-            f"{fully_qualified_name(self.__wrapped__)}.{attr} is not a defined data attribute, and cannot be accessed in templates. Do you mean {', '.join(sorted(self._attrs))} ?"
+            f"{fqn(self.__wrapped__)}.{attr} is not a defined data attribute, and cannot be accessed in templates. Do you mean {', '.join(sorted(self._attrs))} ?"
         )

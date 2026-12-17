@@ -3,7 +3,7 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.discoverers.entry_point",
     "betty.discoverers.module",
-    "betty.importlib",
+    "betty.fqn",
     "betty.service",
     "betty.tests.discoverers.module_fixtures",
     "importlib.metadata",
@@ -18,7 +18,7 @@ from betty.discoverers.module import (
     HasDefinitionDiscoverer,
     SubmoduleHasDefinitionDiscoverer,
 )
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 from betty.service import ServiceLevel
 from betty.tests.discoverers.module_fixtures import (
     ClsDefinition,
@@ -58,7 +58,7 @@ class TestEntryPointDiscoverer:
             return_value=EntryPoints([
                 EntryPoint(
                     name="cls",
-                    value=fully_qualified_name(module.Cls),
+                    value=fqn(module.Cls),
                     group=self._group,
                 ),
                 EntryPoint(name="module", value=module.__name__, group=self._group),

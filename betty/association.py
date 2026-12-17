@@ -7,7 +7,7 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.classtools.class_var",
     "betty.data",
-    "betty.importlib",
+    "betty.fqn",
     "inspect",
     "pkgutil",
 }
@@ -32,7 +32,7 @@ from betty.attr import Attr
 from betty.classtools.class_var import ClassVars
 from betty.data import DataDefinition, ResolvableDataDefinition
 from betty.datas.aggregate.record.object import Object, ObjectDefinition
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -78,9 +78,7 @@ class Association[
     ):
         super().__init__(field, *args, **kwargs)
         self.associate_name: Final[str] = (
-            fully_qualified_name(associate)
-            if isinstance(associate, type)
-            else associate
+            fqn(associate) if isinstance(associate, type) else associate
         )
         self.__associate: type[AssociateT] | None = (
             associate if isinstance(associate, type) else None
@@ -213,7 +211,7 @@ class UnresolvedAssociate(ValueError):
         /,
     ):
         super().__init__(
-            f"{owner!r} unexpectedly contains an unresolved associate entity ({resolver!r}) in {association.ownership.fully_qualified_name}. You MUST call {fully_qualified_name(resolve_associates)}() on your objects after setting your resolvers on their associations."
+            f"{owner!r} unexpectedly contains an unresolved associate entity ({resolver!r}) in {association.ownership.fully_qualified_name}. You MUST call {fqn(resolve_associates)}() on your objects after setting your resolvers on their associations."
         )
 
 
