@@ -2,14 +2,20 @@ __lazy_modules__ = {
     "ast",
     "betty.app",
     "betty.console",
+    "betty.definition.cls",
     "betty.dirs",
+    "betty.importlib",
     "betty.localizer",
+    "betty.plugin",
+    "betty.services.plugin.discovery",
+    "betty.test_utils.conftest",
     "collections.abc",
     "pathlib",
     "pytest",
     "re",
     "sphinx.errors",
     "sphinx.util",
+    "typing",
 }
 
 import ast
@@ -17,6 +23,7 @@ import builtins
 import re
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from sphinx.errors import ExtensionError
@@ -24,9 +31,13 @@ from sphinx.util import import_object
 
 from betty.app import App
 from betty.console import CommandDefinition
+from betty.definition.cls import ClsDefinition
 from betty.dirs import root_directory
+from betty.importlib import fully_qualified_name
 from betty.localizer import default_localizer
-from betty.test_utils.documentation import PluginDocumentationTestBase
+from betty.plugin import PluginDefinition
+from betty.services.plugin.discovery import HasPluginDiscovery
+from betty.test_utils.conftest import NewIsolatedApp, NewIsolatedProject
 
 
 class TestDocumentation:
@@ -42,8 +53,54 @@ class TestDocumentation:
             assert default_localizer.localize(command.label) in actual
 
 
-class TestPluginDocumentation(PluginDocumentationTestBase):
-    _module = "betty"
+class TestPluginDocumentation:
+    def _match_module(self, target: Any) -> bool:
+        module = getattr(target, "__module__", "")
+        assert isinstance(module, str)
+        return module.startswith("betty")
+
+    async def test(
+        self,
+        new_isolated_app: NewIsolatedApp,
+        new_isolated_project: NewIsolatedProject,
+        subtests: pytest.Subtests,
+    ) -> None:
+        """
+        Test the plugin and plugin type documentation.
+        """
+        async with (
+            new_isolated_app() as app,
+            app,
+            new_isolated_project(app=app) as project,
+            project,
+        ):
+            for plugin_type in HasPluginDiscovery().plugins:
+                with subtests.test():
+                    self._test_plugin_type(plugin_type.type)
+                async for plugin in project.plugins[plugin_type.type]:
+                    with subtests.test():
+                        self._test_plugin(plugin)
+
+    def _test_plugin_type(self, plugin_type: type[PluginDefinition]) -> None:
+        if not self._match_module(plugin_type):
+            return
+        if plugin_type.definition.id.startswith("-"):
+            return
+        docstring = plugin_type.__doc__ or ""
+        directive = f".. plugin_type:: {plugin_type.definition.id}"
+        assert directive in docstring, (
+            f'Failed to find the "{directive}" directive in the docstring for {fully_qualified_name(plugin_type)}'
+        )
+
+    def _test_plugin(self, plugin: PluginDefinition) -> None:
+        if plugin.id.startswith("-"):
+            return
+        if isinstance(plugin, ClsDefinition) and self._match_module(plugin.cls):
+            docstring = plugin.cls.__doc__ or ""
+            directive = f".. plugin:: {plugin.definition.id}:{plugin.id}"
+            assert directive in docstring, (
+                f'Failed to find the "{directive}" directive in the docstring for {fully_qualified_name(plugin.cls)}'
+            )
 
 
 class TestDocstringSphinxReferences:
