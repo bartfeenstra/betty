@@ -4,32 +4,21 @@ Test utilities for :py:mod:`betty.job.executor`.
 
 from __future__ import annotations
 
-__lazy_modules__ = {
-    "asyncio",
-    "betty.job",
-    "betty.job.scheduler",
-    "betty.test",
-    "betty.test.job.scheduler",
-}
+__lazy_modules__ = {"betty.job", "betty.job.scheduler", "betty.test", "betty.uis.no_op"}
 
-from asyncio import sleep
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import pytest
 
-from betty.job import Context
-from betty.job.scheduler import Cancelled, ScheduledJobBatch, Scheduler
+from betty.job import Job
+from betty.job.scheduler import Scheduler
 from betty.test import AbstractMethod
-from betty.test.job.scheduler import StaticScheduler
+from betty.uis.no_op import NoOpUi
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, MutableSet
 
     from betty.job.executor import Executor
-
-
-async def _sleep() -> None:
-    await sleep(999)
 
 
 class ExecutorTestBase:
@@ -50,9 +39,10 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.__aexit__` implementations.
         """
-        scheduler = StaticScheduler(Context(), [Cancelled()])
+        scheduler = Scheduler(ui=NoOpUi())
         async with new_sut(scheduler):
-            pass
+            await scheduler.release()
+            await scheduler.cancel(RuntimeError("Oops!"))
 
     async def test___aexit___with_scheduler_completed(
         self, new_sut: Callable[[Scheduler], Executor]
@@ -60,8 +50,8 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.__aexit__` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
-        async with new_sut(scheduler):
+        scheduler = Scheduler(ui=NoOpUi())
+        async with new_sut(scheduler), scheduler:
             pass
 
     async def test___aexit___with_arbitrary_exception(
@@ -71,7 +61,7 @@ class ExecutorTestBase:
         Tests :py:meth:`betty.job.executor.Executor.__aexit__` implementations.
         """
         exception = RuntimeError()
-        scheduler = StaticScheduler(Context(), [_sleep for _ in range(999)])
+        scheduler = Scheduler(ui=NoOpUi())
         with pytest.raises(type(exception)) as exc_info:
             async with new_sut(scheduler):
                 raise exception
@@ -81,9 +71,11 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.start` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
+        scheduler = Scheduler(ui=NoOpUi())
         sut = new_sut(scheduler)
         await sut.start()
+        async with scheduler:
+            pass
         await sut.complete()
 
     async def test_start__when_started(
@@ -92,10 +84,12 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.start` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
+        scheduler = Scheduler(ui=NoOpUi())
         sut = new_sut(scheduler)
         await sut.start()
         await sut.start()
+        async with scheduler:
+            pass
         await sut.complete()
 
     @pytest.mark.parametrize(
@@ -111,23 +105,25 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.complete` implementations.
         """
-        actual = []
 
-        def _build_batch(batch_index: int) -> ScheduledJobBatch:
-            async def _batch() -> None:
-                actual.append(f"batch:{batch_index}")
+        class _Job(Job):
+            def __init__(self, job_id: str, carrier: MutableSet[str], /):
+                super().__init__(job_id)
+                self._carrier = carrier
 
-            return _batch
+            @override
+            async def do(self, scheduler: Scheduler, /) -> None:
+                self._carrier.add(self.id)
 
-        expected = [f"batch:{batch_index}" for batch_index in range(batch_count)]
+        actual = set()
 
-        scheduler = StaticScheduler(
-            Context(), [_build_batch(batch_index) for batch_index in range(batch_count)]
+        scheduler = Scheduler(ui=NoOpUi())
+        await scheduler.add(
+            *(_Job(str(batch_index), actual) for batch_index in range(batch_count))
         )
-        sut = new_sut(scheduler)
-        await sut.start()
-        await sut.complete()
-        assert actual == expected
+        async with new_sut(scheduler), scheduler:
+            pass
+        assert actual == set(map(str, range(batch_count)))
 
     async def test_complete__when_not_started(
         self, new_sut: Callable[[Scheduler], Executor]
@@ -135,8 +131,7 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.complete` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
-        sut = new_sut(scheduler)
+        sut = new_sut(Scheduler(ui=NoOpUi()))
         await sut.complete()
 
     async def test_complete__when_completed(
@@ -145,20 +140,25 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.complete` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
+        scheduler = Scheduler(ui=NoOpUi())
         sut = new_sut(scheduler)
         await sut.start()
+        async with scheduler:
+            pass
         await sut.complete()
         await sut.complete()
 
-    async def test_cancel(self, new_sut: Callable[[Scheduler], Executor]) -> None:
+    async def test_cancel__when_started(
+        self, new_sut: Callable[[Scheduler], Executor]
+    ) -> None:
         """
         Tests :py:meth:`betty.job.executor.Executor.cancel` implementations.
         """
-        scheduler = StaticScheduler(Context(), [_sleep for _ in range(999)])
+        scheduler = Scheduler(ui=NoOpUi())
         sut = new_sut(scheduler)
         await sut.start()
-        await sut.cancel()
+        async with scheduler:
+            await sut.cancel()
 
     async def test_cancel__when_not_started(
         self, new_sut: Callable[[Scheduler], Executor]
@@ -166,8 +166,7 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.cancel` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
-        sut = new_sut(scheduler)
+        sut = new_sut(Scheduler(ui=NoOpUi()))
         await sut.cancel()
 
     async def test_cancel__when_cancelled(
@@ -176,8 +175,7 @@ class ExecutorTestBase:
         """
         Tests :py:meth:`betty.job.executor.Executor.cancel` implementations.
         """
-        scheduler = StaticScheduler(Context(), [])
-        sut = new_sut(scheduler)
+        sut = new_sut(Scheduler(ui=NoOpUi()))
         await sut.start()
         await sut.cancel()
         await sut.cancel()

@@ -11,7 +11,7 @@ __lazy_modules__ = {
     "betty.entity",
     "betty.job",
     "betty.job.executor.threading",
-    "betty.job.scheduler.default",
+    "betty.job.scheduler",
     "betty.jobs.generate_entity",
     "betty.jobs.generate_entity_html",
     "betty.jobs.generate_entity_type",
@@ -40,7 +40,7 @@ from betty.entities.file import File
 from betty.entity import EntityDefinition
 from betty.job import Context, Job
 from betty.job.executor.threading import ThreadPoolExecutor
-from betty.job.scheduler.default import DefaultScheduler
+from betty.job.scheduler import Scheduler
 from betty.jobs.generate_entity import GenerateEntity
 from betty.jobs.generate_entity_html import GenerateEntityHtml
 from betty.jobs.generate_entity_type import GenerateEntityType
@@ -58,7 +58,6 @@ from betty.jobs.generate_www_directory import GenerateWwwDirectory
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
 
-    from betty.job.scheduler import Scheduler
     from betty.project import Project
 
 
@@ -88,7 +87,7 @@ async def generate(project: Project, *, context: Context | None = None) -> None:
     await context.progress.done()
 
     threading_concurrency = cpu_count() or 2
-    scheduler = DefaultScheduler(context=context, ui=project.app.ui)
+    scheduler = Scheduler(context=context, ui=project.app.ui)
     async with ThreadPoolExecutor(
         scheduler,
         async_concurrency=ceil(max_strands / threading_concurrency),

@@ -1,5 +1,5 @@
 """
-Betty's default job scheduler.
+Job scheduling.
 """
 
 from __future__ import annotations
@@ -7,6 +7,7 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.concurrent",
     "betty.job",
+    "betty.typing",
     "betty.user",
     "collections",
     "collections.abc",
@@ -17,36 +18,96 @@ from collections import defaultdict
 from collections.abc import AsyncGenerator, Iterable
 from contextlib import asynccontextmanager
 from graphlib import CycleError, TopologicalSorter
-from typing import TYPE_CHECKING, cast, final, override
+from typing import TYPE_CHECKING, Final, Self, cast, final
 
 from typing_extensions import sentinel
 
 from betty.concurrent import ThreadSafeLock, backoff
 from betty.job import Context, Job
-from betty.job.scheduler import (
-    Cancelled,
-    Completed,
-    CyclicDependencyError,
-    DuplicateJobError,
-    Released,
-    ScheduledJobBatch,
-    Scheduler,
-    UnknownJobError,
-)
+from betty.typing import Unreachable
 from betty.user import Severity
 
 if TYPE_CHECKING:
     from collections.abc import (
+        AsyncIterator,
         Awaitable,
         Callable,
         MutableMapping,
         MutableSequence,
         Sequence,
     )
+    from types import TracebackType
 
     from betty.user.ui import Ui
 
+type ScheduledJobBatch = Callable[[], Awaitable[None]]
+"""
+A callable to call one or more jobs.
 
+The callable MUST cancel the scheduler if an error is raised.
+"""
+
+
+class Closed(Exception):
+    """
+    Raised when a scheduler is closed.
+    """
+
+
+class Cancelled(Closed):
+    """
+    Raised when a scheduler has cancelled.
+    """
+
+
+class Released(Exception):
+    """
+    Raised when a scheduler has been released.
+    """
+
+
+@final
+class CyclicDependencyError(Cancelled):
+    """
+    Raised when a scheduler has cancelled due to a cyclic dependency.
+    """
+
+    def __init__(self, job_ids: Sequence[str], /):
+        assert job_ids
+        cycle = " -> ".join(f'"{job_id}"' for job_id in job_ids)
+        super().__init__(f'Job "{job_ids[0]}" has cyclic dependencies: {cycle}.')
+
+
+@final
+class UnknownJobError(Cancelled):
+    """
+    Raised when a scheduler has cancelled due to an unknown job.
+    """
+
+    def __init__(self, job_id: str, /):
+        super().__init__(f'Job "{job_id}" was never added.')
+
+
+@final
+class DuplicateJobError(Cancelled):
+    """
+    Raised when a scheduler cannot add the same job (ID) more than once.
+    """
+
+    def __init__(self, job_id: str, /):
+        super().__init__(
+            f'Job "{job_id}" was added already, and cannot be added again.'
+        )
+
+
+@final
+class Completed(Closed):
+    """
+    Raised when a scheduler has completed.
+    """
+
+
+@final
 class _ScheduledJobBatch:
     def __init__(
         self,
@@ -76,13 +137,16 @@ _UnknownJob = sentinel("_UnknownJob")
 
 
 @final
-class DefaultScheduler(Scheduler):
+class Scheduler:
     """
-    Betty's default job scheduler.
+    The job scheduler.
     """
 
     def __init__(self, *, ui: Ui, context: Context | None = None):
-        super().__init__(context)
+        self.context: Final[Context] = Context() if context is None else context
+        """
+        The context for all jobs in this scheduler.
+        """
         self._ui = ui
         self._lock = ThreadSafeLock()
         self._released = False
@@ -116,8 +180,10 @@ class DefaultScheduler(Scheduler):
         if self._completed:
             raise Completed
 
-    @override
     async def add(self, *jobs: Job) -> None:
+        """
+        Add a new job.
+        """
         async with self._lock:
             self._assert_open()
             self._releasable_jobs_sorter = None
@@ -136,8 +202,13 @@ class DefaultScheduler(Scheduler):
                 )
             await self.context.progress.add(len(jobs))
 
-    @override
     async def release(self) -> None:
+        """
+        Release the scheduler.
+
+        Once called, jobs are released by :py:meth:`betty.job.scheduler.Scheduler.get`, and
+        new jobs with dependents can no longer be added.
+        """
         async with self._lock:
             self._released = True
 
@@ -194,15 +265,26 @@ class DefaultScheduler(Scheduler):
             ):
                 raise UnknownJobError(unknown_job_id)
 
-    @override
     async def get(self) -> ScheduledJobBatch:
+        """
+        Get a batch of jobs to execute.
+        """
         async with self._cancel_on_exception():
             async for _ in backoff():
                 async with self._lock:
                     batch = await self._get()
                     if batch is not None:
                         return batch
-        raise RuntimeError("This never happpens.")
+        raise Unreachable
+
+    async def __anext__(self) -> ScheduledJobBatch:
+        try:
+            return await self.get()
+        except Completed:
+            raise StopAsyncIteration from None
+
+    def __aiter__(self) -> AsyncIterator[ScheduledJobBatch]:
+        return self
 
     async def _get(self) -> ScheduledJobBatch | None:
         self._assert_open()
@@ -247,8 +329,10 @@ class DefaultScheduler(Scheduler):
             await self.cancel(exception)
             raise
 
-    @override
     async def cancel(self, reason: BaseException | None = None, /) -> None:
+        """
+        Close the scheduler and cancel any pending jobs.
+        """
         async with self._lock:
             if not self._is_open():
                 return
@@ -256,8 +340,10 @@ class DefaultScheduler(Scheduler):
             self._cancelled = True
             self._cancelled_reason = reason
 
-    @override
     async def complete(self) -> None:
+        """
+        Close the scheduler and wait for any pending jobs to complete.
+        """
         async with self._cancel_on_exception():
             async for _ in backoff():
                 async with self._lock:
@@ -271,3 +357,18 @@ class DefaultScheduler(Scheduler):
                     ):
                         self._completed = True
                         return
+
+    async def __aenter__(self) -> Self:
+        await self.release()
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        if exc_val is None:
+            await self.complete()
+        else:
+            await self.cancel(exc_val)
