@@ -2,7 +2,7 @@ __lazy_modules__ = {
     "betty.content_builders.raspberry_mint_families",
     "betty.document",
     "betty.entities.person",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -12,7 +12,7 @@ from betty.document import Document
 from betty.entities.event import Event
 from betty.entities.person import Person
 from betty.entities.place import Place
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestFamilies:

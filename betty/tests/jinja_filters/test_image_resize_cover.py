@@ -2,7 +2,7 @@ __lazy_modules__ = {
     "PIL",
     "betty.job",
     "betty.media_types",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
     "pathlib",
     "puremagic",
@@ -23,8 +23,8 @@ from betty.entities.file_reference import FileReference
 from betty.job import Context
 from betty.media_type import MediaType
 from betty.media_types import svg
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
-from betty.test_utils.conftest import AssertJinja
+from betty.test.associations.has_file_references import DummyHasFileReferences
+from betty.test.conftest import AssertJinja
 
 _test_filter_image_resize_cover_image_path: Final[Path] = (
     builtin_asset_directory / "public" / "static" / "betty-512x512.png"

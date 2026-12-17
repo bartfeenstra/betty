@@ -7,7 +7,7 @@ import pytest
 from betty.associations.to_many import ToMany
 from betty.entity import Entity, EntityDefinition
 from betty.freezers.attr import AttrFreezable
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 
 if TYPE_CHECKING:
     from betty.association import Associate

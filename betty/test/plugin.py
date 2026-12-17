@@ -15,7 +15,7 @@ from betty.plugin.factory import (
     PluginManufacturer,
     PluginManufacturerDefinition,
 )
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 
 
 class DummyPlugin(HasDefinition["DummyPluginDefinition"]):

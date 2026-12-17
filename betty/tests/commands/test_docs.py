@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.commands.docs",
     "betty.console",
     "betty.servers.no_op",
-    "betty.test_utils.console",
+    "betty.test.console",
     "pytest_mock",
 }
 
@@ -13,7 +13,7 @@ from betty.app import App
 from betty.commands.docs import Docs
 from betty.console import ExitCode
 from betty.servers.no_op import NoOpServer
-from betty.test_utils.console import run
+from betty.test.console import run
 
 
 class TestDocs:

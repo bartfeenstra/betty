@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.file",
     "betty.project",
     "betty.servers.no_op",
-    "betty.test_utils.console",
+    "betty.test.console",
     "json",
     "pathlib",
     "pytest_mock",
@@ -23,7 +23,7 @@ from betty.console import ExitCode
 from betty.file import write
 from betty.project import ProjectConfig
 from betty.servers.no_op import NoOpServer
-from betty.test_utils.console import run
+from betty.test.console import run
 from betty.tests.conftest import Duration
 
 

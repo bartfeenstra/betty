@@ -17,7 +17,7 @@ __lazy_modules__ = {
     "betty.role",
     "betty.roles.attendee",
     "betty.roles.subject",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "gzip",
     "pathlib",
     "tempfile",
@@ -45,7 +45,7 @@ from betty.project import Project
 from betty.role import RoleManufacturer
 from betty.roles.attendee import Attendee
 from betty.roles.subject import Subject
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestGramps:

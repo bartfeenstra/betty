@@ -8,7 +8,7 @@ from betty.project import Project
 from betty.service_providers.wiki import Wiki
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestWiki:

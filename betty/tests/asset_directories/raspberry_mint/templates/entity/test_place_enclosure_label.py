@@ -2,13 +2,13 @@ __lazy_modules__ = {
     "betty.document",
     "betty.entities.enclosure",
     "betty.entities.place",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.document import Document, EntityContexts
 from betty.entities.enclosure import Enclosure
 from betty.entities.place import Place
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

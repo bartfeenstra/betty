@@ -5,7 +5,7 @@ from betty.attrs.plugin_manufacturer_sequence import (
 )
 from betty.classtools.init import Init
 from betty.collections.sequence.adapter import MutableSequenceAdapter
-from betty.test_utils.plugin import DummyPluginManufacturer, DummyPluginOne
+from betty.test.plugin import DummyPluginManufacturer, DummyPluginOne
 
 
 class _Owner(Init):

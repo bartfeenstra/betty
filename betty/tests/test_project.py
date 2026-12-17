@@ -23,7 +23,7 @@ from betty.service_provider import ServiceProvider, ServiceProviderDefinition
 
 if TYPE_CHECKING:
     from betty.app import App
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 @ServiceProviderDefinition("dummy-service-provider", label="-")

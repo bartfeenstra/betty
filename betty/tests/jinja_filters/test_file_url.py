@@ -1,9 +1,9 @@
-__lazy_modules__ = {"betty.entities.file", "betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.entities.file", "betty.test.conftest"}
 
 import pytest
 
 from betty.entities.file import File
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class TestFileUrl:

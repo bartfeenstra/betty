@@ -4,12 +4,12 @@ Servers that do nothing.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.test_utils.user.ui"}
+__lazy_modules__ = {"betty.test.user.ui"}
 
 from typing import Any, final, override
 
 from betty.server import Server
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 
 
 @final

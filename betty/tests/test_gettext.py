@@ -8,7 +8,7 @@ __lazy_modules__ = {
     "betty.locale",
     "betty.localized",
     "betty.stores.file",
-    "betty.test_utils.gettext",
+    "betty.test.gettext",
 }
 
 from typing import TYPE_CHECKING, Final, override
@@ -30,8 +30,8 @@ from betty.gettext import (
 from betty.locale import default_locale
 from betty.localized import LocalizedStr
 from betty.stores.file import TransientBinaryFileStore
-from betty.test_utils.gettext import UntranslatedTranslations
-from betty.test_utils.locale import PotFileTestBase
+from betty.test.gettext import UntranslatedTranslations
+from betty.test.locale import PotFileTestBase
 
 if TYPE_CHECKING:
     from pathlib import Path

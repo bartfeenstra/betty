@@ -17,7 +17,7 @@ from betty.requirements.service import UnmetServiceRequirement
 from betty.service import ServiceLevel
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.single import SinglePluginServiceManager
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginTwo,

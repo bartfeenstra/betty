@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.entities.presence",
     "betty.entity",
     "betty.roles.subject",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
     "geopy",
     "typing",
@@ -24,7 +24,7 @@ from betty.entities.place import Place
 from betty.entities.presence import Presence
 from betty.entity import Entity
 from betty.roles.subject import Subject
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestMap:

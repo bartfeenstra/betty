@@ -6,8 +6,8 @@ __lazy_modules__ = {
     "betty.licenses.spdx",
     "betty.service",
     "betty.stores.file",
-    "betty.test_utils.conftest",
-    "betty.test_utils.user.ui",
+    "betty.test.conftest",
+    "betty.test.user.ui",
     "io",
     "json",
     "pathlib",
@@ -29,8 +29,8 @@ from betty.license import LicenseDefinition
 from betty.licenses.spdx import SpdxLicenseDiscoverer, spdx_license_id_to_license_id
 from betty.service import ServiceLevel
 from betty.stores.file import TransientBinaryFileStore
-from betty.test_utils.conftest import NewIsolatedApp
-from betty.test_utils.user.ui import StaticUi
+from betty.test.conftest import NewIsolatedApp
+from betty.test.user.ui import StaticUi
 
 if TYPE_CHECKING:
     from betty.portable import PortableMapping

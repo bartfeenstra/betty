@@ -9,7 +9,7 @@ __lazy_modules__ = {
     "betty.job.executor.asyncio",
     "betty.jobs.raise_exception",
     "betty.jobs.sleep",
-    "betty.test_utils",
+    "betty.test",
     "betty.typing",
     "collections.abc",
 }
@@ -35,7 +35,7 @@ from betty.job.scheduler import (
 )
 from betty.jobs.raise_exception import RaiseException
 from betty.jobs.sleep import Sleep
-from betty.test_utils import AbstractMethod
+from betty.test import AbstractMethod
 from betty.typing import Unreachable
 
 if TYPE_CHECKING:

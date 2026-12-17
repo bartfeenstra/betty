@@ -1,9 +1,9 @@
-__lazy_modules__ = {"betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.test.conftest"}
 
 import pytest
 from babel import Locale
 
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class TestToLanguageTag:

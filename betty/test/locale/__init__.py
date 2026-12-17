@@ -4,13 +4,7 @@ Test utilities for :py:mod:`betty.locale`.
 
 from __future__ import annotations
 
-__lazy_modules__ = {
-    "betty.pathlib",
-    "betty.test_utils",
-    "difflib",
-    "pathlib",
-    "tempfile",
-}
+__lazy_modules__ = {"betty.pathlib", "betty.test", "difflib", "pathlib", "tempfile"}
 
 import difflib
 from pathlib import Path
@@ -18,7 +12,7 @@ from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, final
 
 from betty.pathlib import resolve_path
-from betty.test_utils import AbstractMethod
+from betty.test import AbstractMethod
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.asset_directories",
     "betty.project",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
     "jinja2",
 }
@@ -13,7 +13,7 @@ from jinja2 import Environment
 
 from betty.asset_directories import raspberry_mint
 from betty.project import Project
-from betty.test_utils.conftest import AssertJinja, NewIsolatedProject
+from betty.test.conftest import AssertJinja, NewIsolatedProject
 
 
 @pytest.fixture

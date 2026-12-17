@@ -3,14 +3,14 @@ __lazy_modules__ = {
     "betty.document",
     "betty.entities.link",
     "betty.entities.person",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builders.raspberry_mint_see_also import SeeAlso
 from betty.document import Document
 from betty.entities.link import Link
 from betty.entities.person import Person
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestSeeAlso:

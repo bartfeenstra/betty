@@ -15,7 +15,7 @@ from betty.entities.source import Source
 from betty.privacy import Privacy
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

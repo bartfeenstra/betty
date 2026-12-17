@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from typing import Any, override
 
 from betty.stores.memory import MemoryStore, TransientMemoryStore
-from betty.test_utils.store import StoreTestBase, TransientStoreTestBase
+from betty.test.store import StoreTestBase, TransientStoreTestBase
 
 
 class _TestMemoryStore(StoreTestBase[Any]):

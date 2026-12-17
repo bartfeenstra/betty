@@ -5,9 +5,9 @@ __lazy_modules__ = {
     "betty.project",
     "betty.service",
     "betty.stores.file",
-    "betty.test_utils.conftest",
-    "betty.test_utils.console",
-    "betty.test_utils.user.ui",
+    "betty.test.conftest",
+    "betty.test.console",
+    "betty.test.user.ui",
     "betty.user.ui",
     "collections.abc",
     "contextlib",
@@ -30,9 +30,9 @@ from betty.file import write
 from betty.project import Project, ProjectConfig
 from betty.service import Service
 from betty.stores.file import TransientBinaryFileStore, TransientPickledFileStore
-from betty.test_utils.conftest import NewIsolatedApp, NewIsolatedProject
-from betty.test_utils.console import run
-from betty.test_utils.user.ui import StaticUi
+from betty.test.conftest import NewIsolatedApp, NewIsolatedProject
+from betty.test.console import run
+from betty.test.user.ui import StaticUi
 from betty.user.ui import Ui
 
 type AssertAppCacheDirectories = Callable[

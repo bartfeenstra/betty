@@ -643,7 +643,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     # We do not test our test utilities.
     **{
         str(path): MissingReason.INTERNAL
-        for path in (Path("betty") / "test_utils").rglob("**/*.py")
+        for path in (Path("betty") / "test").rglob("**/*.py")
     },
     "betty/types.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/url.py": {

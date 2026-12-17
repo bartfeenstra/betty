@@ -2,13 +2,13 @@ __lazy_modules__ = {
     "betty.project",
     "betty.project.generate",
     "betty.service_providers.trees",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.project import Project
 from betty.project.generate import generate
 from betty.service_providers.trees import Trees
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 from betty.tests.conftest import webpack_test
 
 

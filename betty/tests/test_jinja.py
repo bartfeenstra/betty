@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.jinja",
     "betty.job",
     "betty.locale",
-    "betty.test_utils",
+    "betty.test",
 }
 
 from typing import TYPE_CHECKING
@@ -14,13 +14,13 @@ from betty.document import Document
 from betty.jinja import make_copy_function, new_environment, resolve_template_names
 from betty.job import Context
 from betty.locale import default_locale_tag
-from betty.test_utils import Counter
+from betty.test import Counter
 
 if TYPE_CHECKING:
     from pathlib import Path
 
     from betty.project import Project
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 def test_resolve_template_names() -> None:

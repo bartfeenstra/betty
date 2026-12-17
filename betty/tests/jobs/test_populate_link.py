@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.entities.link",
     "betty.jobs.populate_link",
     "betty.localizer",
-    "betty.test_utils.job",
+    "betty.test.job",
 }
 
 import pytest
@@ -14,7 +14,7 @@ from aioresponses import aioresponses
 from betty.entities.link import Link
 from betty.jobs.populate_link import PopulateLink
 from betty.localizer import default_localizer
-from betty.test_utils.job import do
+from betty.test.job import do
 
 
 class TestPopulateLink:

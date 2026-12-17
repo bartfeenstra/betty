@@ -10,8 +10,8 @@ from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.definition.collection import (
     CollectionPluginDefinitionServiceManager,
 )
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginWithLifeCycle
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.plugin import DummyPluginDefinition, DummyPluginWithLifeCycle
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 

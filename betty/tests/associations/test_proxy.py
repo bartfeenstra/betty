@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.data",
     "betty.datas.aggregate.record",
     "betty.entity",
-    "betty.test_utils.entity",
+    "betty.test.entity",
     "betty.typing",
     "collections.abc",
     "pytest_mock",
@@ -20,7 +20,7 @@ from betty.associations.proxy import ProxyAssociation
 from betty.data import DataDefinition
 from betty.datas.aggregate.record import FieldDefinition
 from betty.entity import Entity
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 from betty.typing import Unreachable
 
 

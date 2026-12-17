@@ -1,14 +1,14 @@
 __lazy_modules__ = {
     "betty.jobs.generate_www_directory",
     "betty.project",
-    "betty.test_utils.conftest",
-    "betty.test_utils.job",
+    "betty.test.conftest",
+    "betty.test.job",
 }
 
 from betty.jobs.generate_www_directory import GenerateWwwDirectory
 from betty.project import Project, ProjectLocale
-from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.job import do
+from betty.test.conftest import NewIsolatedProject
+from betty.test.job import do
 
 
 class TestGenerateWwwDirectory:

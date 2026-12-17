@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.content_builders.raspberry_mint_columns",
     "betty.content_builders.render",
     "betty.document",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -19,7 +19,7 @@ from betty.content_builders.raspberry_mint_columns import (
 from betty.content_builders.render import Render, RenderConfig
 from betty.document import Document
 from betty.service_providers.raspberry_mint import Breakpoint, JustifyContent
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestColumnsConfig:

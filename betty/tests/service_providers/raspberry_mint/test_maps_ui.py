@@ -11,7 +11,7 @@ from typing import override
 from betty.definition.id import ResolvableId
 from betty.service_provider import ServiceProviderDefinition
 from betty.service_providers.raspberry_mint import RaspberryMint
-from betty.test_utils.service_providers.maps import MapsTestBase
+from betty.test.service_providers.maps import MapsTestBase
 
 
 class TestMaps(MapsTestBase):

@@ -1,10 +1,10 @@
-__lazy_modules__ = {"betty.entities.link", "betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.entities.link", "betty.test.conftest"}
 
 from betty.associations.has_links import HasLinks
 from betty.entities.link import Link
 from betty.entity import EntityDefinition
-from betty.test_utils.conftest import AssertJinja
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.conftest import AssertJinja
+from betty.test.locale.localizable import dummy_countable_localizable
 
 
 @EntityDefinition(

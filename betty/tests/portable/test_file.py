@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.exception",
     "betty.portable.file",
     "betty.serializers.json",
-    "betty.test_utils.data",
+    "betty.test.data",
     "json",
     "pathlib",
     "pytest",
@@ -18,7 +18,7 @@ from betty.error import FileNotFound
 from betty.exception import HumanFacingException
 from betty.portable.file import assert_load_file, dump_file
 from betty.serializers.json import Json
-from betty.test_utils.data import DummyData
+from betty.test.data import DummyData
 
 
 def test_assert_load_file__with_file_not_found(tmp_path: Path) -> None:

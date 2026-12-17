@@ -1,12 +1,8 @@
-__lazy_modules__ = {
-    "betty.entities.event",
-    "betty.privacy",
-    "betty.test_utils.conftest",
-}
+__lazy_modules__ = {"betty.entities.event", "betty.privacy", "betty.test.conftest"}
 
 from betty.entities.event import Event
 from betty.privacy import Privacy
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

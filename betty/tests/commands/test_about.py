@@ -2,8 +2,8 @@ __lazy_modules__ = {
     "betty.commands.about",
     "betty.file",
     "betty.project",
-    "betty.test_utils.conftest",
-    "betty.test_utils.console",
+    "betty.test.conftest",
+    "betty.test.console",
     "betty.uis.console",
     "json",
     "pathlib",
@@ -15,8 +15,8 @@ from pathlib import Path
 from betty.commands.about import About
 from betty.file import write
 from betty.project import ProjectConfig
-from betty.test_utils.conftest import NewIsolatedApp
-from betty.test_utils.console import run
+from betty.test.conftest import NewIsolatedApp
+from betty.test.console import run
 from betty.uis.console import Console
 
 

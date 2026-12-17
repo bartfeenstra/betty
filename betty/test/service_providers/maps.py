@@ -12,7 +12,7 @@ __lazy_modules__ = {
     "betty.servers",
     "betty.service_provider",
     "betty.service_providers.maps",
-    "betty.test_utils",
+    "betty.test",
     "geopy",
     "pathlib",
     "playwright.async_api",
@@ -39,7 +39,7 @@ from betty.service_provider import (
     ServiceProviderManufacturer,
 )
 from betty.service_providers.maps import Maps
-from betty.test_utils import AbstractMethod
+from betty.test import AbstractMethod
 from betty.tests.conftest import playwright_test, webpack_test
 
 if TYPE_CHECKING:

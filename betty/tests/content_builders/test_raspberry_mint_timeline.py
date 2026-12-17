@@ -6,7 +6,7 @@ __lazy_modules__ = {
     "betty.entities.event",
     "betty.entities.presence",
     "betty.roles.subject",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -20,7 +20,7 @@ from betty.entities.person import Person
 from betty.entities.place import Place
 from betty.entities.presence import Presence
 from betty.roles.subject import Subject
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestTimeline:

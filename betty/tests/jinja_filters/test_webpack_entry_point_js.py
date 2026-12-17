@@ -1,12 +1,12 @@
 __lazy_modules__ = {
     "betty.project",
     "betty.service_providers.webpack",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.project import Project
 from betty.service_providers.webpack import Webpack
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class TestWebpackEntryPointJs:

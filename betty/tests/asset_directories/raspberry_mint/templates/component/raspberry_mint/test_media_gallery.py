@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.entities.file_reference",
     "betty.media_type",
     "betty.privacy",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "pathlib",
 }
 
@@ -18,7 +18,7 @@ from betty.entities.file import File
 from betty.entities.file_reference import FileReference
 from betty.media_type import MediaType
 from betty.privacy import Privacy
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

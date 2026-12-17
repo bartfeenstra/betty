@@ -14,8 +14,8 @@ from betty.plugin.factory import (
 )
 from betty.service import ServiceLevel
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.data import DummyData
-from betty.test_utils.plugin import (
+from betty.test.data import DummyData
+from betty.test.plugin import (
     DummyPlugin,
     DummyPluginDefinition,
     DummyPluginManufacturer,

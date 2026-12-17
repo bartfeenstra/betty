@@ -2,13 +2,13 @@ __lazy_modules__ = {"betty.definition"}
 
 from betty.definition import ResolvableDefinition
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginThree,
     DummyPluginTwo,
 )
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 

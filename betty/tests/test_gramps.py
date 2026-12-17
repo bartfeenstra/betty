@@ -23,7 +23,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.roles.subject",
     "betty.subprocess",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "betty.typing",
     "betty.user",
     "gzip",
@@ -75,7 +75,7 @@ from betty.privacy import Privacy
 from betty.project import Project
 from betty.roles.subject import Subject
 from betty.subprocess import CalledSubprocessError
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.typing import Unreachable
 from betty.user import Severity
 
@@ -87,7 +87,7 @@ if TYPE_CHECKING:
     from betty.event_type import ResolvableEventTypeManufacturer
     from betty.place_type import ResolvablePlaceTypeManufacturer
     from betty.role import ResolvableRoleManufacturer
-    from betty.test_utils.conftest import NewIsolatedApp, NewIsolatedProject
+    from betty.test.conftest import NewIsolatedApp, NewIsolatedProject
 
 
 def test_machinify() -> None:

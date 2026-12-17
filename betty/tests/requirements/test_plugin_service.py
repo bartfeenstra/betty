@@ -23,7 +23,7 @@ from betty.services.plugin import (
     PluginServiceRequirement,
 )
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginThree,

@@ -2,13 +2,13 @@ __lazy_modules__ = {
     "betty.entities.citation",
     "betty.entities.source",
     "betty.privacy",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.entities.citation import Citation
 from betty.entities.source import Source
 from betty.privacy import Privacy
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

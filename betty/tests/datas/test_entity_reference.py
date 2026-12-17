@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.datas.entity_reference", "betty.test_utils.entity"}
+__lazy_modules__ = {"betty.datas.entity_reference", "betty.test.entity"}
 
 from betty.datas.entity_reference import EntityReference
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 
 
 class TestEntityReference:

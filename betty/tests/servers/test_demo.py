@@ -15,7 +15,7 @@ from betty.tests.conftest import Duration
 if TYPE_CHECKING:
     from pytest_mock import MockerFixture
 
-    from betty.test_utils.conftest import NewIsolatedApp
+    from betty.test.conftest import NewIsolatedApp
 
 
 @pytest.mark.usefixtures("demo_project_aioresponses")

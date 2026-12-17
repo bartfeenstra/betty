@@ -8,7 +8,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.project.generate",
     "betty.service_providers.raspberry_mint",
-    "betty.test_utils.entity",
+    "betty.test.entity",
     "pytest",
 }
 
@@ -27,11 +27,11 @@ from betty.service_providers.raspberry_mint import (
     RaspberryMintConfig,
     Region,
 )
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 from betty.tests.conftest import webpack_test
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestRaspberryMint:

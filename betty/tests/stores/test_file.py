@@ -14,7 +14,7 @@ from betty.stores.file import (
     TransientBinaryFileStore,
     TransientPickledFileStore,
 )
-from betty.test_utils.store import StoreTestBase, TransientStoreTestBase
+from betty.test.store import StoreTestBase, TransientStoreTestBase
 
 
 class _TestPickledFileStore(StoreTestBase[Any]):

@@ -11,7 +11,7 @@ from betty.datas.plugin.definition import (
 )
 from betty.freezers.attr import AttrFreezable
 from betty.plugin import PluginDefinition, PluginTypeDefinition
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 from betty.typing import Unreachable
 
 

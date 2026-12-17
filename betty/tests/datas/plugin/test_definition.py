@@ -10,7 +10,7 @@ from betty.datas.plugin.definition import (
 from betty.localizer import default_localizer
 from betty.plugin import PluginDefinition, PluginTypeDefinition
 from betty.portable import KeyedPorter
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 from betty.typing import Unreachable
 
 

@@ -9,14 +9,14 @@ from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.instance.collection import (
     CollectionPluginInstanceServiceManager,
 )
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPlugin,
     DummyPluginDefinition,
     DummyPluginManufacturer,
     DummyPluginWithLifeCycle,
     ManufacturableDummyPlugin,
 )
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 

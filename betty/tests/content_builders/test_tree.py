@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.document",
     "betty.entities.person",
     "betty.entity",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
 }
 
@@ -17,7 +17,7 @@ from betty.entities.event import Event
 from betty.entities.person import Person
 from betty.entities.place import Place
 from betty.entity import Entity
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestTree:

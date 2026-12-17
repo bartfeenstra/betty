@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.jobs.derive_ancestry",
     "betty.project",
-    "betty.test_utils.job",
+    "betty.test.job",
     "pytest_mock",
 }
 
@@ -9,7 +9,7 @@ from pytest_mock import MockerFixture
 
 from betty.jobs.derive_ancestry import DeriveAncestry
 from betty.project import Project
-from betty.test_utils.job import do
+from betty.test.job import do
 
 
 class TestDeriveAncestry:

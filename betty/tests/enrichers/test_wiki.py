@@ -17,7 +17,7 @@ from betty.project import Project
 if TYPE_CHECKING:
     from pytest_mock import MockerFixture
 
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestWiki:

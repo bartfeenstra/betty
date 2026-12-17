@@ -1,15 +1,11 @@
 from __future__ import annotations
 
-__lazy_modules__ = {
-    "betty.services.plugin.discovery",
-    "betty.test_utils.plugin",
-    "pytest",
-}
+__lazy_modules__ = {"betty.services.plugin.discovery", "betty.test.plugin", "pytest"}
 
 import pytest
 
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
+from betty.test.plugin import DummyPluginDefinition, DummyPluginOne
 
 
 class TestHasPluginDiscovery:

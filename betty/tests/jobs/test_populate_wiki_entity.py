@@ -5,9 +5,9 @@ __lazy_modules__ = {
     "betty.localizer",
     "betty.project",
     "betty.service_providers.wiki",
-    "betty.test_utils.conftest",
-    "betty.test_utils.entity",
-    "betty.test_utils.job",
+    "betty.test.conftest",
+    "betty.test.entity",
+    "betty.test.job",
     "pytest_mock",
 }
 
@@ -19,9 +19,9 @@ from betty.jobs.populate_wiki_entity import PopulateWikiEntity
 from betty.localizer import default_localizer
 from betty.project import Project
 from betty.service_providers.wiki import Wiki
-from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.entity import DummyEntityOne
-from betty.test_utils.job import do
+from betty.test.conftest import NewIsolatedProject
+from betty.test.entity import DummyEntityOne
+from betty.test.job import do
 
 
 class TestPopulateWikiEntity:

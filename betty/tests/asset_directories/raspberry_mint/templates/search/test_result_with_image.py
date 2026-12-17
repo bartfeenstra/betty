@@ -4,8 +4,8 @@ __lazy_modules__ = {
     "betty.entities.file_reference",
     "betty.localizer",
     "betty.media_type",
-    "betty.test_utils.associations.has_file_references",
-    "betty.test_utils.conftest",
+    "betty.test.associations.has_file_references",
+    "betty.test.conftest",
     "pathlib",
 }
 
@@ -17,8 +17,8 @@ from betty.entities.file import File
 from betty.entities.file_reference import FileReference
 from betty.localizer import default_localizer
 from betty.media_type import MediaType
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
-from betty.test_utils.conftest import AssertJinja
+from betty.test.associations.has_file_references import DummyHasFileReferences
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

@@ -15,7 +15,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.roles.subject",
     "betty.service_providers._theme",
-    "betty.test_utils.associations.has_file_references",
+    "betty.test.associations.has_file_references",
     "pathlib",
 }
 
@@ -43,7 +43,7 @@ from betty.service_providers._theme import (
     associated_file_references,
     person_timeline_events,
 )
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
+from betty.test.associations.has_file_references import DummyHasFileReferences
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

@@ -1,11 +1,11 @@
-__lazy_modules__ = {"betty.test_utils.user.ui", "betty.user.logging"}
+__lazy_modules__ = {"betty.test.user.ui", "betty.user.logging"}
 
 import logging
 from typing import override
 
 import pytest
 
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.user.logging import UiHandler, log_level_to_severity
 
 

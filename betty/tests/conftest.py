@@ -16,7 +16,7 @@ from warnings import filterwarnings
 import aiohttp
 import pytest
 
-from betty.test_utils.conftest import *  # noqa: F403
+from betty.test.conftest import *  # noqa: F403
 from betty.warnings import BettyDeprecationWarning
 
 type Markable = Callable[..., object] | type

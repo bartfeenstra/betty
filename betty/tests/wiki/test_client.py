@@ -3,7 +3,7 @@ from __future__ import annotations
 __lazy_modules__ = {
     "aiohttp",
     "betty.media_types",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "urllib.parse",
 }
 
@@ -16,7 +16,7 @@ from aiohttp import ClientSession
 from geopy import Point
 
 from betty.media_types import svg
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.wiki.client import Client, ClientError, Summary
 
 if TYPE_CHECKING:

@@ -11,7 +11,7 @@ __lazy_modules__ = {
     "betty.localizer",
     "betty.privacy",
     "betty.roles.subject",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.entities.citation import Citation
@@ -26,7 +26,7 @@ from betty.genders.non_binary import NonBinary
 from betty.localizer import default_localizer
 from betty.privacy import Privacy
 from betty.roles.subject import Subject
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

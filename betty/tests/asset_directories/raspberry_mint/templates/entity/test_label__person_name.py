@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.entities.person_name",
     "betty.entities.source",
     "betty.privacy",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.document import Document, EntityContexts
@@ -14,7 +14,7 @@ from betty.entities.person import Person
 from betty.entities.person_name import PersonName
 from betty.entities.source import Source
 from betty.privacy import Privacy
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal_with_individual_name(

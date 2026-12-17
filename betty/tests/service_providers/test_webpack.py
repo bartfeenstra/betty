@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.project.generate",
     "betty.service_providers.webpack",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "pathlib",
     "pytest_mock",
 }
@@ -16,7 +16,7 @@ from betty.file import read, write
 from betty.project import Project
 from betty.project.generate import generate
 from betty.service_providers.webpack import Webpack
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestWebpack:

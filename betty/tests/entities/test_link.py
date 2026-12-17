@@ -3,12 +3,12 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.entities.link",
     "betty.localizer",
-    "betty.test_utils.associations.has_links",
+    "betty.test.associations.has_links",
 }
 
 from betty.entities.link import Link
 from betty.localizer import default_localizer
-from betty.test_utils.associations.has_links import DummyHasLinks
+from betty.test.associations.has_links import DummyHasLinks
 
 
 class TestLink:

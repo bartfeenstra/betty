@@ -19,7 +19,7 @@ from betty.project import Project
 if TYPE_CHECKING:
     from aioresponses import aioresponses
 
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestPopulateLinks:

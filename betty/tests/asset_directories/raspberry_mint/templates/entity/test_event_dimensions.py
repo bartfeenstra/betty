@@ -7,7 +7,7 @@ __lazy_modules__ = {
     "betty.entities.place_name",
     "betty.entities.source",
     "betty.event_types.birth",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.date import Date
@@ -18,7 +18,7 @@ from betty.entities.place import Place
 from betty.entities.place_name import PlaceName
 from betty.entities.source import Source
 from betty.event_types.birth import Birth
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

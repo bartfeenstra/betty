@@ -1,8 +1,8 @@
-__lazy_modules__ = {"betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.test.conftest"}
 
 from typing import TYPE_CHECKING, Any
 
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

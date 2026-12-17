@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.content_builders.raspberry_mint_incomplete_translation_warning",
     "betty.document",
     "betty.localizer",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "pathlib",
 }
 
@@ -16,7 +16,7 @@ from betty.content_builders.raspberry_mint_incomplete_translation_warning import
 )
 from betty.document import Document
 from betty.localizer import Localizer
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestIncompleteTranslationWarning:

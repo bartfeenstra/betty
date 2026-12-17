@@ -9,9 +9,9 @@ __lazy_modules__ = {
     "betty.portable.file",
     "betty.project",
     "betty.serializers.json",
-    "betty.test_utils.conftest",
-    "betty.test_utils.console",
-    "betty.test_utils.user.ui",
+    "betty.test.conftest",
+    "betty.test.console",
+    "betty.test.user.ui",
     "pathlib",
 }
 
@@ -28,9 +28,9 @@ from betty.plugin.factory import NoPluginData
 from betty.portable.file import assert_load_file
 from betty.project import ProjectConfig
 from betty.serializers.json import Json
-from betty.test_utils.conftest import NewIsolatedApp
-from betty.test_utils.console import run
-from betty.test_utils.user.ui import StaticUi
+from betty.test.conftest import NewIsolatedApp
+from betty.test.console import run
+from betty.test.user.ui import StaticUi
 
 
 def _assert_new(configuration_file: Path) -> ProjectConfig:

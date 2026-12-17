@@ -1,7 +1,7 @@
 """
 Betty/pytest test utilities.
 
-Add ``from betty.test_utils.conftest import *`` to your project's ``conftest.py``
+Add ``from betty.test.conftest import *`` to your project's ``conftest.py``
 to start using these utilities.
 """
 

@@ -2,8 +2,8 @@ __lazy_modules__ = {
     "betty.entities.person",
     "betty.project",
     "betty.project.generate",
-    "betty.test_utils.conftest",
-    "betty.test_utils.jinja",
+    "betty.test.conftest",
+    "betty.test.jinja",
     "pathlib",
 }
 
@@ -12,8 +12,8 @@ from pathlib import Path
 from betty.entities.person import Person
 from betty.project import Project, ProjectLocale
 from betty.project.generate import generate
-from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.jinja import assert_betty_html
+from betty.test.conftest import NewIsolatedProject
+from betty.test.jinja import assert_betty_html
 
 
 async def test_generate__html_lang(

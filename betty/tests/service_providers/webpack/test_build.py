@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.pathlib",
     "betty.project",
     "betty.service",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "collections.abc",
     "pathlib",
     "pytest",
@@ -25,7 +25,7 @@ from betty.project import Project
 from betty.service import ServiceLevel
 from betty.service_provider import ServiceProvider, ServiceProviderDefinition
 from betty.service_providers.webpack.build import Builder, EntryPointProvider
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.tests.conftest import webpack_test
 
 

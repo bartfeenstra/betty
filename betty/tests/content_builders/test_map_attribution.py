@@ -1,12 +1,12 @@
 __lazy_modules__ = {
     "betty.content_builders.map_attribution",
     "betty.document",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builders.map_attribution import MapAttribution
 from betty.document import Document
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestMapAttribution:

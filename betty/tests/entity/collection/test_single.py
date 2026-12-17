@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING, override
 import pytest
 
 from betty.entity.collection.single import SingleTypeEntityCollection
-from betty.test_utils.entity import DummyEntityOne
-from betty.test_utils.entity.collection import EntityCollectionTestBase
+from betty.test.entity import DummyEntityOne
+from betty.test.entity.collection import EntityCollectionTestBase
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

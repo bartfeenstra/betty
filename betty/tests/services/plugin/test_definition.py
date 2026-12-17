@@ -4,7 +4,7 @@ from typing import override
 
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.definition import PluginDefinitionServiceManager
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
+from betty.test.plugin import DummyPluginDefinition, DummyPluginOne
 from betty.typing import Unreachable
 
 

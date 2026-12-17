@@ -1,7 +1,7 @@
-__lazy_modules__ = {"betty.html.attributes", "betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.html.attributes", "betty.test.conftest"}
 
 from betty.html.attributes import Attributes
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

@@ -17,7 +17,7 @@ from betty.service import Service
 from betty.services.plugin import PluginServiceContainer, PluginServiceManager
 from betty.services.plugin.definition.collection.catalog import PluginDefinitionsService
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginManufacturer,
     DummyPluginOne,
@@ -25,7 +25,7 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.typing import Unreachable
 
 

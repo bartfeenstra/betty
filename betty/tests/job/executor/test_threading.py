@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, override
 import pytest
 
 from betty.job.executor.threading import ThreadPoolExecutor
-from betty.test_utils.job.executor import ExecutorTestBase
+from betty.test.job.executor import ExecutorTestBase
 
 if TYPE_CHECKING:
     from collections.abc import Callable

@@ -7,7 +7,7 @@ from __future__ import annotations
 from betty.associations.has_file_references import HasFileReferences
 from betty.entity import EntityDefinition
 from betty.freezers.attr import AttrFreezable
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 
 
 @EntityDefinition(
