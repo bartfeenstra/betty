@@ -278,12 +278,15 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
     "betty/job/executor/__init__.py": {
         "Executor": MissingReason.ABSTRACT_CLS,
     },
-    "betty/job/scheduler/__init__.py": {
+    "betty/job/scheduler.py": {
         "Cancelled": MissingReason.STATIC_CONTENT_ONLY,
         "Closed": MissingReason.STATIC_CONTENT_ONLY,
         "Completed": MissingReason.STATIC_CONTENT_ONLY,
         "Released": MissingReason.STATIC_CONTENT_ONLY,
-        "Scheduler": MissingReason.ABSTRACT_CLS,
+        "Scheduler": {
+            "__aenter__": MissingReason.COVERED_ELSEWHERE,
+            "__anext__": MissingReason.COVERED_ELSEWHERE,
+        },
     },
     "betty/js_resources.py": MissingReason.STATIC_CONTENT_ONLY,
     "betty/life_cycle/__init__.py": {

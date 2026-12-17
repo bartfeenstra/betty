@@ -9,7 +9,7 @@ __lazy_modules__ = {
     "betty.concurrent",
     "betty.job",
     "betty.job.executor.asyncio",
-    "betty.job.scheduler.default",
+    "betty.job.scheduler",
     "functools",
 }
 
@@ -24,7 +24,7 @@ from betty.definition.cls import ClsDefinition
 from betty.definition.human_facing import HumanFacingDefinition
 from betty.job import Context
 from betty.job.executor.asyncio import AsyncExecutor
-from betty.job.scheduler.default import DefaultScheduler
+from betty.job.scheduler import Scheduler
 from betty.localizables.gettext import _, ngettext
 from betty.plugin import PluginDefinition, PluginTypeDefinition
 from betty.plugin.factory import (
@@ -37,7 +37,6 @@ from betty.plugin.factory import (
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Collection
 
-    from betty.job.scheduler import Scheduler
     from betty.localizer import AnyLocalizable
     from betty.machine_name import ResolvableMachineName
     from betty.project import Project
@@ -195,7 +194,7 @@ async def _do_jobs[PluginT](
     plugins: Collection[PluginT],
     callback: Callable[[Scheduler, PluginT], Awaitable[None]],
 ) -> None:
-    scheduler = DefaultScheduler(context=context, ui=project.app.ui)
+    scheduler = Scheduler(context=context, ui=project.app.ui)
     async with AsyncExecutor(scheduler, concurrency=max_strands):
         await gather(*map(partial(callback, scheduler), plugins))
         await scheduler.release()
