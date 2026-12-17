@@ -7,6 +7,7 @@ __lazy_modules__ = {
     "betty.exception",
     "betty.project",
     "betty.project.generate",
+    "betty.service_providers.raspberry_mint",
     "betty.test_utils.entity",
     "pytest",
 }
@@ -26,7 +27,6 @@ from betty.service_providers.raspberry_mint import (
     RaspberryMintConfig,
     Region,
 )
-from betty.test_utils.data import DataTestBase
 from betty.test_utils.entity import DummyEntityOne
 from betty.tests.conftest import webpack_test
 
@@ -105,9 +105,7 @@ class TestRegion:
         assert Region.resolve("my-first-region") == "my-first-region"
 
 
-class TestRaspberryMintConfig(DataTestBase[RaspberryMintConfig]):
-    sut_cls = RaspberryMintConfig
-
+class TestRaspberryMintConfig:
     async def test_validate__should_validate_featured_entities_configuration(
         self, new_isolated_project: NewIsolatedProject
     ) -> None:

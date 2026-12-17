@@ -1,4 +1,5 @@
 __lazy_modules__ = {
+    "betty.content_builders.render",
     "betty.document",
     "betty.localizer",
     "betty.render",
@@ -14,12 +15,9 @@ from betty.localizables.static import StaticTranslations
 from betty.localizer import AnyLocalizable, Localizer
 from betty.render import RenderDispatcher
 from betty.renderers.plain_text import PlainText
-from betty.test_utils.data import DataTestBase
 
 
-class TestRenderConfig(DataTestBase[RenderConfig]):
-    sut_cls = RenderConfig
-
+class TestRenderConfig:
     def test_content(self) -> None:
         content = "Hello, world!"
         sut = RenderConfig(content)

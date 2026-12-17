@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"babel", "betty.test_utils.user.ui", "json"}
+__lazy_modules__ = {"babel", "betty.app", "betty.test_utils.user.ui", "json"}
 
 from json import dumps
 from typing import TYPE_CHECKING
@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 from babel import Locale
 
 from betty.app import App, AppConfig
-from betty.test_utils.data import DataTestBase
 from betty.test_utils.user.ui import StaticUi
 
 if TYPE_CHECKING:
@@ -67,9 +66,7 @@ class TestApp:
         assert isolated_app.serializers is isolated_app.serializers
 
 
-class TestAppConfig(DataTestBase[AppConfig]):
-    sut_cls = AppConfig
-
+class TestAppConfig:
     def test___init____minimal_locale(self) -> None:
         sut = AppConfig()
         assert sut.locale is None

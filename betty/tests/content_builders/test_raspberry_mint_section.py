@@ -1,5 +1,6 @@
 __lazy_modules__ = {
     "betty.content_builder",
+    "betty.content_builders.raspberry_mint_section",
     "betty.content_builders.render",
     "betty.content_builders.static",
     "betty.document",
@@ -12,12 +13,9 @@ from betty.content_builders.render import Render, RenderConfig
 from betty.content_builders.static import Static
 from betty.document import Document
 from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.data import DataTestBase
 
 
-class TestSectionConfig(DataTestBase[SectionConfig]):
-    sut_cls = SectionConfig
-
+class TestSectionConfig:
     def test_content(self) -> None:
         sut = SectionConfig(ContentBuilderManufacturer("my-first-content"), heading="-")
         assert sut.content[0].plugin_id == "my-first-content"

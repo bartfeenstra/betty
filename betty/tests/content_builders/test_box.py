@@ -1,5 +1,6 @@
 __lazy_modules__ = {
     "betty.content_builder",
+    "betty.content_builders.box",
     "betty.content_builders.render",
     "betty.document",
     "betty.project",
@@ -10,12 +11,9 @@ from betty.content_builders.box import Box, BoxConfig
 from betty.content_builders.render import Render, RenderConfig
 from betty.document import Document
 from betty.project import Project
-from betty.test_utils.data import DataTestBase
 
 
-class TestBoxConfig(DataTestBase[BoxConfig]):
-    sut_cls = BoxConfig
-
+class TestBoxConfig:
     def test_content(self) -> None:
         sut = BoxConfig("my-first-content")
         assert sut.content[0].plugin_id == "my-first-content"
