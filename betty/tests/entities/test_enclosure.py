@@ -8,27 +8,14 @@ __lazy_modules__ = {
     "betty.entities.source",
 }
 
-from typing import TYPE_CHECKING, override
-
-import pytest
-
 from betty.date import Date
 from betty.entities.citation import Citation
 from betty.entities.enclosure import Enclosure
 from betty.entities.place import Place
 from betty.entities.source import Source
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from betty.entity import Entity
 
 
-class TestEnclosure(EntityTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Entity:
-        return Enclosure(encloses=Place(), enclosed_by=Place())
-
+class TestEnclosure:
     def test_encloses(self) -> None:
         encloses = Place()
         enclosed_by = Place()

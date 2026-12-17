@@ -1,33 +1,13 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entities.source", "betty.entity", "betty.privacy"}
-
-from typing import TYPE_CHECKING, cast, override
-
-import pytest
+__lazy_modules__ = {"betty.entities.source", "betty.localizer", "betty.privacy"}
 
 from betty.entities.source import Source
-from betty.entity import Entity
+from betty.localizer import default_localizer
 from betty.privacy import Privacy
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
 
 
-class TestSource(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        return [
-            Source(),
-            Source(name="My First Source"),
-        ]
-
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
-
+class TestSource:
     def test___init____with_name(self) -> None:
         name = "The Source"
         sut = Source(name=name)
@@ -67,6 +47,15 @@ class TestSource(EntityTestBase):
         name = "The Source"
         sut.name = name
         assert sut.name == name
+
+    def test_label__minimal(self) -> None:
+        assert default_localizer.localize(Source().label)
+
+    def test_label__with_name(self) -> None:
+        assert (
+            default_localizer.localize(Source(name="My First Source").label)
+            == "My First Source"
+        )
 
     def test_contained_by(self) -> None:
         contained_by_source = Source()

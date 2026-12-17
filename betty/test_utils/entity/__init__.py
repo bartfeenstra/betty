@@ -4,48 +4,21 @@ Test utilities for :py:mod:`betty.entity`.
 
 from __future__ import annotations
 
-__lazy_modules__ = {
-    "betty.entity.collection.multiple",
-    "betty.localizer",
-    "betty.test_utils",
-}
+__lazy_modules__ = {"betty.entity.collection.multiple"}
 
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, final
-
-import pytest
 
 from betty.entity import Entity, EntityDefinition
 from betty.entity.collection.multiple import MultipleTypesEntityCollection
 from betty.freezers.attr import AttrFreezable
 from betty.locale import default_locale
 from betty.localizables.static import CountableStaticTranslations
-from betty.localizer import default_localizer
-from betty.test_utils import AbstractMethod
 
 if TYPE_CHECKING:
     from collections.abc import Generator
 
     from betty.entity.collection import EntityCollection
-
-
-class EntityTestBase[EntityT: Entity]:
-    """
-    A base class for testing :py:class:`betty.entity.Entity` implementations.
-    """
-
-    @pytest.fixture
-    def sut(self) -> EntityT:
-        """
-        Provide the system(s) under test.
-        """
-        raise AbstractMethod
-
-    async def test_label(self, sut: EntityT) -> None:
-        """
-        Tests :py:meth:`betty.entity.Entity.label` implementations.
-        """
-        assert default_localizer.localize(sut.label)
 
 
 @final

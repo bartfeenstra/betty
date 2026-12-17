@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.entities.file",
     "betty.entities.file_reference",
     "betty.entities.note",
-    "betty.entity",
+    "betty.localizer",
     "betty.media_types",
     "betty.privacy",
     "betty.test_utils.associations.has_file_references",
@@ -14,41 +14,31 @@ __lazy_modules__ = {
 
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import TYPE_CHECKING, cast, override
-
-import pytest
 
 from betty.entities.file import File
 from betty.entities.file_reference import FileReference
 from betty.entities.note import Note
-from betty.entity import Entity
+from betty.localizer import default_localizer
 from betty.media_types import plain_text
 from betty.privacy import Privacy
-from betty.test_utils.associations.has_file_references import (
-    DummyHasFileReferences,
-)
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from betty.test_utils.associations.has_file_references import DummyHasFileReferences
 
 
-class TestFile(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        return [
-            File(__file__),
-            File(__file__, description="My First File"),
-        ]
-
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
-
+class TestFile:
     def test_id(self) -> None:
         sut = File(Path(__file__), id="my-first-file")
         assert sut.id == "my-first-file"
+
+    def test_label__minimal(self) -> None:
+        assert default_localizer.localize(File(__file__).label)
+
+    def test_label__with_description(self) -> None:
+        assert (
+            default_localizer.localize(
+                File(__file__, description="My First File").label
+            )
+            == "My First File"
+        )
 
     def test_name__with_name(self, tmp_path: Path) -> None:
         name = "a-file.a-suffix"

@@ -6,12 +6,11 @@ __lazy_modules__ = {
     "betty.entities.event",
     "betty.entities.place",
     "betty.entities.place_name",
-    "betty.entity",
+    "betty.localizer",
     "betty.place_types.hamlet",
     "geopy",
+    "pytest",
 }
-
-from typing import TYPE_CHECKING, cast, override
 
 import pytest
 from geopy import Point
@@ -21,26 +20,19 @@ from betty.entities.enclosure import Enclosure
 from betty.entities.event import Event
 from betty.entities.place import Place
 from betty.entities.place_name import PlaceName
-from betty.entity import Entity
+from betty.localizer import default_localizer
 from betty.place_types.hamlet import Hamlet
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
 
 
-class TestPlace(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        return [
-            Place(),
-            Place(names=[PlaceName("My First Place")]),
-        ]
+class TestPlace:
+    def test_label__minimal(self) -> None:
+        assert default_localizer.localize(Place().label)
 
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
+    def test_label__with_name(self) -> None:
+        assert (
+            default_localizer.localize(Place(names=[PlaceName("My First Place")]).label)
+            == "My First Place"
+        )
 
     def test_place_type__default(self) -> None:
         sut = Place()

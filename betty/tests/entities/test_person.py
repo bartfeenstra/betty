@@ -6,14 +6,13 @@ __lazy_modules__ = {
     "betty.entities.person",
     "betty.entities.person_name",
     "betty.entities.presence",
-    "betty.entity",
     "betty.event_types.birth",
     "betty.genders.non_binary",
+    "betty.localizer",
     "betty.privacy",
     "betty.roles.subject",
+    "pytest",
 }
-
-from typing import TYPE_CHECKING, cast, override
 
 import pytest
 
@@ -22,42 +21,14 @@ from betty.entities.event import Event
 from betty.entities.person import Person
 from betty.entities.person_name import PersonName
 from betty.entities.presence import Presence
-from betty.entity import Entity
 from betty.event_types.birth import Birth
 from betty.genders.non_binary import NonBinary
+from betty.localizer import default_localizer
 from betty.privacy import Privacy
 from betty.roles.subject import Subject
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
 
 
-class TestPerson(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        person_with_private_names_only = Person()
-        PersonName(
-            person=person_with_private_names_only,
-            individual="Jane",
-            affiliation="Doe",
-            privacy=Privacy.PRIVATE,
-        )
-        person_with_one_public_name = Person()
-        PersonName(
-            person=person_with_one_public_name, individual="Jane", affiliation="Doe"
-        )
-        return [
-            Person(),
-            person_with_private_names_only,
-            person_with_one_public_name,
-        ]
-
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
-
+class TestPerson:
     def test___init____with_children(self) -> None:
         child = Person()
         sut = Person(children=[child])
@@ -86,6 +57,37 @@ class TestPerson(EntityTestBase):
         sut = Person(names=[name])
         assert list(sut.names) == [name]
         assert sut == name.person
+
+    def test_label__minimal(self) -> None:
+        assert default_localizer.localize(Person().label)
+
+    def test_label__without_public_names(self) -> None:
+        label = default_localizer.localize(
+            Person(
+                names=[
+                    PersonName(
+                        person=Placeholder, individual="Janet", privacy=Privacy.PRIVATE
+                    )
+                ]
+            ).label
+        )
+        assert label
+        assert "Janet" not in label
+
+    def test_label__with_public_name(self) -> None:
+        assert (
+            default_localizer.localize(
+                Person(
+                    names=[
+                        PersonName(
+                            person=Placeholder,
+                            individual="Janet",
+                            affiliation="Not a Girl",
+                        )
+                    ]
+                ).label
+            )
+        ) == "Janet Not a Girl"
 
     def test_parents(self) -> None:
         sut = Person()
