@@ -1,16 +1,12 @@
-__lazy_modules__ = {"betty.license", "betty.licenses.all_rights_reserved"}
+__lazy_modules__ = {"betty.licenses.all_rights_reserved", "betty.localizer"}
 
-from typing import override
-
-import pytest
-
-from betty.license import License
 from betty.licenses.all_rights_reserved import AllRightsReserved
-from betty.test_utils.license import LicenseTestBase
+from betty.localizer import default_localizer
 
 
-class TestAllRightsReserved(LicenseTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> License:
-        return AllRightsReserved()
+class TestAllRightsReserved:
+    def test_summary(self) -> None:
+        assert default_localizer.localize(AllRightsReserved().summary)
+
+    def test_text(self) -> None:
+        assert default_localizer.localize(AllRightsReserved().text)
