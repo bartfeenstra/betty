@@ -8,8 +8,8 @@ __lazy_modules__ = {
     "asyncio",
     "betty.job",
     "betty.job.scheduler",
-    "betty.test_utils",
-    "betty.test_utils.job.scheduler",
+    "betty.test",
+    "betty.test.job.scheduler",
 }
 
 from asyncio import sleep
@@ -19,8 +19,8 @@ import pytest
 
 from betty.job import Context
 from betty.job.scheduler import Cancelled, ScheduledJobBatch, Scheduler
-from betty.test_utils import AbstractMethod
-from betty.test_utils.job.scheduler import StaticScheduler
+from betty.test import AbstractMethod
+from betty.test.job.scheduler import StaticScheduler
 
 if TYPE_CHECKING:
     from collections.abc import Callable

@@ -5,14 +5,14 @@ __lazy_modules__ = {
     "betty.entities.source",
     "betty.localizer",
     "betty.privacy",
-    "betty.test_utils.associations.has_citations",
+    "betty.test.associations.has_citations",
 }
 
 from betty.entities.citation import Citation
 from betty.entities.source import Source
 from betty.localizer import default_localizer
 from betty.privacy import Privacy
-from betty.test_utils.associations.has_citations import DummyHasCitations
+from betty.test.associations.has_citations import DummyHasCitations
 
 
 class TestCitation:

@@ -9,7 +9,7 @@ import pytest
 from betty.warnings import BettyDeprecationWarning
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 async def test_deprecate(assert_jinja_str: AssertJinja) -> None:

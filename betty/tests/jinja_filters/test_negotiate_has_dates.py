@@ -1,4 +1,4 @@
-__lazy_modules__ = {"betty.test_utils.conftest", "collections.abc"}
+__lazy_modules__ = {"betty.test.conftest", "collections.abc"}
 
 from collections.abc import MutableMapping
 from typing import Any, override
@@ -7,7 +7,7 @@ import pytest
 
 from betty.attrs.date import HasAnyDate
 from betty.date import AnyDate, Date, DateRange
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class _DummyHasDate(HasAnyDate):

@@ -1,11 +1,11 @@
-__lazy_modules__ = {"betty.test_utils.conftest", "typing"}
+__lazy_modules__ = {"betty.test.conftest", "typing"}
 
 from typing import Any
 
 import pytest
 
-from betty.test_utils.conftest import AssertJinja
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.conftest import AssertJinja
+from betty.test.entity import DummyEntityOne
 
 
 class TestUrl:

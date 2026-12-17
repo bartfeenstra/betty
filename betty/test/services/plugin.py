@@ -10,7 +10,7 @@ from typing import Any
 
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.service_provider import DummyServiceContainer
+from betty.test.service_provider import DummyServiceContainer
 
 
 class DummyPluginServiceContainer(

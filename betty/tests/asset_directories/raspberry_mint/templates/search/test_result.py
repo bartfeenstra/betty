@@ -1,12 +1,8 @@
-__lazy_modules__ = {
-    "betty.entities.person",
-    "betty.localizer",
-    "betty.test_utils.conftest",
-}
+__lazy_modules__ = {"betty.entities.person", "betty.localizer", "betty.test.conftest"}
 
 from betty.entities.person import Person
 from betty.localizer import default_localizer
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

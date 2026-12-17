@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.content_builders.static",
     "betty.document",
     "betty.service_providers.raspberry_mint",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builder import ContentBuilderManufacturer
@@ -17,7 +17,7 @@ from betty.content_builders.render import Render, RenderConfig
 from betty.content_builders.static import Static
 from betty.document import Document
 from betty.service_providers.raspberry_mint import ColorStyle as ColorStyleOption
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestColorStyleConfig:

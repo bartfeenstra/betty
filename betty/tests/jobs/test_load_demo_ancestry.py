@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.jobs.load_demo_ancestry",
     "betty.license",
     "betty.project",
-    "betty.test_utils.job",
+    "betty.test.job",
     "pytest_mock",
 }
 
@@ -14,7 +14,7 @@ from betty.copyright_notice import CopyrightNotice
 from betty.jobs.load_demo_ancestry import LoadDemoAncestry
 from betty.license import License
 from betty.project import Project
-from betty.test_utils.job import do
+from betty.test.job import do
 
 
 @pytest.mark.usefixtures("demo_project_aioresponses")

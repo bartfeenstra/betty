@@ -15,7 +15,7 @@ from betty.job import Context
 from betty.job.scheduler.default import DefaultScheduler
 from betty.jobs.no_op import NoOpJob
 from betty.progress import Progress
-from betty.test_utils.job.scheduler import SchedulerTestBase
+from betty.test.job.scheduler import SchedulerTestBase
 from betty.uis.no_op import NoOpUi
 
 if TYPE_CHECKING:

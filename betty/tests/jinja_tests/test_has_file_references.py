@@ -4,10 +4,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
+from betty.test.associations.has_file_references import DummyHasFileReferences
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 class TestHasFileReferences:

@@ -3,14 +3,14 @@ __lazy_modules__ = {
     "betty.datas.entity_reference",
     "betty.document",
     "betty.entities.person",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builders.raspberry_mint_entity_card import EntityCard
 from betty.datas.entity_reference import EntityReference
 from betty.document import Document
 from betty.entities.person import Person
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestEntityCard:

@@ -8,7 +8,7 @@ __lazy_modules__ = {
     "betty.localizer",
     "betty.plugin",
     "betty.services.plugin.discovery",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
     "pathlib",
     "pytest",
@@ -37,7 +37,7 @@ from betty.importlib import fully_qualified_name
 from betty.localizer import default_localizer
 from betty.plugin import PluginDefinition
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.conftest import NewIsolatedApp, NewIsolatedProject
+from betty.test.conftest import NewIsolatedApp, NewIsolatedProject
 
 
 class TestDocumentation:

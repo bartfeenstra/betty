@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, override
 import pytest
 
 from betty.entity.collection.multiple import MultipleTypesEntityCollection
-from betty.test_utils.entity import (
+from betty.test.entity import (
     AnyDummyEntity,
     DummyEntityFour,
     DummyEntityOne,
@@ -15,7 +15,7 @@ from betty.test_utils.entity import (
     DummyEntityTwo,
     DummyNonPublicFacingEntityOne,
 )
-from betty.test_utils.entity.collection import EntityCollectionTestBase
+from betty.test.entity.collection import EntityCollectionTestBase
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.service_provider",
     "betty.service_providers.raspberry_mint",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -20,7 +20,7 @@ from betty.service_providers.raspberry_mint import (
     RaspberryMintConfig,
     Region,
 )
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 @pytest.fixture

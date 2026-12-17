@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.functools",
     "betty.servers.builtin",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "pathlib",
     "pytest_mock",
     "requests",
@@ -16,7 +16,7 @@ from requests import Response
 
 from betty.functools import Do
 from betty.servers.builtin import BuiltinServer
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.tests.conftest import Duration
 
 

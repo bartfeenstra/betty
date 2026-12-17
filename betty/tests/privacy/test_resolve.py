@@ -12,7 +12,7 @@ from betty.privacy.resolve import (
     merge_secondary_privacies,
     resolve_privacy,
 )
-from betty.test_utils.privacy import DummyHasPrivacy
+from betty.test.privacy import DummyHasPrivacy
 
 if TYPE_CHECKING:
     from betty.attrs.privacy import HasPrivacy

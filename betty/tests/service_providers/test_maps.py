@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.project.generate",
     "betty.service_provider",
     "betty.service_providers.maps",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
 }
 
@@ -16,8 +16,8 @@ from betty.project import Project
 from betty.project.generate import generate
 from betty.service_provider import ServiceProviderDefinition
 from betty.service_providers.maps import Maps
-from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.service_providers.maps import MapsTestBase
+from betty.test.conftest import NewIsolatedProject
+from betty.test.service_providers.maps import MapsTestBase
 from betty.tests.conftest import webpack_test
 
 

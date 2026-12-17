@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from betty.jinja_tests.plugin import Plugin
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginTwo,

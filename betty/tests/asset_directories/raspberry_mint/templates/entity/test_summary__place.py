@@ -3,14 +3,14 @@ __lazy_modules__ = {
     "betty.entities.place",
     "betty.localizer",
     "betty.place_types.country",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.entities.enclosure import Enclosure
 from betty.entities.place import Place
 from betty.localizer import default_localizer
 from betty.place_types.country import Country
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

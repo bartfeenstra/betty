@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.entities.source",
     "betty.localizables.static",
     "betty.media_type",
-    "betty.test_utils.entity",
+    "betty.test.entity",
 }
 
 from typing import TYPE_CHECKING, Any, Final
@@ -20,7 +20,7 @@ from betty.locale import default_locale
 from betty.localizables.static import StaticTranslations
 from betty.localizer import Localizer
 from betty.media_type import MediaType
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

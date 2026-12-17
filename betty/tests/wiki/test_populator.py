@@ -10,7 +10,7 @@ __lazy_modules__ = {
     "betty.localizer",
     "betty.media_type",
     "betty.media_types",
-    "betty.test_utils.entity",
+    "betty.test.entity",
     "betty.uis.no_op",
     "betty.wiki.client",
     "betty.wiki.populator",
@@ -34,7 +34,7 @@ from betty.entity.collection.pool import EntityPool
 from betty.localizer import LocalizerRepository
 from betty.media_type import MediaType
 from betty.media_types import html
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 from betty.uis.no_op import NoOpUi
 from betty.wiki.client import Client, Image, Summary
 from betty.wiki.populator import Populator

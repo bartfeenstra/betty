@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entities.link", "betty.test_utils.associations.has_links"}
+__lazy_modules__ = {"betty.entities.link", "betty.test.associations.has_links"}
 
 from betty.entities.link import Link
-from betty.test_utils.associations.has_links import DummyHasLinks
+from betty.test.associations.has_links import DummyHasLinks
 
 
 class TestHasLinks:

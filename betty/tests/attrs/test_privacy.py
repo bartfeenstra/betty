@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.test_utils.privacy"}
+__lazy_modules__ = {"betty.test.privacy"}
 
 import pytest
 
 from betty.privacy import Privacy
-from betty.test_utils.privacy import DummyHasPrivacy
+from betty.test.privacy import DummyHasPrivacy
 
 
 class TestHasPrivacy:

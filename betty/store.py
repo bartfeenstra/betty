@@ -42,7 +42,7 @@ class Store[ItemValueT](metaclass=ABCMeta):
     """
     A key-value store.
 
-    To test your own subclasses, use :py:class:`betty.test_utils.store.StoreTestBase`.
+    To test your own subclasses, use :py:class:`betty.test.store.StoreTestBase`.
     """
 
     @abstractmethod

@@ -1,6 +1,6 @@
 __lazy_modules__ = {
     "betty.definition.human_facing",
-    "betty.test_utils.locale.localizable",
+    "betty.test.locale.localizable",
     "betty.typing",
 }
 
@@ -11,7 +11,7 @@ from betty.datas.definition.human_facing import (
     HumanFacingDefinitionConfig,
 )
 from betty.definition.human_facing import HumanFacingDefinition
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 from betty.typing import Unreachable
 
 

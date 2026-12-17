@@ -6,7 +6,7 @@ __lazy_modules__ = {
     "betty.plugin.repo",
     "betty.service",
     "betty.string",
-    "betty.test_utils.plugin",
+    "betty.test.plugin",
     "importlib.metadata",
 }
 
@@ -20,7 +20,7 @@ from betty.plugin.error import PluginNotFound
 from betty.plugin.repo import PluginRepository
 from betty.service import ServiceLevel
 from betty.string import kebab_case_to_snake_case
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
+from betty.test.plugin import DummyPluginDefinition, DummyPluginOne
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

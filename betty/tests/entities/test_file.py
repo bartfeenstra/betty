@@ -7,7 +7,7 @@ __lazy_modules__ = {
     "betty.localizer",
     "betty.media_types",
     "betty.privacy",
-    "betty.test_utils.associations.has_file_references",
+    "betty.test.associations.has_file_references",
     "pathlib",
     "tempfile",
 }
@@ -21,7 +21,7 @@ from betty.entities.note import Note
 from betty.localizer import default_localizer
 from betty.media_types import plain_text
 from betty.privacy import Privacy
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
+from betty.test.associations.has_file_references import DummyHasFileReferences
 
 
 class TestFile:

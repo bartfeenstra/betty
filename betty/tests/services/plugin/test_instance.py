@@ -12,7 +12,7 @@ from betty.plugin.factory import ManufacturablePlugin
 from betty.requirements.service import UnmetServiceRequirement
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.instance import PluginInstanceServiceManager
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPlugin,
     DummyPluginDefinition,
     DummyPluginManufacturer,
@@ -21,7 +21,7 @@ from betty.test_utils.plugin import (
     DummyPluginTwo,
     DummyPluginWithLifeCycle,
 )
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 

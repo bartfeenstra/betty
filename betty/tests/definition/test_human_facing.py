@@ -1,15 +1,12 @@
 from __future__ import annotations
 
-__lazy_modules__ = {
-    "betty.definition.human_facing",
-    "betty.test_utils.locale.localizable",
-}
+__lazy_modules__ = {"betty.definition.human_facing", "betty.test.locale.localizable"}
 
 from betty.definition.human_facing import (
     CountableHumanFacingDefinition,
     HumanFacingDefinition,
 )
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 
 
 class TestHumanFacingDefinition:

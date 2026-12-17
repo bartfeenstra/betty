@@ -29,7 +29,7 @@ from betty.service_providers.spdx import Spdx
 if TYPE_CHECKING:
     from pytest_mock import MockerFixture
 
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 @pytest.mark.usefixtures("demo_project_aioresponses")

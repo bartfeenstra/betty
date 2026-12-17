@@ -8,7 +8,7 @@ import pytest
 
 from betty.console import CommandDefinition, CommandExit, ExitCode, call_command_func
 from betty.exception import HumanFacingException
-from betty.test_utils.console import NoOpCommand, new_raising_command, run
+from betty.test.console import NoOpCommand, new_raising_command, run
 from betty.uis.no_op import NoOpUi
 from betty.user import Severity
 

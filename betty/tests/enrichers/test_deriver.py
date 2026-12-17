@@ -12,7 +12,7 @@ __lazy_modules__ = {
     "betty.load",
     "betty.project",
     "betty.roles.subject",
-    "betty.test_utils.entity",
+    "betty.test.entity",
 }
 
 from typing import TYPE_CHECKING
@@ -28,10 +28,10 @@ from betty.event_types.residence import Residence
 from betty.load import load
 from betty.project import Project
 from betty.roles.subject import Subject
-from betty.test_utils.entity import record_added
+from betty.test.entity import record_added
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestDeriver:

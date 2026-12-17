@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.document",
     "betty.entities.citation",
     "betty.entities.source",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -14,8 +14,8 @@ from betty.entities.citation import Citation
 from betty.entities.person import Person
 from betty.entities.place import Place
 from betty.entities.source import Source
-from betty.test_utils.associations.has_citations import DummyHasCitations
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.associations.has_citations import DummyHasCitations
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestCitations:

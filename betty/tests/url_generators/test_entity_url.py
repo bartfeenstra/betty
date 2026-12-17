@@ -15,7 +15,7 @@ import pytest
 from betty.entity.collection.pool import EntityPool
 from betty.locale import default_locale, default_locale_tag
 from betty.media_types import html
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 from betty.url_generators.entity import EntityUrlGenerator
 from betty.url_generators.entity_url import EntityUrlUrlGenerator
 from betty.url_generators.path import PathUrlGenerator

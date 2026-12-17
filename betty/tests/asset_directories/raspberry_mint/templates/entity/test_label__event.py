@@ -6,7 +6,7 @@ __lazy_modules__ = {
     "betty.event_types.birth",
     "betty.event_types.marriage",
     "betty.roles.subject",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.document import Document, EntityContexts
@@ -16,7 +16,7 @@ from betty.entities.presence import Presence
 from betty.event_types.birth import Birth
 from betty.event_types.marriage import Marriage
 from betty.roles.subject import Subject
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

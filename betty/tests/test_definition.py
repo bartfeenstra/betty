@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.definition", "betty.test_utils.plugin"}
+__lazy_modules__ = {"betty.definition", "betty.test.plugin"}
 
 from betty.definition import (
     Definition,
@@ -8,7 +8,7 @@ from betty.definition import (
     HasDefinition,
     resolve_definition,
 )
-from betty.test_utils.plugin import DummyPluginOne
+from betty.test.plugin import DummyPluginOne
 
 
 def test_resolve_definition() -> None:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"babel", "betty.app", "betty.test_utils.user.ui", "json"}
+__lazy_modules__ = {"babel", "betty.app", "betty.test.user.ui", "json"}
 
 from json import dumps
 from typing import TYPE_CHECKING
@@ -8,14 +8,14 @@ from typing import TYPE_CHECKING
 from babel import Locale
 
 from betty.app import App, AppConfig
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 
 if TYPE_CHECKING:
     from pathlib import Path
 
     from pytest_mock import MockerFixture
 
-    from betty.test_utils.conftest import NewIsolatedApp
+    from betty.test.conftest import NewIsolatedApp
 
 
 class TestApp:

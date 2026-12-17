@@ -4,14 +4,14 @@ Test utilities for :py:mod:`betty.entity.collection`.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entity", "betty.test_utils"}
+__lazy_modules__ = {"betty.entity", "betty.test"}
 
 from typing import TYPE_CHECKING, Any
 
 import pytest
 
 from betty.entity import Entity
-from betty.test_utils import AbstractMethod
+from betty.test import AbstractMethod
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -44,7 +44,7 @@ class EntityCollectionTestBase[EntityT: Entity]:
         self, sut_entities: Sequence[EntityT]
     ) -> None:
         """
-        Tests :py:meth:`betty.test_utils.entity.collection.EntityCollectionTestBase.sut_entities` implementations.
+        Tests :py:meth:`betty.test.entity.collection.EntityCollectionTestBase.sut_entities` implementations.
         """
         assert len(sut_entities) >= 3
 

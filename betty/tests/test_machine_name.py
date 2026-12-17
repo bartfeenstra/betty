@@ -6,7 +6,7 @@ import pytest
 
 from betty.exception import HumanFacingException
 from betty.machine_name import InvalidMachineName, MachineName
-from betty.test_utils.machine_name import invalid_machine_names, valid_machine_names
+from betty.test.machine_name import invalid_machine_names, valid_machine_names
 
 
 class TestMachineName:

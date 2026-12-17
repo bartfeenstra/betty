@@ -1,7 +1,7 @@
-__lazy_modules__ = {"betty.porters.entity_as_reference", "betty.test_utils.entity"}
+__lazy_modules__ = {"betty.porters.entity_as_reference", "betty.test.entity"}
 
 from betty.porters.entity_as_reference import EntityAsReferencePorter
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 
 
 class TestEntityAsReferencePorter:

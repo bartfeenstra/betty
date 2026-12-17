@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "asyncio",
     "betty.consoles.app",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "pytest_mock",
 }
 
@@ -12,8 +12,8 @@ from pytest_mock import MockerFixture
 
 from betty.console import CommandDefinition, ExitCode
 from betty.consoles.app import main, run
-from betty.test_utils.conftest import NewIsolatedApp
-from betty.test_utils.console import NoOpCommand, new_raising_command
+from betty.test.conftest import NewIsolatedApp
+from betty.test.console import NoOpCommand, new_raising_command
 
 
 @pytest.mark.parametrize(

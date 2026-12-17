@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.entities.file_reference",
     "betty.entities.person",
     "betty.localizer",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builders.raspberry_mint_media_gallery import MediaGallery
@@ -14,7 +14,7 @@ from betty.entities.file import File
 from betty.entities.file_reference import FileReference
 from betty.entities.person import Person
 from betty.localizer import default_localizer
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestMediaGallery:

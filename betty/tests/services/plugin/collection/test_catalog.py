@@ -7,13 +7,13 @@ from betty.definition.id import resolve_id
 from betty.machine_name import MachineName
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection.catalog import CatalogPluginServiceManager
-from betty.test_utils.plugin import (
+from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginOne,
     DummyPluginThree,
     DummyPluginTwo,
 )
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 

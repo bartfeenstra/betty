@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.data",
     "betty.datas.aggregate.record",
     "betty.freezers.init",
-    "betty.test_utils.entity",
+    "betty.test.entity",
     "betty.typing",
     "pytest",
     "unittest.mock",
@@ -29,8 +29,8 @@ from betty.datas.aggregate.record import FieldDefinition
 from betty.entity import Entity, EntityDefinition
 from betty.freezers.attr import AttrFreezable
 from betty.freezers.init import FrozenOnInit
-from betty.test_utils.entity import DummyEntityOne
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.entity import DummyEntityOne
+from betty.test.locale.localizable import dummy_countable_localizable
 from betty.typing import Unreachable
 
 if TYPE_CHECKING:

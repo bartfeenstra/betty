@@ -5,8 +5,8 @@ __lazy_modules__ = {
     "betty.jobs.generate_entity_type",
     "betty.jobs.generate_www_directory",
     "betty.project",
-    "betty.test_utils.jinja",
-    "betty.test_utils.job",
+    "betty.test.jinja",
+    "betty.test.job",
 }
 
 import pytest
@@ -24,8 +24,8 @@ from betty.jobs.generate_entity_html import GenerateEntityHtml
 from betty.jobs.generate_entity_type import GenerateEntityType
 from betty.jobs.generate_www_directory import GenerateWwwDirectory
 from betty.project import Project
-from betty.test_utils.jinja import assert_betty_html
-from betty.test_utils.job import do
+from betty.test.jinja import assert_betty_html
+from betty.test.job import do
 
 
 class TestGenerateEntityHtml:

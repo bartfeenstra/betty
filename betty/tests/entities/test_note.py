@@ -3,12 +3,12 @@ from __future__ import annotations
 __lazy_modules__ = {
     "betty.entities.note",
     "betty.localizer",
-    "betty.test_utils.associations.has_notes",
+    "betty.test.associations.has_notes",
 }
 
 from betty.entities.note import Note
 from betty.localizer import default_localizer
-from betty.test_utils.associations.has_notes import DummyHasNotes
+from betty.test.associations.has_notes import DummyHasNotes
 
 
 class TestNote:

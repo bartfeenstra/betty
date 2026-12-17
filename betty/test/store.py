@@ -4,14 +4,14 @@ Test utilities for :py:mod:`betty.store`.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.store", "betty.test_utils", "pytest"}
+__lazy_modules__ = {"betty.store", "betty.test", "pytest"}
 
 from typing import TYPE_CHECKING
 
 import pytest
 
 from betty.store import StoreItem, TransientStore
-from betty.test_utils import AbstractMethod
+from betty.test import AbstractMethod
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence

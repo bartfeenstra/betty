@@ -2,9 +2,9 @@ __lazy_modules__ = {
     "betty.jobs.generate_public_assets",
     "betty.jobs.generate_www_directory",
     "betty.project",
-    "betty.test_utils.conftest",
-    "betty.test_utils.jinja",
-    "betty.test_utils.job",
+    "betty.test.conftest",
+    "betty.test.jinja",
+    "betty.test.job",
 }
 
 from betty.jobs.generate_public_assets import (
@@ -13,9 +13,9 @@ from betty.jobs.generate_public_assets import (
 )
 from betty.jobs.generate_www_directory import GenerateWwwDirectory
 from betty.project import ProjectLocale
-from betty.test_utils.conftest import NewIsolatedProject
-from betty.test_utils.jinja import assert_betty_html
-from betty.test_utils.job import do
+from betty.test.conftest import NewIsolatedProject
+from betty.test.jinja import assert_betty_html
+from betty.test.job import do
 
 
 class TestGenerateStaticPublicAssets:

@@ -4,7 +4,7 @@ __lazy_modules__ = {
     "betty.console",
     "betty.project",
     "betty.servers.no_op",
-    "betty.test_utils.console",
+    "betty.test.console",
     "pathlib",
     "pytest_mock",
 }
@@ -19,7 +19,7 @@ from betty.commands.demo import Demo
 from betty.console import ExitCode
 from betty.project import Project
 from betty.servers.no_op import NoOpServer
-from betty.test_utils.console import run
+from betty.test.console import run
 
 
 @pytest.mark.usefixtures("demo_project_aioresponses")

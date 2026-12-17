@@ -4,8 +4,8 @@ __lazy_modules__ = {
     "betty.asset",
     "betty.commands.new_translation",
     "betty.console",
-    "betty.test_utils.conftest",
-    "betty.test_utils.console",
+    "betty.test.conftest",
+    "betty.test.console",
     "collections.abc",
     "pathlib",
     "pytest_mock",
@@ -24,8 +24,8 @@ from betty.app import App
 from betty.asset import AssetDirectoryDefinition
 from betty.commands.new_translation import NewTranslation
 from betty.console import CommandDefinition, ExitCode
-from betty.test_utils.conftest import NewIsolatedApp
-from betty.test_utils.console import run
+from betty.test.conftest import NewIsolatedApp
+from betty.test.console import run
 
 
 class TestNewTranslation:

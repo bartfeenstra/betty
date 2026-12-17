@@ -7,7 +7,7 @@ __lazy_modules__ = {
     "betty.entities.presence",
     "betty.project",
     "betty.roles.subject",
-    "betty.test_utils.entity",
+    "betty.test.entity",
     "collections.abc",
     "contextlib",
 }
@@ -27,14 +27,14 @@ from betty.event_type import EventType, EventTypeDefinition, ShouldExistEventTyp
 from betty.freezers.init import FrozenOnInit
 from betty.project import Project
 from betty.roles.subject import Subject
-from betty.test_utils.entity import record_added
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.entity import record_added
+from betty.test.locale.localizable import dummy_countable_localizable
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
 
     from betty.definition.discover import Discovery
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 type NewProject = Callable[
     [Discovery[EventTypeDefinition]], AbstractAsyncContextManager[Project]

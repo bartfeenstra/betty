@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entity.collection.pool", "betty.test_utils.entity"}
+__lazy_modules__ = {"betty.entity.collection.pool", "betty.test.entity"}
 
 from typing import TYPE_CHECKING, override
 
@@ -10,9 +10,9 @@ from betty.associations.to_one import ToOne
 from betty.entity import Entity, EntityDefinition
 from betty.entity.collection.pool import EntityPool
 from betty.freezers.attr import AttrFreezable
-from betty.test_utils.entity import DummyEntityOne
-from betty.test_utils.entity.collection import EntityCollectionTestBase
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.entity import DummyEntityOne
+from betty.test.entity.collection import EntityCollectionTestBase
+from betty.test.locale.localizable import dummy_countable_localizable
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

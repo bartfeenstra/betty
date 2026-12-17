@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.plugin.error", "betty.test_utils.plugin"}
+__lazy_modules__ = {"betty.plugin.error", "betty.test.plugin"}
 
 from betty.plugin.error import PluginNotFound, PluginTypeNotFound
-from betty.test_utils.plugin import DummyPluginDefinition
+from betty.test.plugin import DummyPluginDefinition
 
 
 class TestPluginTypeNotFound:

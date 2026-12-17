@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.gramps",
     "betty.jobs.load_gramps_ancestry",
-    "betty.test_utils.job",
+    "betty.test.job",
     "unittest.mock",
 }
 
@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock
 
 from betty.gramps import GrampsLoader
 from betty.jobs.load_gramps_ancestry import LoadGrampsAncestry
-from betty.test_utils.job import do
+from betty.test.job import do
 
 
 class TestLoadGrampsAncestry:

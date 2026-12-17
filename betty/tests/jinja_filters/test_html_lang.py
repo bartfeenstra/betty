@@ -1,4 +1,4 @@
-__lazy_modules__ = {"betty.document", "betty.localizer", "betty.test_utils.conftest"}
+__lazy_modules__ = {"betty.document", "betty.localizer", "betty.test.conftest"}
 
 import pytest
 from babel import Locale
@@ -6,7 +6,7 @@ from babel import Locale
 from betty.document import Document
 from betty.localized import LocalizedStr
 from betty.localizer import Localizer
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class TestHtmlLang:

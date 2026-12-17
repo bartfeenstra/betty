@@ -15,7 +15,7 @@ from betty.entities.place import Place
 from betty.entities.place_name import PlaceName
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

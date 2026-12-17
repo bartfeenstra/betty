@@ -3,14 +3,14 @@ __lazy_modules__ = {
     "betty.document",
     "betty.entities.note",
     "betty.project",
-    "betty.test_utils.associations.has_notes",
+    "betty.test.associations.has_notes",
 }
 
 from betty.content_builders.notes import Notes
 from betty.document import Document
 from betty.entities.note import Note
 from betty.project import Project
-from betty.test_utils.associations.has_notes import DummyHasNotes
+from betty.test.associations.has_notes import DummyHasNotes
 
 
 class TestNotes:

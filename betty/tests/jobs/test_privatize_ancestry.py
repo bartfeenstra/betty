@@ -33,7 +33,7 @@ from betty.project import Project
 from betty.roles.subject import Subject
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import NewIsolatedProject
+    from betty.test.conftest import NewIsolatedProject
 
 
 class TestPrivatizeAncestry:

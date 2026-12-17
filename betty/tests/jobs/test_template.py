@@ -2,7 +2,7 @@ __lazy_modules__ = {
     "babel.core",
     "betty.jinja",
     "betty.project",
-    "betty.test_utils.job",
+    "betty.test.job",
     "jinja2",
 }
 
@@ -16,7 +16,7 @@ from jinja2 import Environment
 from betty.jinja import ResolvableTemplateNames
 from betty.jobs.template import CollectionResourceTemplate, ResourceTemplate, Template
 from betty.project import Project, ProjectLocale
-from betty.test_utils.job import do
+from betty.test.job import do
 
 
 class TestTemplate:

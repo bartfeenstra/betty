@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.localizer", "betty.test_utils.entity"}
+__lazy_modules__ = {"betty.localizer", "betty.test.entity"}
 
 from typing import TYPE_CHECKING
 
 from betty.localizer import default_localizer
-from betty.test_utils.entity import DummyEntityOne
+from betty.test.entity import DummyEntityOne
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 async def test_minimal(assert_raspberry_mint_jinja_file: AssertJinja) -> None:

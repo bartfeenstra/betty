@@ -2,7 +2,7 @@ __lazy_modules__ = {
     "asyncio.subprocess",
     "betty.file",
     "betty.subprocess",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "betty.user",
     "pathlib",
     "shutil",
@@ -16,7 +16,7 @@ import pytest
 
 from betty.file import write
 from betty.subprocess import CalledSubprocessError, SubprocessError, run_process
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.user import Severity
 
 

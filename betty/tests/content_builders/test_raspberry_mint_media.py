@@ -5,7 +5,7 @@ __lazy_modules__ = {
     "betty.entities.file",
     "betty.localizer",
     "betty.media_type",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
 }
 
 from betty.content_builders.raspberry_mint_media import Media
@@ -14,7 +14,7 @@ from betty.document import Document
 from betty.entities.file import File
 from betty.localizer import default_localizer
 from betty.media_type import MediaType
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestMedia:

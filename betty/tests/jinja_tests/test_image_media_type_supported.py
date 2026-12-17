@@ -8,7 +8,7 @@ from betty.media_type import MediaType
 from betty.media_types import pdf, svg
 
 if TYPE_CHECKING:
-    from betty.test_utils.conftest import AssertJinja
+    from betty.test.conftest import AssertJinja
 
 
 class TestImageMediaTypeSupported:

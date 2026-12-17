@@ -10,7 +10,7 @@ from betty.associations.to_one import (
 )
 from betty.entity import Entity, EntityDefinition
 from betty.freezers.attr import AttrFreezable
-from betty.test_utils.locale.localizable import dummy_countable_localizable
+from betty.test.locale.localizable import dummy_countable_localizable
 
 
 @EntityDefinition(

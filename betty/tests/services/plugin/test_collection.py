@@ -16,8 +16,8 @@ from betty.plugin import PluginDefinition, PluginTypeDefinition
 from betty.services.plugin import PluginServiceContainer
 from betty.services.plugin.collection import CollectionPluginServiceManager
 from betty.services.plugin.discovery import HasPluginDiscovery
-from betty.test_utils.locale.localizable import dummy_countable_localizable
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.locale.localizable import dummy_countable_localizable
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 

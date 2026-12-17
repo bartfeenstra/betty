@@ -1,6 +1,6 @@
 from betty.services.plugin.definition.single import PluginDefinitionService
-from betty.test_utils.plugin import DummyPluginDefinition, DummyPluginOne
-from betty.test_utils.services.plugin import DummyPluginServiceContainer
+from betty.test.plugin import DummyPluginDefinition, DummyPluginOne
+from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 

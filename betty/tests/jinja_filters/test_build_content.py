@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.content_builder",
     "betty.plugin.factory",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
 }
 
@@ -12,7 +12,7 @@ import pytest
 from betty.content_builder import ContentBuilder, ContentBuilderDefinition
 from betty.content_builders.static import Static
 from betty.plugin.factory import PluginManufacturer
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 
 
 class TestBuildContent:

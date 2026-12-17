@@ -3,7 +3,7 @@ __lazy_modules__ = {
     "betty.copyright_notices.wikipedia_contributors",
     "betty.localizer",
     "betty.project",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "betty.wiki.client",
 }
 
@@ -11,7 +11,7 @@ from betty.asset_directories import wiki
 from betty.copyright_notices.wikipedia_contributors import WikipediaContributors
 from betty.localizer import default_localizer
 from betty.project import Project
-from betty.test_utils.conftest import AssertJinja
+from betty.test.conftest import AssertJinja
 from betty.wiki.client import Summary
 
 

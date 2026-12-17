@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "betty.app",
     "betty.commands.dev_update_translations",
-    "betty.test_utils.console",
+    "betty.test.console",
     "pytest_mock",
 }
 
@@ -9,7 +9,7 @@ from pytest_mock import MockerFixture
 
 from betty.app import App
 from betty.commands.dev_update_translations import DevUpdateTranslations
-from betty.test_utils.console import run
+from betty.test.console import run
 
 
 class TestDevUpdateTranslations:

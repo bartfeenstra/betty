@@ -35,6 +35,6 @@ class DevTestSlotscheck(DevCommand):
                 "--exclude-modules",
                 r"betty\.tests",
                 "--exclude-modules",
-                r"betty\.test_utils",
+                r"betty\.test",
                 "--require-superclass",
             ])

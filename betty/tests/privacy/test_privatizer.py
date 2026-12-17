@@ -14,7 +14,7 @@ __lazy_modules__ = {
     "betty.privacy.privatizer",
     "betty.project",
     "betty.roles.subject",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "datetime",
 }
 
@@ -40,7 +40,7 @@ from betty.privacy import Privacy
 from betty.privacy.privatizer import Privatizer
 from betty.project import Project
 from betty.roles.subject import Subject
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

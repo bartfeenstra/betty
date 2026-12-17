@@ -11,7 +11,7 @@ __lazy_modules__ = {
     "betty.project",
     "betty.service_providers._theme.search",
     "betty.service_providers.raspberry_mint",
-    "betty.test_utils.conftest",
+    "betty.test.conftest",
     "collections.abc",
 }
 
@@ -32,7 +32,7 @@ from betty.privacy import Privacy
 from betty.project import Project, ProjectLocale
 from betty.service_providers._theme.search import Index
 from betty.service_providers.raspberry_mint import RaspberryMint
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestIndex:

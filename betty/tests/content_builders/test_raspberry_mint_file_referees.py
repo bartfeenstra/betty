@@ -2,8 +2,8 @@ __lazy_modules__ = {
     "betty.content_builders.raspberry_mint_file_referees",
     "betty.document",
     "betty.entities.file_reference",
-    "betty.test_utils.associations.has_file_references",
-    "betty.test_utils.conftest",
+    "betty.test.associations.has_file_references",
+    "betty.test.conftest",
 }
 
 import pytest
@@ -14,8 +14,8 @@ from betty.entities.file import File
 from betty.entities.file_reference import FileReference
 from betty.entities.person import Person
 from betty.entities.place import Place
-from betty.test_utils.associations.has_file_references import DummyHasFileReferences
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.associations.has_file_references import DummyHasFileReferences
+from betty.test.conftest import NewIsolatedProject
 
 
 class TestFileReferees:

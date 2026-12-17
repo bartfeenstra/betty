@@ -2,8 +2,8 @@ __lazy_modules__ = {
     "betty.content_builders.wikipedia_summary",
     "betty.document",
     "betty.entities.link",
-    "betty.test_utils.associations.has_links",
-    "betty.test_utils.conftest",
+    "betty.test.associations.has_links",
+    "betty.test.conftest",
     "betty.wiki.client",
     "pytest_mock",
 }
@@ -13,8 +13,8 @@ from pytest_mock import MockerFixture
 from betty.content_builders.wikipedia_summary import WikipediaSummary
 from betty.document import Document
 from betty.entities.link import Link
-from betty.test_utils.associations.has_links import DummyHasLinks
-from betty.test_utils.conftest import NewIsolatedProject
+from betty.test.associations.has_links import DummyHasLinks
+from betty.test.conftest import NewIsolatedProject
 from betty.wiki.client import Summary
 
 

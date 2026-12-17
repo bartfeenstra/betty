@@ -1,7 +1,7 @@
 __lazy_modules__ = {
     "aiohttp",
     "asyncio",
-    "betty.test_utils.user.ui",
+    "betty.test.user.ui",
     "betty.user",
     "collections.abc",
     "typing",
@@ -24,7 +24,7 @@ from betty.http_client import (
     RateLimitDefinition,
     RateLimitMiddleware,
 )
-from betty.test_utils.user.ui import StaticUi
+from betty.test.user.ui import StaticUi
 from betty.user import Severity
 
 
