@@ -1,16 +1,15 @@
-__lazy_modules__ = {"betty.copyright_notice", "betty.copyright_notices.streetmix"}
+__lazy_modules__ = {"betty.copyright_notices.streetmix", "betty.localizer"}
 
-from typing import override
-
-import pytest
-
-from betty.copyright_notice import CopyrightNotice
 from betty.copyright_notices.streetmix import Streetmix
-from betty.test_utils.copyright_notice import CopyrightNoticeTestBase
+from betty.localizer import default_localizer
 
 
-class TestStreetmix(CopyrightNoticeTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> CopyrightNotice:
-        return Streetmix()
+class TestStreetmix:
+    def test_summary(self) -> None:
+        assert default_localizer.localize(Streetmix().summary)
+
+    def test_text(self) -> None:
+        assert default_localizer.localize(Streetmix().text)
+
+    def test_url(self) -> None:
+        assert default_localizer.localize(Streetmix().url)
