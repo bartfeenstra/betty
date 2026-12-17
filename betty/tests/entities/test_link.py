@@ -6,25 +6,12 @@ __lazy_modules__ = {
     "betty.test_utils.associations.has_links",
 }
 
-from typing import TYPE_CHECKING, override
-
-import pytest
-
 from betty.entities.link import Link
 from betty.localizer import default_localizer
 from betty.test_utils.associations.has_links import DummyHasLinks
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from betty.entity import Entity
 
 
-class TestLink(EntityTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Entity:
-        return Link("https://example.com")
-
+class TestLink:
     def test___init____with_label(self) -> None:
         url = "https://example.com"
         label = "Hello, world!"

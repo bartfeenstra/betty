@@ -26,8 +26,6 @@ if TYPE_CHECKING:
 class Entity(HasPrivacy, HasAssociations["EntityDefinition"]):
     """
     An entity is a uniquely identifiable data container.
-
-    To test your own subclasses, use :py:class:`betty.test_utils.entity.EntityTestBase`.
     """
 
     id = new_machine_name_attr(label=_("ID"), frozen=True)

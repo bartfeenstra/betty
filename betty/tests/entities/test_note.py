@@ -1,25 +1,17 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.entities.note", "betty.test_utils.associations.has_notes"}
-
-from typing import TYPE_CHECKING, override
-
-import pytest
+__lazy_modules__ = {
+    "betty.entities.note",
+    "betty.localizer",
+    "betty.test_utils.associations.has_notes",
+}
 
 from betty.entities.note import Note
+from betty.localizer import default_localizer
 from betty.test_utils.associations.has_notes import DummyHasNotes
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from betty.entity import Entity
 
 
-class TestNote(EntityTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Entity:
-        return Note("Betty wrote this.")
-
+class TestNote:
     def test___init____with_entity(self) -> None:
         entity = DummyHasNotes()
         sut = Note("Betty wrote this.", entity=entity)
@@ -28,6 +20,12 @@ class TestNote(EntityTestBase):
     def test_id(self) -> None:
         sut = Note("Betty wrote this.", id="my-first-note")
         assert sut.id == "my-first-note"
+
+    def test_label(self) -> None:
+        assert (
+            default_localizer.localize(Note("Betty wrote this.").label)
+            == "Betty wrote this."
+        )
 
     def test_text(self) -> None:
         text = "Betty wrote this."

@@ -4,29 +4,23 @@ __lazy_modules__ = {
     "betty.entities.event",
     "betty.entities.person",
     "betty.entities.presence",
+    "betty.localizer",
     "betty.roles.subject",
 }
-
-from typing import TYPE_CHECKING, override
 
 import pytest
 
 from betty.entities.event import Event
 from betty.entities.person import Person
 from betty.entities.presence import Presence
+from betty.localizer import default_localizer
 from betty.privacy import Privacy
 from betty.roles.subject import Subject
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from betty.entity import Entity
 
 
-class TestPresence(EntityTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Entity:
-        return Presence(Person(), None, Event())
+class TestPresence:
+    def test_label(self) -> None:
+        assert default_localizer.localize(Presence(Person(), Subject(), Event()).label)
 
     def test_person(self) -> None:
         person = Person()

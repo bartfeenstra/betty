@@ -5,10 +5,9 @@ __lazy_modules__ = {
     "betty.entities.person",
     "betty.entities.person_name",
     "betty.entities.source",
-    "betty.entity",
+    "betty.localizer",
+    "pytest",
 }
-
-from typing import TYPE_CHECKING, cast, override
 
 import pytest
 
@@ -16,35 +15,28 @@ from betty.entities.citation import Citation
 from betty.entities.person import Person
 from betty.entities.person_name import PersonName
 from betty.entities.source import Source
-from betty.entity import Entity
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from betty.localizer import default_localizer
 
 
-class TestPersonName(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        return [
-            PersonName(person=Person(), individual="Jane"),
-            PersonName(person=Person(), affiliation="Doe"),
-            PersonName(person=Person(), individual="Jane", affiliation="Doe"),
-        ]
-
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
-
+class TestPersonName:
     def test___init___should_require_at_least_one_type_of_name(self) -> None:
         with pytest.raises(ValueError):  # noqa: PT011
             PersonName(person=Person())
 
     def test___init___with_citations(self) -> None:
         citation = Citation(source=Source())
-        sut = PersonName(person=Person(), individual="Jane", citations=[citation])
+        sut = PersonName(person=Person(), individual="Janet", citations=[citation])
         assert list(sut.citations) == [citation]
+
+    def test_label(self) -> None:
+        assert (
+            default_localizer.localize(
+                PersonName(
+                    person=Person(), individual="Janet", affiliation="Not a Girl"
+                ).label
+            )
+            == "Janet Not a Girl"
+        )
 
     def test_person(self) -> None:
         person = Person()

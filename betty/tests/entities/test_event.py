@@ -5,16 +5,16 @@ __lazy_modules__ = {
     "betty.date",
     "betty.entities.event",
     "betty.entities.person",
+    "betty.entities.person_name",
     "betty.entities.place",
     "betty.entities.place_name",
     "betty.entities.presence",
-    "betty.entity",
     "betty.event_types.birth",
+    "betty.localizer",
     "betty.privacy",
     "betty.roles.subject",
+    "pytest",
 }
-
-from typing import TYPE_CHECKING, cast, override
 
 import pytest
 
@@ -22,36 +22,17 @@ from betty.associations.to_one import MissingAssociate, Placeholder
 from betty.date import Date
 from betty.entities.event import Event
 from betty.entities.person import Person
+from betty.entities.person_name import PersonName
 from betty.entities.place import Place
 from betty.entities.place_name import PlaceName
 from betty.entities.presence import Presence
-from betty.entity import Entity
 from betty.event_types.birth import Birth
+from betty.localizer import default_localizer
 from betty.privacy import Privacy
 from betty.roles.subject import Subject
-from betty.test_utils.entity import EntityTestBase
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
 
 
-class TestEvent(EntityTestBase):
-    @staticmethod
-    def _sut_params() -> Sequence[Entity]:
-        return [
-            Event(),
-            Event(description="My First Event"),
-            Event(
-                description="My First Event",
-                presences=[Presence(Person(), Subject(), Placeholder)],
-            ),
-        ]
-
-    @override
-    @pytest.fixture(params=_sut_params())
-    def sut(self, request: pytest.FixtureRequest) -> Entity:
-        return cast(Entity, request.param)
-
+class TestEvent:
     def test___init____with_place(self) -> None:
         place = Place()
         sut = Event(place=place)
@@ -72,6 +53,39 @@ class TestEvent(EntityTestBase):
     def test_id(self) -> None:
         sut = Event(id="my-first-event")
         assert sut.id == "my-first-event"
+
+    def test_label__minimal(self) -> None:
+        assert default_localizer.localize(Event().label) == "Unknown"
+
+    def test_label__with_name(self) -> None:
+        assert (
+            default_localizer.localize(Event(name="My First Event").label)
+            == "My First Event"
+        )
+
+    def test_label__with_subject(self) -> None:
+        assert (
+            default_localizer.localize(
+                Event(
+                    presences=[
+                        Presence(
+                            Person(
+                                names=[
+                                    PersonName(
+                                        individual="Janet",
+                                        affiliation="Not a Girl",
+                                        person=Placeholder,
+                                    )
+                                ]
+                            ),
+                            Subject(),
+                            Placeholder,
+                        )
+                    ]
+                ).label
+            )
+            == "Unknown of Janet Not a Girl"
+        )
 
     def test_place(self) -> None:
         place = Place(

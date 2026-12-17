@@ -27,8 +27,6 @@ from betty.privacy import Privacy
 from betty.roles.subject import Subject
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
-
     from betty.association import Associate
     from betty.date import AnyDate
     from betty.entities.citation import Citation
@@ -117,12 +115,9 @@ class Event(
     def label(self) -> AnyLocalizable:
         if self.name:
             return self.name
-
-        format_kwargs: Mapping[str, AnyLocalizable] = {
-            "event_type": self.event_type.definition.label
-            if self.event_type
-            else _("Unknown"),
-        }
+        event_type_label = (
+            self.event_type.definition.label if self.event_type else _("Unknown")
+        )
         subjects = [
             presence.person
             for presence in self.presences
@@ -131,8 +126,8 @@ class Event(
             and presence.person.public
         ]
         if subjects:
-            format_kwargs["subjects"] = JoinAnd(*(person.label for person in subjects))
-
-        if subjects:
-            return _("{event_type} of {subjects}").format(**format_kwargs)
-        return _("{event_type}").format(**format_kwargs)
+            return _("{event_type} of {subjects}").format(
+                event_type=event_type_label,
+                subjects=JoinAnd(*(person.label for person in subjects)),
+            )
+        return event_type_label
