@@ -18,7 +18,6 @@ from betty.services.plugin.collection import CollectionPluginServiceManager
 from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test.locale.localizable import dummy_countable_localizable
 from betty.test.services.plugin import DummyPluginServiceContainer
-from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
@@ -72,7 +71,7 @@ class _CollectionPluginServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _CollectionPluginServiceManagerTestSut()
 
 
-class TestCollectionPluginServiceManager(PluginServiceManagerTestBase):
+class TestCollectionPluginServiceManager:
     async def test_prepare_plugins(self) -> None:
         before_center = _DummyOrderedPluginDefinition(
             "before-center", before={"center"}

@@ -4,13 +4,14 @@ __lazy_modules__ = {
     "betty.typing",
 }
 
-from typing import override
+from typing import Final, override
 
 import pytest
 
 from betty.plugin.factory import ManufacturablePlugin
 from betty.requirements.service import UnmetServiceRequirement
 from betty.services.plugin import PluginServiceContainer
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.services.plugin.instance import PluginInstanceServiceManager
 from betty.test.plugin import (
     DummyPlugin,
@@ -22,7 +23,6 @@ from betty.test.plugin import (
     DummyPluginWithLifeCycle,
 )
 from betty.test.services.plugin import DummyPluginServiceContainer
-from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
@@ -47,7 +47,13 @@ class _PluginInstanceServiceManagerTestOwner(DummyPluginServiceContainer):
     my_first_service = _PluginInstanceServiceManagerTestSut()
 
 
-class TestPluginInstanceServiceManager(PluginServiceManagerTestBase):
+class TestPluginInstanceServiceManager:
+    _services: Final[HasPluginDiscovery] = HasPluginDiscovery(
+        plugin_discoveries={
+            DummyPluginDefinition: [DummyPluginOne, DummyPluginWithLifeCycle]
+        }
+    )
+
     @pytest.mark.parametrize(
         "item",
         [

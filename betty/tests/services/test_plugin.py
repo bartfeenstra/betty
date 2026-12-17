@@ -7,7 +7,7 @@ __lazy_modules__ = {
 }
 
 from collections.abc import Iterable, Sequence
-from typing import Final, override
+from typing import override
 
 from betty.app import App
 from betty.definition import ResolvableDefinition
@@ -21,9 +21,7 @@ from betty.test.plugin import (
     DummyPluginDefinition,
     DummyPluginManufacturer,
     DummyPluginOne,
-    DummyPluginThree,
     DummyPluginTwo,
-    DummyPluginWithLifeCycle,
 )
 from betty.test.services.plugin import DummyPluginServiceContainer
 from betty.typing import Unreachable
@@ -196,19 +194,6 @@ class TestPluginServiceContainer:
         async with owner:
             assert dependent not in owner.dependents
             assert dependency in owner.dependencies
-
-
-class PluginServiceManagerTestBase:
-    _services: Final[HasPluginDiscovery] = HasPluginDiscovery(
-        plugin_discoveries={
-            DummyPluginDefinition: [
-                DummyPluginOne,
-                DummyPluginTwo,
-                DummyPluginThree,
-                DummyPluginWithLifeCycle,
-            ]
-        }
-    )
 
 
 class _PluginServiceManagerTestSut(
