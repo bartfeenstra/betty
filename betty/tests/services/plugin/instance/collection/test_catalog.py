@@ -1,3 +1,6 @@
+__lazy_modules__ = {"betty.services.plugin.discovery"}
+
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.services.plugin.instance.collection.catalog import PluginInstancesService
 from betty.test.plugin import (
     DummyPluginDefinition,
@@ -7,15 +10,20 @@ from betty.test.plugin import (
     ManufacturableDummyPlugin,
 )
 from betty.test.services.plugin import DummyPluginServiceContainer
-from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 
 
-class TestPluginInstancesService(PluginServiceManagerTestBase):
+class TestPluginInstancesService:
     class _Owner(DummyPluginServiceContainer):
         my_first_service = PluginInstancesService(DummyPluginDefinition)
 
         def __init__(self, *init_plugins: ManufacturableDummyPlugin):
-            super().__init__(level=TestPluginInstancesService._services)
+            super().__init__(
+                level=HasPluginDiscovery(
+                    plugin_discoveries={
+                        DummyPluginDefinition: [DummyPluginOne, DummyPluginTwo]
+                    }
+                )
+            )
             type(self).my_first_service.add_init_plugins(self, *init_plugins)
 
     async def test_new_service__without_plugins(self) -> None:

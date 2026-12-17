@@ -1,4 +1,4 @@
-__lazy_modules__ = {"betty.typing"}
+__lazy_modules__ = {"betty.services.plugin.discovery", "betty.typing"}
 
 from collections.abc import Sequence
 from typing import override
@@ -6,6 +6,7 @@ from typing import override
 import pytest
 
 from betty.services.plugin import PluginServiceContainer
+from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.services.plugin.instance.collection import (
     CollectionPluginInstanceServiceManager,
 )
@@ -17,7 +18,6 @@ from betty.test.plugin import (
     ManufacturableDummyPlugin,
 )
 from betty.test.services.plugin import DummyPluginServiceContainer
-from betty.tests.services.test_plugin import PluginServiceManagerTestBase
 from betty.typing import Unreachable
 
 
@@ -35,7 +35,7 @@ class _CollectionPluginInstanceServiceManagerTestSut(
         raise Unreachable
 
 
-class TestCollectionPluginInstanceServiceManager(PluginServiceManagerTestBase):
+class TestCollectionPluginInstanceServiceManager:
     class _Owner(DummyPluginServiceContainer):
         my_first_service = _CollectionPluginInstanceServiceManagerTestSut(
             DummyPluginDefinition
@@ -52,7 +52,11 @@ class TestCollectionPluginInstanceServiceManager(PluginServiceManagerTestBase):
     async def test_new_service_item(
         self, init_plugin: ManufacturableDummyPlugin
     ) -> None:
-        owner = self._Owner(level=self._services)
+        owner = self._Owner(
+            level=HasPluginDiscovery(
+                plugin_discoveries={DummyPluginDefinition: [DummyPluginWithLifeCycle]}
+            )
+        )
         async with owner:
             assert isinstance(
                 await self._Owner.my_first_service.new_service_item(owner, init_plugin),
