@@ -1,20 +1,12 @@
-__lazy_modules__ = {"betty.serialize", "betty.serializers.yaml"}
-
-from typing import override
+__lazy_modules__ = {"betty.serialize", "betty.serializers.yaml", "pytest"}
 
 import pytest
 
-from betty.serialize import SerializationError, Serializer
+from betty.serialize import SerializationError
 from betty.serializers.yaml import Yaml
-from betty.test_utils.serialize import SerializerTestBase
 
 
-class TestYaml(SerializerTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Serializer:
-        return Yaml()
-
+class TestYaml:
     def test_load__with_invalid_dump(self) -> None:
         with pytest.raises(SerializationError):
             Yaml().load(": :InvalidYaml: :")
