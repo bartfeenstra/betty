@@ -27,8 +27,6 @@ if TYPE_CHECKING:
 class License(Object["LicenseDefinition"]):
     """
     A license.
-
-    To test your own subclasses, use :py:class:`betty.test_utils.license.LicenseTestBase`.
     """
 
     @property
