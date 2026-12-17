@@ -1,21 +1,16 @@
-__lazy_modules__ = {"betty.copyright_notice", "betty.copyright_notices.project_author"}
+__lazy_modules__ = {"betty.copyright_notices.project_author", "betty.localizer"}
 
-from typing import override
-
-import pytest
-
-from betty.copyright_notice import CopyrightNotice
 from betty.copyright_notices.project_author import ProjectAuthor
-from betty.test_utils.copyright_notice import CopyrightNoticeTestBase
+from betty.localizer import default_localizer
 
 
-class TestProjectAuthor(CopyrightNoticeTestBase):
-    @override
-    @pytest.fixture(
-        params=[
-            None,
-            "My First Author",
-        ]
-    )
-    def sut(self, request: pytest.FixtureRequest) -> CopyrightNotice:
-        return ProjectAuthor(request.param)
+class TestProjectAuthor:
+    def test_summary(self) -> None:
+        assert "I am Groot" in default_localizer.localize(
+            ProjectAuthor("I am Groot").summary
+        )
+
+    def test_text(self) -> None:
+        assert "I am Groot" in default_localizer.localize(
+            ProjectAuthor("I am Groot").text
+        )

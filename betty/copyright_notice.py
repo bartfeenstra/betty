@@ -27,8 +27,6 @@ if TYPE_CHECKING:
 class CopyrightNotice(Object["CopyrightNoticeDefinition"]):
     """
     A copyright notice.
-
-    To test your own subclasses, use :py:class:`betty.test_utils.copyright_notice.CopyrightNoticeTestBase`.
     """
 
     @property
