@@ -1,20 +1,12 @@
-__lazy_modules__ = {"betty.serialize", "betty.serializers.json"}
-
-from typing import override
+__lazy_modules__ = {"betty.serialize", "betty.serializers.json", "pytest"}
 
 import pytest
 
-from betty.serialize import SerializationError, Serializer
+from betty.serialize import SerializationError
 from betty.serializers.json import Json
-from betty.test_utils.serialize import SerializerTestBase
 
 
-class TestJson(SerializerTestBase):
-    @override
-    @pytest.fixture
-    def sut(self) -> Serializer:
-        return Json()
-
+class TestJson:
     def test_load__with_invalid_dump(self) -> None:
         with pytest.raises(SerializationError):
             Json().load("InvalidJson")
