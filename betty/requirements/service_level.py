@@ -5,8 +5,8 @@ Service level requirements.
 from __future__ import annotations
 
 __lazy_modules__ = {
+    "betty.fqn",
     "betty.functools.decor",
-    "betty.importlib",
     "betty.requirement",
     "betty.service",
 }
@@ -14,8 +14,8 @@ __lazy_modules__ = {
 from dataclasses import dataclass
 from typing import Any, TypeIs, final
 
+from betty.fqn import fqn
 from betty.functools.decor import Arg0Transformer
-from betty.importlib import fully_qualified_name
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
 
@@ -46,7 +46,7 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
             if isinstance(services, self.services):
                 return services
         raise UnmetRequirement(
-            f"This requires a(n) {fully_qualified_name(self.services)}, but a(n) {fully_qualified_name(services)} was given."
+            f"This requires a(n) {fqn(self.services)}, but a(n) {fqn(services)} was given."
         )
 
     def is_arg(self, arg: Any) -> TypeIs[ServiceLevel]:

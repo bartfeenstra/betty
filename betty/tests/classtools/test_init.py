@@ -1,4 +1,4 @@
-__lazy_modules__ = {"betty.importlib", "pytest"}
+__lazy_modules__ = {"betty.fqn", "pytest"}
 
 from typing import Any, override
 
@@ -10,12 +10,12 @@ from betty.classtools.init import (
     InitClassVar,
     NotYetInitialized,
 )
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 
 
 class _Init(Init):
     def __repr__(self) -> str:
-        return fully_qualified_name(self)
+        return fqn(self)
 
 
 class TestNotYetInitialized:

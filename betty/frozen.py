@@ -6,7 +6,7 @@ This API provides tools to build cooperative and conditional (im)mutability.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.importlib"}
+__lazy_modules__ = {"betty.fqn"}
 
 from abc import ABCMeta, abstractmethod
 from enum import Enum
@@ -18,7 +18,7 @@ from babel import Locale
 from typing_extensions import sentinel
 
 from betty.classtools.class_var import ClassVar, ClassVars
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 
 
 class FrozenError(Exception):
@@ -34,7 +34,7 @@ class NotFreezable(ValueError, FrozenError):
 
     def __init__(self, value: Any, /):
         super().__init__(
-            f"{fully_qualified_name(value)} is not freezable. It must be one of {', '.join(map(fully_qualified_name, _frozen_types))}, or subclass {fully_qualified_name(Freezable)}."
+            f"{fqn(value)} is not freezable. It must be one of {', '.join(map(fqn, _frozen_types))}, or subclass {fqn(Freezable)}."
         )
 
 

@@ -5,7 +5,7 @@ Localizable data.
 from __future__ import annotations
 
 __lazy_modules__ = {
-    "betty.importlib",
+    "betty.fqn",
     "betty.locale",
     "betty.localizables.gettext",
     "betty.localized",
@@ -19,7 +19,7 @@ from betty.assertions.locale import assert_locale
 from betty.assertions.mapping import assert_mapping
 from betty.assertions.str import assert_str
 from betty.data import DataDefinition
-from betty.importlib import fully_qualified_name
+from betty.fqn import fqn
 from betty.locale import to_language_tag
 from betty.localizable import CountableLocalizable
 from betty.localizables.gettext import _
@@ -75,7 +75,7 @@ class _LocalizablePorter(Porter[AnyLocalizable]):
             }
         if not isinstance(data, StaticTranslations):
             raise NotDumpable(
-                f"Only {fully_qualified_name(StaticTranslations)} and {fully_qualified_name(str)} can be dumped to portable data, not `{fully_qualified_name(data)}` objects."
+                f"Only {fqn(StaticTranslations)} and {fqn(str)} can be dumped to portable data, not `{fqn(data)}` objects."
             )
         if len(data.translations) == 1 and None in data.translations:
             return data.translations[None]
@@ -108,7 +108,7 @@ class _CountableLocalizablePorter(Porter[CountableLocalizable]):
     def dump(self, data: CountableLocalizable) -> PortableData:
         if not isinstance(data, CountableStaticTranslations):
             raise NotDumpable(
-                f"Only {fully_qualified_name(CountableStaticTranslations)} and {fully_qualified_name(str)} can be dumped to portable data, not `{fully_qualified_name(data)}` objects."
+                f"Only {fqn(CountableStaticTranslations)} and {fqn(str)} can be dumped to portable data, not `{fqn(data)}` objects."
             )
         return {
             to_language_tag(locale): translations
