@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-__lazy_modules__ = {"betty.test.privacy"}
+__lazy_modules__ = {"betty.attrs.privacy"}
 
 import pytest
 
+from betty.attrs.privacy import HasPrivacy
 from betty.privacy import Privacy
-from betty.test.privacy import DummyHasPrivacy
 
 
 class TestHasPrivacy:
@@ -18,11 +18,11 @@ class TestHasPrivacy:
         ],
     )
     def test___init__(self, expected: Privacy, privacy: Privacy) -> None:
-        sut = DummyHasPrivacy(privacy=privacy)
+        sut = HasPrivacy(privacy=privacy)
         assert sut.privacy is expected
 
     def test_privacy(self) -> None:
-        sut = DummyHasPrivacy()
+        sut = HasPrivacy()
         privacy = Privacy.PUBLIC
         sut.privacy = privacy
         assert sut.privacy is privacy
@@ -30,19 +30,19 @@ class TestHasPrivacy:
         assert sut.privacy is Privacy.UNDETERMINED
 
     def test_own_privacy(self) -> None:
-        sut = DummyHasPrivacy()
+        sut = HasPrivacy()
         privacy = Privacy.PUBLIC
         sut.privacy = privacy
         assert sut.own_privacy is privacy
 
     def test_public(self) -> None:
-        sut = DummyHasPrivacy()
+        sut = HasPrivacy()
         sut.public = True
         assert sut.public
         assert sut.privacy is Privacy.PUBLIC
 
     def test_private(self) -> None:
-        sut = DummyHasPrivacy()
+        sut = HasPrivacy()
         sut.private = True
         assert sut.private
         assert sut.privacy is Privacy.PRIVATE
