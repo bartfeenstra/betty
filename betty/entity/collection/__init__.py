@@ -20,8 +20,6 @@ if TYPE_CHECKING:
 class EntityCollection[TargetT: Entity = Entity](AttrFreezable, metaclass=ABCMeta):
     """
     Provide a collection of entities.
-
-    To test your own subclasses, use :py:class:`betty.test.entity.collection.EntityCollectionTestBase`.
     """
 
     def _on_add(  # noqa: B027
