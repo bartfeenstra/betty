@@ -159,29 +159,3 @@ class StoreTestBase[ItemValueT]:
                 async with sut.getset("id") as result:
                     assert isinstance(result, StoreItem)
                     assert await result.value() == value
-
-
-class TransientStoreTestBase[ItemValueT](StoreTestBase[ItemValueT]):
-    """
-    A base class for tests of :py:class:`betty.store.TransientStore` implementations.
-    """
-
-    @_scopes()
-    async def test_clear(self, scopes: Sequence[str]) -> None:
-        """
-        Test implementations of :py:meth:`betty.store.TransientStore.clear`.
-        """
-        async with self._new_sut(scopes=scopes) as sut:
-            await sut.set("id", next(self._values()))
-            await sut.clear()
-            assert await sut.get("id") is None
-
-    @_scopes()
-    async def test_delete(self, scopes: Sequence[str]) -> None:
-        """
-        Test implementations of :py:meth:`betty.store.TransientStore.delete`.
-        """
-        async with self._new_sut(scopes=scopes) as sut:
-            await sut.set("id", next(self._values()))
-            await sut.delete("id")
-            assert await sut.get("id") is None
