@@ -2,20 +2,16 @@ from __future__ import annotations
 
 __lazy_modules__ = {"betty.privacy.resolve"}
 
-from typing import TYPE_CHECKING
 
 import pytest
 
+from betty.attrs.privacy import HasPrivacy
 from betty.privacy import Privacy
 from betty.privacy.resolve import (
     merge_privacies,
     merge_secondary_privacies,
     resolve_privacy,
 )
-from betty.test.privacy import DummyHasPrivacy
-
-if TYPE_CHECKING:
-    from betty.attrs.privacy import HasPrivacy
 
 
 @pytest.mark.parametrize(
@@ -24,9 +20,9 @@ if TYPE_CHECKING:
         (Privacy.PUBLIC, Privacy.PUBLIC),
         (Privacy.PRIVATE, Privacy.PRIVATE),
         (Privacy.UNDETERMINED, Privacy.UNDETERMINED),
-        (Privacy.PUBLIC, DummyHasPrivacy(privacy=Privacy.PUBLIC)),
-        (Privacy.PRIVATE, DummyHasPrivacy(privacy=Privacy.PRIVATE)),
-        (Privacy.UNDETERMINED, DummyHasPrivacy(privacy=Privacy.UNDETERMINED)),
+        (Privacy.PUBLIC, HasPrivacy(privacy=Privacy.PUBLIC)),
+        (Privacy.PRIVATE, HasPrivacy(privacy=Privacy.PRIVATE)),
+        (Privacy.UNDETERMINED, HasPrivacy(privacy=Privacy.UNDETERMINED)),
     ],
 )
 def test_resolve_privacy(expected: Privacy, privacy: Privacy | HasPrivacy) -> None:
