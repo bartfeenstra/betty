@@ -14,7 +14,7 @@ from betty.stores.file import (
     TransientBinaryFileStore,
     TransientPickledFileStore,
 )
-from betty.test.store import StoreTestBase, TransientStoreTestBase
+from betty.test.store import StoreTestBase, _scopes
 
 
 class _TestPickledFileStore(StoreTestBase[Any]):
@@ -38,7 +38,7 @@ class TestPickledFileStore(_TestPickledFileStore):
             yield PickledFileStore(cache_directory, scopes=scopes)
 
 
-class TestTransientPickledFileStore(_TestPickledFileStore, TransientStoreTestBase[Any]):
+class TestTransientPickledFileStore(_TestPickledFileStore, StoreTestBase[Any]):
     @override
     @asynccontextmanager
     async def _new_sut(
@@ -46,6 +46,26 @@ class TestTransientPickledFileStore(_TestPickledFileStore, TransientStoreTestBas
     ) -> AsyncGenerator[TransientPickledFileStore[Any]]:
         with TemporaryDirectory() as cache_directory:
             yield TransientPickledFileStore(cache_directory, scopes=scopes)
+
+    @_scopes()
+    async def test_clear(self, scopes: Sequence[str]) -> None:
+        """
+        Test implementations of :py:meth:`betty.store.TransientStore.clear`.
+        """
+        async with self._new_sut(scopes=scopes) as sut:
+            await sut.set("id", next(self._values()))
+            await sut.clear()
+            assert await sut.get("id") is None
+
+    @_scopes()
+    async def test_delete(self, scopes: Sequence[str]) -> None:
+        """
+        Test implementations of :py:meth:`betty.store.TransientStore.delete`.
+        """
+        async with self._new_sut(scopes=scopes) as sut:
+            await sut.set("id", next(self._values()))
+            await sut.delete("id")
+            assert await sut.get("id") is None
 
 
 class _TestBinaryFileStore(StoreTestBase[bytes]):
@@ -101,7 +121,7 @@ class TestBinaryFileStore(_TestBinaryFileStore):
             yield BinaryFileStore(cache_directory, scopes=scopes)
 
 
-class TestTransientBinaryFileStore(_TestBinaryFileStore, TransientStoreTestBase[bytes]):
+class TestTransientBinaryFileStore(_TestBinaryFileStore, StoreTestBase[bytes]):
     @override
     @asynccontextmanager
     async def _new_sut(
@@ -109,3 +129,17 @@ class TestTransientBinaryFileStore(_TestBinaryFileStore, TransientStoreTestBase[
     ) -> AsyncGenerator[TransientBinaryFileStore]:
         with TemporaryDirectory() as cache_directory:
             yield TransientBinaryFileStore(cache_directory, scopes=scopes)
+
+    @_scopes()
+    async def test_clear(self, scopes: Sequence[str]) -> None:
+        async with self._new_sut(scopes=scopes) as sut:
+            await sut.set("id", next(self._values()))
+            await sut.clear()
+            assert await sut.get("id") is None
+
+    @_scopes()
+    async def test_delete(self, scopes: Sequence[str]) -> None:
+        async with self._new_sut(scopes=scopes) as sut:
+            await sut.set("id", next(self._values()))
+            await sut.delete("id")
+            assert await sut.get("id") is None
