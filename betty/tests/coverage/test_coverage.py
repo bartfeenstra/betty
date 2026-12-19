@@ -839,16 +839,16 @@ class _ModuleCoverageTester:
         Sequence[Intersection[_Importable, type]],
     ]:
         module_name = _module_path_to_name(module)
-        return (
+        return (  # ty: ignore[invalid-explicit-return]
             module_name,
             sorted(
                 self._get_members(module_name, isfunction),
                 key=lambda member: member.__name__,
-            ),  # ty: ignore[no-matching-overload]
+            ),
             sorted(
                 self._get_members(module_name, isclass),
                 key=lambda member: member.__name__,
-            ),  # ty: ignore[no-matching-overload]
+            ),
         )
 
     def _get_members(
@@ -994,7 +994,7 @@ class _ModuleClassCoverageTester:
 
         # Automatically ignore @dataclass methods.
         if is_dataclass(self._src_class):
-            params = self._src_class.__dataclass_params__  # ty: ignore[unresolved-attribute]
+            params = self._src_class.__dataclass_params__  # ty:ignore[missing-attribute]
             if params.eq and src_member_name == "__eq__":
                 return MissingReason._DATACLASS_METHOD
             if params.init and src_member_name == "__init__":
@@ -1002,9 +1002,9 @@ class _ModuleClassCoverageTester:
             if params.repr and src_member_name == "__repr__":
                 return MissingReason._DATACLASS_METHOD
             if hasattr(src_member, "__code__"):
-                if "dataclasses" in src_member.__code__.co_filename:  # ty: ignore[unresolved-attribute]
+                if "dataclasses" in src_member.__code__.co_filename:  # ty:ignore[missing-attribute]
                     return MissingReason._DATACLASS_METHOD
-                if "FrozenInstanceError" in src_member.__code__.co_freevars:  # ty: ignore[unresolved-attribute]
+                if "FrozenInstanceError" in src_member.__code__.co_freevars:  # ty:ignore[missing-attribute]
                     return MissingReason._DATACLASS_METHOD
         return None
 
@@ -1089,7 +1089,7 @@ class Test_ModuleFunctionCoverageTester:
             getattr(module, "test_src", None),
         )
         sut = _ModuleFunctionCoverageTester(
-            module.src,  # ty:ignore[unresolved-attribute]
+            module.src,  # ty:ignore[missing-attribute]
             () if test_function is None else (test_function,),
             module.__name__,
             module.__name__,
@@ -1129,7 +1129,7 @@ class Test_ModuleClassCoverageTester:
     ) -> None:
         test_class = cast(type | None, getattr(module, "TestSrc", None))
         sut = _ModuleClassCoverageTester(
-            module.Src,  # ty:ignore[unresolved-attribute]
+            module.Src,  # ty:ignore[missing-attribute]
             () if test_class is None else (test_class,),
             module.__name__,
             module.__name__,

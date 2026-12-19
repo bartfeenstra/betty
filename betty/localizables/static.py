@@ -295,7 +295,7 @@ class StaticTranslations(Frozen, Localizable):
         Create a new instance from a :py:class:`betty.localizer.AnyLocalizable`.
         """
         if type(localizable) is cls:
-            return localizable  # ty:ignore[invalid-return-type]
+            return localizable  # ty:ignore[invalid-explicit-return]
         return cls({
             localizer.locale: localizer.localize(localizable)
             for localizer in localizers

@@ -231,7 +231,7 @@ def resolve_associate[AssociateT: Entity](
             owner,  # ty: ignore[too-many-positional-arguments]
             association,
         )
-    return resolve(  # ty:ignore[invalid-return-type]
+    return resolve(  # ty:ignore[invalid-explicit-return]
         resolver,  # ty: ignore[invalid-argument-type]
     )
 

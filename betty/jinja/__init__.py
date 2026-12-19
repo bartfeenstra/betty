@@ -135,7 +135,7 @@ async def new_environment(project: Project, /) -> Environment:
     )
     if project.debug:
         environment.add_extension("jinja2.ext.debug")
-    environment.install_gettext_callables(  # ty:ignore[unresolved-attribute]
+    environment.install_gettext_callables(  # ty:ignore[missing-attribute]
         gettext=_gettext,
         ngettext=_ngettext,
         pgettext=_pgettext,

@@ -74,4 +74,4 @@ class _PluginRepositories(
     def __getitem__[DefinitionT: PluginDefinition = PluginDefinition](
         self, key: type[DefinitionT] | MachineName | str
     ) -> PluginRepository[DefinitionT]:
-        return super().__getitem__(key)  # ty:ignore[invalid-return-type]
+        return super().__getitem__(key)  # ty:ignore[invalid-explicit-return]

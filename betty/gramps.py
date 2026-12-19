@@ -708,7 +708,7 @@ class GrampsLoader:
     ) -> AssociateResolver[AssociateT]:
         return BiResolver(
             lambda: self._handles_to_entities[handle],
-        )  # ty:ignore[invalid-return-type]
+        )  # ty:ignore[invalid-explicit-return]
 
     def _resolve_many[OwnerT: HasAssociations, AssociateT: Entity](
         self, owner_type: type[OwnerT], associate_type: type[AssociateT], *handles: str
