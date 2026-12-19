@@ -52,7 +52,9 @@ class AbstractMethodMixin(AbstractMethodBase):
 
 
 @AbstractMethodMixin
-class AbstractMethodMix(AbstractMethodBase):
+# @todo Not inheriting from the shared base should be an error...
+# class AbstractMethodMix(AbstractMethodBase):
+class AbstractMethodMix:
     pass
 
 

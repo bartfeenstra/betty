@@ -9,16 +9,24 @@ __lazy_modules__ = {"betty.fqn", "inspect"}
 
 from abc import update_abstractmethods
 from inspect import getmembers, isfunction
-from typing import Final, final
+from typing import TYPE_CHECKING, Final, final
 
 from betty.fqn import fqn, relative_to
 
+if TYPE_CHECKING:
+    from ty_extensions import Intersection
 
+
+# @todo What if we do @mixin(
+# @todo
+# @todo
 @final
-class Mixin[MixinT]:
+class Mixin[MixinT, MixedT]:
     """
     A mixin.
     """
+
+    __slots__ = ("_methods", "mixin")
 
     def __init__(self, mixin: type[MixinT], /):
         self.mixin: Final[type[MixinT]] = mixin
@@ -32,7 +40,9 @@ class Mixin[MixinT]:
             )
         )
 
-    def __call__[MixT](self, mix: type[MixT], /) -> type[MixT]:
+    def __call__[MixT](
+        self, mix: type[Intersection[MixT, MixedT]], /
+    ) -> type[Intersection[MixT, MixedT]]:
         """
         Apply the mixin to the given class.
         """
