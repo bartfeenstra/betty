@@ -85,7 +85,7 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
                             ).format(
                                 plugin=plugin.id,
                                 plugin_type=self.service.plugin_type.definition.label,
-                                service=self.service.ownership.fully_qualified_name,
+                                service=self.service.ownership.fqn,
                             ),
                         )
                 return self.service.get(
@@ -95,5 +95,5 @@ class PluginServiceRequirement[DefinitionT: PluginDefinition, GetServiceT]:
             self.service,
             _(
                 "Cannot locate the {service} service on any available service level."
-            ).format(service=self.service.ownership.fully_qualified_name),
+            ).format(service=self.service.ownership.fqn),
         )

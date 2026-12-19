@@ -95,7 +95,7 @@ class PluginInstanceServiceManager[
                             ).format(
                                 plugin=plugin_id,
                                 plugin_type=self.plugin_type.definition.label,
-                                service=self.ownership.fully_qualified_name,
+                                service=self.ownership.fqn,
                             ),
                         )
                 else:
