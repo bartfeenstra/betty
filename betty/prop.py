@@ -151,7 +151,7 @@ class NotSettable(OwnerError):
         super().__init__(
             prop,
             owner,
-            f"{prop.ownership.fully_qualified_name} is not settable on {owner!r}.",
+            f"{prop.ownership.fqn} is not settable on {owner!r}.",
         )
 
 
@@ -164,5 +164,5 @@ class NotDeletable(OwnerError):
         super().__init__(
             prop,
             owner,
-            f"{prop.ownership.fully_qualified_name} is not deletable from {owner!r}.",
+            f"{prop.ownership.fqn} is not deletable from {owner!r}.",
         )

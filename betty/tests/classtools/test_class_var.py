@@ -48,10 +48,10 @@ class TestHasClassVars:
 
 
 class TestClassVarOwnership:
-    def test_fully_qualified_name(self) -> None:
+    def test_fqn(self) -> None:
         sut = ClassVarOwnership(_ClassVarOwner, "my_first_class_var", _OwnedClassVar())
         assert (
-            sut.fully_qualified_name
+            sut.fqn
             == "betty.tests.classtools.test_class_var:_ClassVarOwner.my_first_class_var"
         )
 
@@ -59,7 +59,7 @@ class TestClassVarOwnership:
 class TestClassVar:
     def test_ownership(self) -> None:
         assert (
-            _OwnerWithClassVar.my_first_class_var.ownership.fully_qualified_name
+            _OwnerWithClassVar.my_first_class_var.ownership.fqn
             == "betty.tests.classtools.test_class_var:_OwnerWithClassVar.my_first_class_var"
         )
 

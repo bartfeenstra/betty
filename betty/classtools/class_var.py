@@ -25,7 +25,7 @@ class ClassVarOwnership[OwnerT, ClassVarT: ClassVar]:
         """
         The name of the attribute on the owner the class var is assigned to.
         """
-        self.fully_qualified_name: Final[str] = f"{fqn(owner)}.{name}"
+        self.fqn: Final[str] = f"{fqn(owner)}.{name}"
         """
         The fully qualified class var name.
         """
@@ -43,7 +43,7 @@ class ClassVar[OwnerT]:
 
     def __repr__(self) -> str:
         try:
-            owner = self.ownership.fully_qualified_name
+            owner = self.ownership.fqn
         except AttributeError:
             owner = "<unowned>"
         return f"<{fqn(type(self))} @ {owner}>"
