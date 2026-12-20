@@ -4,6 +4,7 @@ from betty.classtools.class_var import (
     ClassVars,
     HasClassVars,
 )
+from betty.test.coverage import covers
 
 
 class _ClassVarOwner:
@@ -57,6 +58,7 @@ class TestClassVarOwnership:
 
 
 class TestClassVar:
+    @covers(ClassVar.__set_name__)
     def test_ownership(self) -> None:
         assert (
             _OwnerWithClassVar.my_first_class_var.ownership.fqn
