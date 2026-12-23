@@ -73,6 +73,10 @@ class Mixin[MixinT, *BaseTs]:
         """
         Apply the mixin to the given class.
         """
+        for base in self._bases:
+            # @todo Raise a helpful error
+            assert isinstance(base, type)
+            assert issubclass(mix_cls, base)
         for member, mixer in self._mixers.items():
             setattr(mix, member, mixer(member, mix_cls))
         return mix_cls
