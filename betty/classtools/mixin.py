@@ -16,6 +16,8 @@ from betty.fqn import fqn
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
+    from ty_extensions import Intersection
+
 # @todo
 type _Mixer[MemberT] = Callable[[Any, type], Callable[[type], MemberT]]
 
@@ -33,16 +35,21 @@ Members that are built-in and set automatically by Python for each class.
 
 
 @final
-class Mixin[MixinT]:
+class Mixin[MixinT, *BaseTs]:
     """
     A mixin.
     """
 
-    __slots__ = ("_mixers", "mixin")
+    __slots__ = ("_bases", "_mixers", "mixin")
 
-    def __init__(self, mixin: type[MixinT], /):
+    def __init__(self, mixin: type[Intersection[MixinT, *BaseTs]], *bases: *BaseTs):
+        for base in bases:
+            # @todo Raise a helpful error
+            assert isinstance(base, type)
+            assert issubclass(mixin, base)
         # @todo Why is this public?
         self.mixin: Final[type[MixinT]] = mixin
+        self._bases = bases
         self._mixers: Final[Mapping[str, _Mixer]] = {
             name: mix(value, name, mixin)
             for name, value in mixin.__dict__.items()
@@ -51,7 +58,18 @@ class Mixin[MixinT]:
             if name not in base.__dict__
         }
 
-    def __call__[MixT](self, mix_cls: type[MixT], /) -> type[MixT]:
+    @staticmethod
+    def based[NewMixinT, *NewBaseTs](
+        *bases: *NewBaseTs,
+    ) -> Callable[[type[NewMixinT]], Mixin[NewMixinT, *NewBaseTs]]:
+        """
+        Create a new mixin decorator for the given base classes.
+        """
+        return lambda mixin: Mixin(mixin, *bases)
+
+    def __call__[MixT](
+        self, mix_cls: type[Intersection[MixT, *BaseTs]], /
+    ) -> type[MixT]:
         """
         Apply the mixin to the given class.
         """

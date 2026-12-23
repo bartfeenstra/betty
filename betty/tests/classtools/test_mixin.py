@@ -90,3 +90,7 @@ class TestMixin:
         # @todo Assert that a mix decorated with @MixinBar, which itself is decorated with @MixinFoo, receives all
         # @todo members of both mixins.
         raise NotImplementedError
+
+    def test___call____bases(self) -> None:
+        # @todo Assert that base classes are enforced.
+        raise NotImplementedError
