@@ -18,7 +18,7 @@
     "terser-webpack-plugin": "^5.3.10",
     "typescript": "^7.0.2",
     "webpack": "^5.96.1",
-    "webpack-cli": "^7.2.3"
+    "webpack-cli": "^8.0.0"
   },
   "scripts": {
     "webpack": "webpack --config webpack.config.js"
