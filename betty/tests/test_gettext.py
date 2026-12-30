@@ -31,7 +31,7 @@ from betty.locale import default_locale
 from betty.localized import LocalizedStr
 from betty.stores.file import TransientBinaryFileStore
 from betty.test.gettext import UntranslatedTranslations
-from betty.test.locale import PotFileTestBase
+from betty.test.locale import PotFileTestMixin
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -90,16 +90,14 @@ msgstr "Onderwerp"
 """
 
 
-class TestPotFile(PotFileTestBase):
-    @override
+@PotFileTestMixin
+class TestPotFile:
     def asset_directory(self) -> StrPath:
         return builtin_asset_directory
 
-    @override
     def command(self) -> str:
         return "betty dev-update-translations"  # pragma: no cover
 
-    @override
     async def update_translations(
         self, output_asset_directory_override: Path, /
     ) -> None:

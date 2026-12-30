@@ -11,8 +11,7 @@ __lazy_modules__ = {"betty.fqn"}
 from abc import ABCMeta, abstractmethod
 from enum import Enum
 from pathlib import Path
-from types import NoneType
-from typing import Any, final
+from typing import Any, Final, final
 
 from babel import Locale
 from typing_extensions import sentinel
@@ -68,25 +67,23 @@ def frozen[T](frozen_type: type[T], *frozen_types: type) -> type[T]:
     return frozen_type
 
 
-# Python types.
-frozen(
+default_frozen_types: Final[tuple[type, ...]] = (
+    # Python types.
     bool,
     Enum,
     float,
     frozenset,
     int,
-    NoneType,
+    type(None),
     Path,
     sentinel,
     str,
     tuple,
     type,
-)
-
-# Vendor types.
-frozen(
+    # Vendor types.
     Locale,
 )
+frozen(*default_frozen_types)
 
 
 def is_frozen(value: Any) -> bool:

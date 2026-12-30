@@ -9,7 +9,6 @@ __lazy_modules__ = {
 }
 
 from collections.abc import Iterable
-from typing import override
 
 from betty.definition.id import ResolvableId
 from betty.project import Project
@@ -17,7 +16,7 @@ from betty.project.generate import generate
 from betty.service_provider import ServiceProviderDefinition
 from betty.service_providers.maps import Maps
 from betty.test.conftest import NewIsolatedProject
-from betty.test.service_providers.maps import MapsTestBase
+from betty.test.service_providers.maps import MapsTestMixin
 from betty.tests.conftest import webpack_test
 
 
@@ -43,8 +42,8 @@ class TestMaps:
                 assert Maps.definition.id in betty_css
 
 
-class TestMapsMaps(MapsTestBase):
-    @override
+@MapsTestMixin
+class TestMapsMaps:
     @classmethod
     def get_other_extensions(cls) -> Iterable[ResolvableId[ServiceProviderDefinition]]:
         return ()
