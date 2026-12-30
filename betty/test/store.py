@@ -6,13 +6,16 @@ from __future__ import annotations
 
 __lazy_modules__ = {"betty.store", "betty.test"}
 
-from typing import Any, final
+from typing import TYPE_CHECKING, Any, final
 
 import pytest
 
 from betty.classtools.mixin import mixin
 from betty.store import Store, StoreItem, TransientStore
 from betty.test import AbstractMethod
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 @final
@@ -29,12 +32,12 @@ class StoreTestMixin:
         """
         raise AbstractMethod
 
-    @pytest.fixture
-    def value(self) -> Any:
+    @pytest.fixture(params=(True, None, 123, 123.456, [], {}))
+    def value(self, request: pytest.FixtureRequest) -> Iterator[Any]:
         """
         The value to store.
         """
-        raise AbstractMethod
+        return request.param
 
     async def test_with_scope[T](self, sut: Store[T], value: T) -> None:
         """
