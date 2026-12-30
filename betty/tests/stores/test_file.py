@@ -1,8 +1,7 @@
-__lazy_modules__ = {"betty.stores.file", "collections.abc", "pathlib", "typing"}
+__lazy_modules__ = {"betty.stores.file", "collections.abc", "pathlib"}
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -22,20 +21,12 @@ class TestPickledFileStore:
     async def sut(self, tmp_path: Path) -> PickledFileStore:
         return PickledFileStore(tmp_path)
 
-    @pytest.fixture(params=(True, None, 123, 123.456, [], {}))
-    def value(self, request: pytest.FixtureRequest) -> Any:
-        return request.param
-
 
 @TransientStoreTestMixin
 class TestTransientPickledFileStore:
     @pytest.fixture
     async def sut(self, tmp_path: Path) -> TransientPickledFileStore:
         return TransientPickledFileStore(tmp_path)
-
-    @pytest.fixture(params=(True, None, 123, 123.456, [], {}))
-    def value(self, request: pytest.FixtureRequest) -> Any:
-        return request.param
 
 
 @mixin
