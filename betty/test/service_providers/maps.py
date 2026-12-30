@@ -23,12 +23,13 @@ __lazy_modules__ = {
 import re  # noqa: I001
 from pathlib import Path
 from shutil import copytree
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, final
 
 import pytest
 from geopy import Point
 from playwright.async_api import Page, expect
 
+from betty.classtools.mixin import mixin
 from betty.entities.place import Place
 from betty.entities.place_name import PlaceName
 from betty.project import Project
@@ -52,9 +53,11 @@ _place_id: Final[str] = "my-first-place"
 _place_name: Final[str] = "My First Place"
 
 
-class MapsTestBase:
+@final
+@mixin
+class MapsTestMixin:
     """
-    A base class for testing maps.
+    A mixin for testing maps.
     """
 
     @classmethod
@@ -66,6 +69,7 @@ class MapsTestBase:
         """
         raise AbstractMethod
 
+    @final
     @pytest.fixture(scope="class")
     @classmethod
     async def server(cls) -> AsyncIterator[Server]:
@@ -96,6 +100,7 @@ class MapsTestBase:
                 ) as server:
                     yield server
 
+    @final
     @playwright_test
     @webpack_test
     async def test_ui(self, page: Page, server: Server) -> None:

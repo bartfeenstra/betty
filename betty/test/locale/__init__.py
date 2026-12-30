@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, final
 
+from betty.classtools.mixin import mixin
 from betty.pathlib import resolve_path
 from betty.test import AbstractMethod
 
@@ -20,9 +21,11 @@ if TYPE_CHECKING:
     from betty.pathlib import StrPath
 
 
-class PotFileTestBase:
+@final
+@mixin
+class PotFileTestMixin:
     """
-    A base class for testing that a ``*.pot`` file is up to date.
+    A mixin for testing that a ``*.pot`` file is up to date.
     """
 
     def __readlines(self, asset_directory: StrPath) -> Iterator[str]:

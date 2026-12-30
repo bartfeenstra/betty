@@ -42,10 +42,12 @@ from typing import TYPE_CHECKING, Any, Final, Protocol, final
 
 import pytest
 import pytest_asyncio
+from _pytest.fixtures import FixtureFunctionDefinition  # noqa: TC002
 from aioresponses import aioresponses
 from jinja2 import Environment, Template
 
 from betty.app import App
+from betty.classtools.mixin import mixed_pipe
 from betty.collections.mapping.dict import empty_frozen_dict
 from betty.exception import do_raise
 from betty.licenses.spdx import SpdxLicenseDiscoverer
@@ -71,6 +73,9 @@ if TYPE_CHECKING:
     from betty.services.plugin import SupportPlugins
     from betty.services.plugin.discovery import PluginDiscoveries
     from betty.user.ui import Ui
+
+mixed_pipe(FixtureFunctionDefinition)
+mixed_pipe(pytest.Mark)
 
 
 @pytest.fixture(autouse=True)
