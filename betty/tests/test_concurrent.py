@@ -18,6 +18,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 from betty.concurrent import Ledger, Lock, RateLimiter, ThreadSafeLock, backoff
+from betty.test.coverage import covers
 
 
 class _LockTestDummyLock(Lock):
@@ -37,10 +38,12 @@ class _LockTestDummyLock(Lock):
 
 
 class TestLock:
+    @covers(Lock.__aexit__)
     async def test___aenter____and___aexit___with_acquisition(self) -> None:
         async with _LockTestDummyLock(True):
             pass
 
+    @covers(Lock.__aexit__)
     async def test___aenter____and___aexit___without_acquisition(self) -> None:
         sut = _LockTestDummyLock(False)
         with pytest.raises(asyncio.TimeoutError):
@@ -48,6 +51,7 @@ class TestLock:
 
 
 class TestThreadSafeLock:
+    @covers(ThreadSafeLock.release)
     async def test_acquire__should_acquire_immediately(self) -> None:
         lock = threading.Lock()
         sut = ThreadSafeLock(lock)
@@ -88,6 +92,7 @@ class TestRateLimiter:
         ("expected", "consumers", "maximum"),
         _test_wait_parameters,
     )
+    @covers(RateLimiter.__aenter__, RateLimiter.__aexit__)
     async def test_wait(self, expected: int, consumers: int, maximum: int) -> None:
         sut = RateLimiter(maximum)
 

@@ -1,6 +1,5 @@
 __lazy_modules__ = {
     "betty.functools",
-    "betty.servers.builtin",
     "betty.test.user.ui",
     "pathlib",
     "pytest_mock",
@@ -16,6 +15,7 @@ from requests import Response
 
 from betty.functools import Do
 from betty.servers.builtin import BuiltinServer
+from betty.test.coverage import covers
 from betty.test.user.ui import StaticUi
 from betty.tests.conftest import Duration
 
@@ -29,6 +29,7 @@ class TestBuiltinServer:
         ],
     )
     @pytest.mark.duration(Duration.MINUTES)
+    @covers(BuiltinServer.stop)
     async def test_start(
         self, root_path: str, mocker: MockerFixture, tmp_path: Path
     ) -> None:

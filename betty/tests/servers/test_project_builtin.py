@@ -1,10 +1,4 @@
-__lazy_modules__ = {
-    "betty.functools",
-    "betty.project",
-    "betty.servers.project_builtin",
-    "pytest_mock",
-    "requests",
-}
+__lazy_modules__ = {"betty.functools", "betty.project", "pytest_mock", "requests"}
 
 import pytest
 import requests
@@ -14,12 +8,14 @@ from requests import Response
 from betty.functools import Do
 from betty.project import Project
 from betty.servers.project_builtin import ProjectBuiltinServer
+from betty.test.coverage import covers
 from betty.tests.conftest import Duration
 
 
 class TestProjectBuiltinServer:
     @pytest.mark.duration(Duration.MINUTES)
-    async def test__start_stop_and_public_url(
+    @covers(ProjectBuiltinServer.stop)
+    async def test_start(
         self, isolated_project: Project, mocker: MockerFixture
     ) -> None:
         mocker.patch("webbrowser.open_new_tab")
