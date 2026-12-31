@@ -8,7 +8,7 @@ __lazy_modules__ = {"betty.fqn"}
 
 from typing import final
 
-from betty.fqn import fqn
+from betty.fqn import Fqn
 
 
 @final
@@ -19,7 +19,7 @@ class InvalidMeta(TypeError):
 
     def __init__(self, cls: type, meta: type[type], /):
         super().__init__(
-            f"{fqn(cls)} must use {fqn(meta)} as its metaclass, but instead uses {fqn(type(cls))}"
+            f"{Fqn(cls)} must use {Fqn(meta)} as its metaclass, but instead uses {Fqn(cls)}"
         )
 
 
@@ -30,7 +30,7 @@ class MissingBase(TypeError):
     """
 
     def __init__(self, cls: type, base: type, /):
-        super().__init__(f"{fqn(cls)} must subclass {fqn(base)}")
+        super().__init__(f"{Fqn(cls)} must subclass {Fqn(base)}")
 
 
 @final
@@ -40,7 +40,7 @@ class ExtraBase(TypeError):
     """
 
     def __init__(self, cls: type, base: type, /):
-        super().__init__(f"{fqn(cls)} must not subclass {fqn(base)}")
+        super().__init__(f"{Fqn(cls)} must not subclass {Fqn(base)}")
 
 
 def assert_base(

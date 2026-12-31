@@ -21,7 +21,7 @@ from types import FunctionType
 from typing import TYPE_CHECKING, Any, Final, final
 
 from betty.classtools.base import assert_base
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.frozen import default_frozen_types
 from betty.functools.closure import replace
 
@@ -113,7 +113,7 @@ def mix(member_value: Any, mixin_: type, /) -> MemberMixer:
     Create a mixer for a member.
     """
     raise TypeError(
-        f"Cannot mix {fqn(type(member_value))} from {fqn(mixin_)}. Mixable member types are {', '.join(sorted(map(fqn, mix.registry.keys())))}"
+        f"Cannot mix {Fqn(member_value)} from {Fqn(mixin_)}. Mixable member types are {', '.join(sorted(map(Fqn, mix.registry.keys())))}"
     )
 
 

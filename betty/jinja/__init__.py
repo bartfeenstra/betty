@@ -56,7 +56,7 @@ from jinja2.utils import missing
 from betty import about
 from betty.date import Date
 from betty.file import read, write
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.html.attributes import Attributes
 from betty.locale import default_locale
 from betty.localizables.markup import JoinAnd, JoinOr
@@ -339,11 +339,11 @@ class _ObjectProxy:
             return getattr(self.__wrapped__, attr)
         if attr in self._deprecated:
             warn(
-                f"{fqn(self.__wrapped__)}.{attr} is not a defined data attribute, and should not be accessed in templates.",
+                f"{Fqn(self.__wrapped__) / attr} is not a defined data attribute, and should not be accessed in templates.",
                 DeprecationWarning,
                 stacklevel=2,
             )
             return getattr(self.__wrapped__, attr)
         raise UndefinedError(
-            f"{fqn(self.__wrapped__)}.{attr} is not a defined data attribute, and cannot be accessed in templates. Do you mean {', '.join(sorted(self._attrs))} ?"
+            f"{Fqn(self.__wrapped__) / attr} is not a defined data attribute, and cannot be accessed in templates. Do you mean {', '.join(sorted(self._attrs))} ?"
         )

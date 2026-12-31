@@ -17,7 +17,7 @@ from babel import Locale
 from typing_extensions import sentinel
 
 from betty.classtools.class_var import ClassVar, ClassVars
-from betty.fqn import fqn
+from betty.fqn import Fqn
 
 
 class FrozenError(Exception):
@@ -33,7 +33,7 @@ class NotFreezable(ValueError, FrozenError):
 
     def __init__(self, value: Any, /):
         super().__init__(
-            f"{fqn(value)} is not freezable. It must be one of {', '.join(map(fqn, _frozen_types))}, or subclass {fqn(Freezable)}."
+            f"{Fqn(value)} is not freezable. It must be one of {', '.join(map(Fqn, _frozen_types))}, or subclass {Fqn(Freezable)}."
         )
 
 

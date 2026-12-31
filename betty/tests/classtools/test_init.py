@@ -10,12 +10,12 @@ from betty.classtools.init import (
     InitClassVar,
     NotYetInitialized,
 )
-from betty.fqn import fqn
+from betty.fqn import Fqn
 
 
 class _Init(Init):
     def __repr__(self) -> str:
-        return fqn(self)
+        return Fqn(self)
 
 
 class TestNotYetInitialized:

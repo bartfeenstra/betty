@@ -14,7 +14,7 @@ __lazy_modules__ = {
 from dataclasses import dataclass
 from typing import Any, TypeIs, final
 
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.functools.decor import Arg0Transformer
 from betty.requirement import UnmetRequirement
 from betty.service import ServiceLevel
@@ -46,7 +46,7 @@ class ServiceLevelTransformer[ServiceLevelT: ServiceLevel]:
             if isinstance(services, self.services):
                 return services
         raise UnmetRequirement(
-            f"This requires a(n) {fqn(self.services)}, but a(n) {fqn(services)} was given."
+            f"This requires a(n) {Fqn(self.services)}, but a(n) {Fqn(services)} was given."
         )
 
     def is_arg(self, arg: Any) -> TypeIs[ServiceLevel]:

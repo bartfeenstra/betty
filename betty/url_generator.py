@@ -10,7 +10,7 @@ from abc import ABCMeta, abstractmethod
 from typing import TYPE_CHECKING, Any, TypeGuard
 
 from betty.collections.mapping.dict import empty_frozen_dict
-from betty.fqn import fqn
+from betty.fqn import Fqn
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -33,7 +33,7 @@ class UnsupportedResource(GenerationError):
     """
 
     def __init__(self, resource: Any, /):
-        super().__init__(f"Unsupported resource: {fqn(resource)}")
+        super().__init__(f"Unsupported resource: {Fqn(resource)}")
 
 
 class UrlGenerator[ResourceT](metaclass=ABCMeta):
