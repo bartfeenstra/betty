@@ -10,7 +10,7 @@
     "@betty.py/trees": "file:./data/webpack/trees",
     "@betty.py/webpack": "file:./data/webpack/webpack",
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "*",
     "@types/webpack": "^5.28.5",
     "eslint": "^10.17.0",
