@@ -17,7 +17,7 @@ __lazy_modules__ = {
 from asyncio import gather, to_thread
 from collections import defaultdict
 from dataclasses import dataclass, is_dataclass, replace
-from inspect import getmembers, isclass, isfunction
+from inspect import isclass, isfunction
 from pathlib import Path
 from pkgutil import iter_modules, resolve_name
 from types import FunctionType, ModuleType
@@ -72,15 +72,24 @@ class Item:
     __slots__ = ("fqn", "ignores", "is_unit", "matches", "name", "parent", "subject")
 
     def __init__(
-        self, subject: Any, parent: Item | None, /, *, matches: Sequence[Match] = ()
+        self,
+        name: str,
+        subject: Any,
+        parent: Item | None,
+        /,
+        *,
+        matches: Sequence[Match] = (),
     ):
-        self.fqn: Final[str] = fqn(subject)
+        # @todo If we go ahead using .__dict__ instead of getmembers(), we cannot fqn() directly from the value
+        # @todo
+        separator = ":" if isinstance(parent.subject, ModuleType) else "."
+        self.fqn: Final[str] = parent.fqn + separator + name
         ignores = tuple(match.message for match in matches if not match.is_match)
         if parent:
             ignores += parent.ignores
         self.ignores: Final[tuple[str, ...]] = ignores
         self.is_unit: Final[bool] = not isinstance(subject, ModuleType | type)
-        self.name: Final[str] = self.fqn.split(":")[-1].split(".")[-1]
+        self.name: Final[str] = name
         self.matches: Final[Collection[Match]] = matches
         self.parent: Final[Item | None] = parent
         self.subject: Final[Any] = subject
@@ -268,21 +277,22 @@ class Index:
                     submodule_fqn = parent.fqn + "." + submodule_info.name
                     submodule = resolve_name(submodule_fqn)
                     yield Item(submodule, parent)
-            async for item in self._index_child_members(
+            async for item in self._index_child___dict__(
                 parent, lambda member: isclass(member) or isfunction(member)
             ):
                 yield item
         if isinstance(parent.subject, type):
-            async for item in self._index_child_members(parent, isfunction):
+            async for item in self._index_child___dict__(parent, isfunction):
                 yield item
 
-    async def _index_child_members(
+    async def _index_child___dict__(
         self, parent: Item, predicate: Callable[[Any], bool], /
     ) -> AsyncIterable[Item]:
-        for _name, member in getmembers(parent.subject, predicate):
+        # @todo Instead of using inspect.getmembers() and relative_to(), simply iterate over parent.subject.__dict__, if we can?
+        # @todo
+        for member in parent.subject.__dict__.values():
             member_item = Item(member, parent)
-            if relative_to(parent.fqn, member_item.fqn):
-                yield member_item
+            yield member_item
 
     def _match(self, item: Item, /) -> Item:
         return Item(

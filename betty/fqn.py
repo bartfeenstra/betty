@@ -21,6 +21,7 @@ def fqn(target: Any, /) -> str:
     return f"{target.__module__}:{target.__qualname__}"
 
 
+# @todo Do we use this still?
 def relative_to(root: str, other: str | None, /) -> bool:
     """
     Test if a fully qualified name is contained within the root.
