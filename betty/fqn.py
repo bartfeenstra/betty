@@ -4,31 +4,100 @@ Fully-qualified name handling.
 
 from __future__ import annotations
 
-__lazy_modules__ = {"types", "typing"}
-
-from types import ModuleType
-from typing import Any
+import re
+from typing import Any, Final, Self, final
 
 
-def fqn(target: Any, /) -> str:
+@final
+class InvalidFqn(ValueError):
     """
-    Get the fully qualified name of something.
+    Raised when something is not a valid fully-qualified name.
     """
-    if isinstance(target, ModuleType):
-        return target.__name__
-    if not hasattr(target, "__module__") or not hasattr(target, "__qualname__"):
-        target = type(target)
-    return f"{target.__module__}:{target.__qualname__}"
+
+    def __init__(self, value: str, /):
+        super().__init__(f'"{value}" is not a valid fully-qualified-name.')
 
 
-def relative_to(root: str, other: str | None, /) -> bool:
+class _ParsedFqn(str):
+    __slots__ = ()
+
+
+@final
+class Fqn(str):
     """
-    Test if a fully qualified name is contained within the root.
+    A fully qualified name.
     """
-    if other is None:
-        return False
-    if other == root:
-        return True
-    if other.startswith(root + "."):
-        return True
-    return other.startswith(root + ":")
+
+    __slots__ = ()
+    _operator: Final[str] = "."
+    _module_operator: Final[str] = ":"
+    _pattern_name = r"[a-zA-Z0-9_]+"
+    _pattern_module = f"{_pattern_name}(\\.{_pattern_name})*"
+    _pattern_local = f".<locals>.{_pattern_name}"
+    _pattern_qualname = f"{_pattern_name}(\\.({_pattern_name})|({_pattern_local}))"
+    _pattern = re.compile(f"^{_pattern_module}(:{_pattern_qualname}*){{0,1}}$")
+
+    def __new__(  # noqa: D102
+        cls, value: Any, /
+    ):
+        if isinstance(value, _ParsedFqn):
+            return super().__new__(cls, value)
+        fqn = getattr(value, "__qualname__", "")
+        if not fqn:
+            fqn = getattr(value, "__name__", "")
+        if fqn and (module := getattr(value, "__module__", None)):
+            fqn = module + cls._module_operator + fqn
+        if fqn:
+            return super().__new__(cls, fqn)
+        return cls(type(value))
+
+    @classmethod
+    def parse(cls, value: str, /) -> Self:
+        """
+        Parse a fully-qualified name string.
+        """
+        if cls._pattern.fullmatch(value) is None:
+            raise InvalidFqn(value)
+        return cls(_ParsedFqn(value))
+
+    @property
+    def parent(self) -> Fqn | None:
+        """
+        The target's parent, if any.
+        """
+        parent = self.replace(self._module_operator, self._operator).rsplit(
+            self._operator, maxsplit=1
+        )[0]
+        if parent == self:
+            return None
+        return Fqn(_ParsedFqn(parent))
+
+    @property
+    def module(self) -> Fqn:
+        """
+        The target's module.
+        """
+        return Fqn(_ParsedFqn(self.split(self._module_operator)[0]))
+
+    @property
+    def name(self) -> str:
+        """
+        The target's own name.
+        """
+        return self.replace(self._module_operator, self._operator).split(
+            self._operator
+        )[-1]
+
+    def relative_to(self, other: Any, /) -> bool:
+        """
+        Test if this fully qualified name is contained within another one.
+        """
+        other = Fqn(other)
+        if other == self:
+            return True
+        if self.startswith(other + self._operator):
+            return True
+        return self.startswith(other + self._module_operator)
+
+    def __truediv__(self, part: str, /) -> Fqn:
+        return Fqn.parse(self + self._operator + part)

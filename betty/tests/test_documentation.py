@@ -33,7 +33,7 @@ from betty.app import App
 from betty.console import CommandDefinition
 from betty.definition.cls import ClsDefinition
 from betty.dirs import root_directory
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.localizer import default_localizer
 from betty.plugin import PluginDefinition
 from betty.services.plugin.discovery import HasPluginDiscovery
@@ -89,7 +89,7 @@ class TestPluginDocumentation:
         docstring = plugin_type.__doc__ or ""
         directive = f".. plugin_type:: {plugin_type.definition.id}"
         assert directive in docstring, (
-            f'Failed to find the "{directive}" directive in the docstring for {fqn(plugin_type)}'
+            f'Failed to find the "{directive}" directive in the docstring for {Fqn(plugin_type)}'
         )
 
     def _test_plugin(self, plugin: PluginDefinition) -> None:
@@ -99,7 +99,7 @@ class TestPluginDocumentation:
             docstring = plugin.cls.__doc__ or ""
             directive = f".. plugin:: {plugin.definition.id}:{plugin.id}"
             assert directive in docstring, (
-                f'Failed to find the "{directive}" directive in the docstring for {fqn(plugin.cls)}'
+                f'Failed to find the "{directive}" directive in the docstring for {Fqn(plugin.cls)}'
             )
 
 

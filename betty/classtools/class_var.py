@@ -9,7 +9,7 @@ __lazy_modules__ = {"betty.fqn", "inspect"}
 from inspect import getmembers
 from typing import Any, Final, Self, final
 
-from betty.fqn import fqn
+from betty.fqn import Fqn
 
 
 @final
@@ -25,7 +25,7 @@ class ClassVarOwnership[OwnerT, ClassVarT: ClassVar]:
         """
         The name of the attribute on the owner the class var is assigned to.
         """
-        self.fqn: Final[str] = f"{fqn(owner)}.{name}"
+        self.fqn: Final[Fqn] = Fqn(owner) / name
         """
         The fully qualified class var name.
         """
@@ -46,7 +46,7 @@ class ClassVar[OwnerT]:
             owner = self.ownership.fqn
         except AttributeError:
             owner = "<unowned>"
-        return f"<{fqn(type(self))} @ {owner}>"
+        return f"<{Fqn(self)} @ {owner}>"
 
     @final
     @property

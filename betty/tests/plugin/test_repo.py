@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.plugin.error import PluginNotFound
 from betty.plugin.repo import PluginRepository
 from betty.service import ServiceLevel
@@ -39,7 +39,7 @@ class TestPluginRepository:
             return_value=EntryPoints([
                 EntryPoint(
                     name=DummyPluginOne.definition.id,
-                    value=fqn(DummyPluginOne),
+                    value=Fqn(DummyPluginOne),
                     group=entry_point_group,
                 ),
             ]),

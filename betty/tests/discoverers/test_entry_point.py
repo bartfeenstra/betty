@@ -18,7 +18,7 @@ from betty.discoverers.module import (
     HasDefinitionDiscoverer,
     SubmoduleHasDefinitionDiscoverer,
 )
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.service import ServiceLevel
 from betty.tests.discoverers.module_fixtures import (
     ClsDefinition,
@@ -58,7 +58,7 @@ class TestEntryPointDiscoverer:
             return_value=EntryPoints([
                 EntryPoint(
                     name="cls",
-                    value=fqn(module.Cls),
+                    value=Fqn(module.Cls),
                     group=self._group,
                 ),
                 EntryPoint(name="module", value=module.__name__, group=self._group),

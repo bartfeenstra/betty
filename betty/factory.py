@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING, Any, Self, final
 
 from betty.asyncio import resolve_await
 from betty.data import Data
-from betty.fqn import fqn
+from betty.fqn import Fqn
 from betty.service import ServiceLevel
 
 if TYPE_CHECKING:
@@ -106,7 +106,7 @@ class Factory:
         args = self._args(manufacturer)
         if args is None:
             raise UnsupportedManufacturer(
-                f'{manufacturer!r} must not have any required arguments, except optionally a first argument typed on {fqn(ServiceLevel)} and/or named "services".'
+                f'{manufacturer!r} must not have any required arguments, except optionally a first argument typed on {Fqn(ServiceLevel)} and/or named "services".'
             )
         try:
             return await resolve_await(manufacturer(*args))
