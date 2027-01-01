@@ -72,6 +72,13 @@ def _raise_deprecation_warnings_as_errors() -> None:
     )
 
 
+def static_test[MarkableT: Markable](markable: MarkableT, /) -> MarkableT:
+    """
+    Mark a test item a static test.
+    """
+    return pytest.mark.static(markable)
+
+
 def playwright_test[MarkableT: Markable](markable: MarkableT, /) -> MarkableT:
     """
     Mark a test item to require Playwright.

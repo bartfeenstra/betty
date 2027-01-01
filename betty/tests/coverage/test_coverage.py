@@ -23,6 +23,7 @@ import pytest
 
 from betty.dirs import root_directory
 from betty.html.attributes import Attributes
+from betty.tests.conftest import static_test
 from betty.tests.coverage.fixtures import (
     _module_private,
     module_class_function_with_test,
@@ -688,6 +689,7 @@ _baseline: Final[Mapping[str, _ModuleIgnore]] = {
 }
 
 
+@static_test
 class TestCoverage:
     async def test(self, subtests: pytest.Subtests) -> None:
         errors = await CoverageTester().test()

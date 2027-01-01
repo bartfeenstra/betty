@@ -38,6 +38,7 @@ from betty.localizer import default_localizer
 from betty.plugin import PluginDefinition
 from betty.services.plugin.discovery import HasPluginDiscovery
 from betty.test.conftest import NewIsolatedApp, NewIsolatedProject
+from betty.tests.conftest import static_test
 
 
 class TestDocumentation:
@@ -104,6 +105,7 @@ class TestPluginDocumentation:
 
 
 class TestDocstringSphinxReferences:
+    @static_test
     async def test(self, subtests: pytest.Subtests) -> None:
         for directory, _, file_names in (root_directory / "betty").walk():
             for file_name in file_names:
@@ -128,6 +130,7 @@ class TestDocstringSphinxReferences:
 
 
 class TestDocumentationSphinxReferences:
+    @static_test
     async def test(self, subtests: pytest.Subtests) -> None:
         for directory, _, file_names in (root_directory / "documentation").walk():
             for file_name in file_names:
