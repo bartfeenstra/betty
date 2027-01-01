@@ -15,5 +15,6 @@ markers = [
     "duration(duration): set the test's estimated duration",
     "playwright(): mark a test as using Playwright",
     "sphinx(): mark a test as using Sphinx",
+    "static(): mark a test item a static test",
     "webpack(): mark a test as using Webpack",
 ]
